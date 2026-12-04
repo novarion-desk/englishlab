@@ -11,6 +11,7 @@ Englisch-Grammatik üben und nachlesen (Teaching Cockpit). Eigenständige App, u
 - Zeiten-Themen haben Regeln und Folien; geübt wird im Tense Trainer.
 
 - **KI-Erklärung (23.11.):** Knopf «💡 Frag Marty» nach einer beantworteten Üben-Aufgabe, für alle sichtbar (`…/englishlab/#ki-aus` schaltet ihn auf dem Gerät ab, `#ki-test` wieder ein). Bei freien Sätzen nach falscher Antwort «Ist mein Satz auch richtig?». Anfrage an den Cloudflare-Worker `tc-ki-proxy` (Mistral, Key nur dort), Tageslimit pro Gerät. Nicht im Testmodus (Prüfung). Hat nichts mit der KI-Suche der Lehrperson zu tun.
+- **Writing Coach (2.24):** ✍️ auf dem Startbildschirm; Dateien `js/writing.js`, `js/writing.css`, `js/writing-prompts.js` (Prompts, auch im Worker `tc-ki-proxy`, `lang=en`), `js/writing-bench.js` (Testtexte, nur Testbereich). Worker-Konstante `WORKER_EN` in `writing.js`.
 - **Vokabeln · Sätze übersetzen (2.17):** Übungsart DE → EN mit Sätzen pro Lesson aus `js/sentences.js` (`[Jahr, Unit, Lesson, Deutsch, Englisch, «Alt|Alt»]`). Richtung EN → DE / DE → EN / beides wählbar (2.19). Seit 2.18 für alle Units von Year 2 und Year 3 (655 Sätze). Neue Sätze: Zeilen in `js/sentences.js` ergänzen.
 
 ## Struktur

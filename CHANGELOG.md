@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.24
+- **Neu: Writing Coach (✍️) auf dem Startbildschirm.** Marty gibt Feedback zu einem selbst geschriebenen englischen Text: Der ganze Text wird korrigiert (Temperatur 0), die App vergleicht Wort für Wort und markiert die Stellen im Text; eine zweite Anfrage ordnet jede Korrektur ein (Rechtschreibung, Grammatik, Zeitform, Zeichensetzung/Gross, Wortwahl). Lange Texte werden in Abschnitte geteilt. Dazu Rückmeldung zu Inhalt, Satzbau und Stil, Überarbeitungsschritte und «Erkläre das» pro Stelle.
+- Niveau A/B/C, Schuljahr (Year 2/3), Textsorte (pro Unit passende Vorschläge aus den Schreibaufträgen der Units), Bereiche wählbar, Modus «kurz» oder «ausführlich», Feedback auf Deutsch oder Englisch. Optional Unit-Bezug (Grammatikthemen der Unit) und Schreibauftrag.
+- Britisch und amerikanisch gelten beide als richtig, Kurzformen werden nie «korrigiert». Regel-Checks für «I», Wochentage/Monate und Apostroph.
+- Läuft über den Worker `tc-ki-proxy` (Endpunkt `/text`, `lang=en`; gemeinsames Tageskontingent mit dem deutschen Schreibcoach). Prompts in `js/writing-prompts.js`, identisch im Worker.
+- Testbereich (nur ausserhalb der echten Seite): eigener Key, Testtexte und Modellvergleich (`js/writing-bench.js`).
+
 ## 2.23
 - **Neue Aufgabenform «Zuordnen»** (🔗): 4 Satzteile werden den passenden Gegenstücken zugeordnet (Buchstaben antippen, 2 Punkte, alles muss stimmen). 38 Gruppen in 18 Themen: Aussage ↔ Frage (Zeiten), If-Sätze, Passiv, Indirekte Rede, Steigerung, Relativpronomen, Question Tags, Linking Words, Reflexivpronomen, Verb + Präposition. Auch auf dem Druckblatt (Zahlen und Buchstaben) und mit Lösungsblatt. Zum Üben im Thema zuschaltbar, im Test über «Aufgabenformen» wählbar.
 

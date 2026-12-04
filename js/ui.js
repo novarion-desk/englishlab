@@ -87,11 +87,13 @@ function renderHome(q,keep){
   <p>${L('Wähle ein Thema. Zu jedem Thema findest du die Regeln und Übungen auf deinem Niveau.','Pick a topic. Every topic has clear rules and exercises at your level.')}</p>
   <input class="search" id="q" type="search" placeholder="${L('Thema suchen …','Search a topic …')}" value="${esc(q)}" autocomplete="off">
   <button class="vocta" data-tprep="1"><span>📝</span><span><b>${L('Testvorbereitung','Test preparation')}</b><small>${L('Themen mischen, Punkte sammeln, Übungsprüfung drucken','Mix topics, collect points, print a practice test')}</small></span><span class="vgo">›</span></button>
+  <button class="vocta" data-write="1"><span>✍️</span><span><b>${L('Schreibcoach','Writing Coach')}</b><small>${L('Feedback zu deinem Text von Marty','Feedback on your text from Marty')}</small></span><span class="vgo">›</span></button>
   <button class="vocta" data-openvoc="1"><span>🃏</span><span><b>${L('Vokabeltrainer','Vocabulary trainer')}</b><small>${L('Wörter nach Units üben, mit Wiederholung','Practise words by unit, with spaced repetition')}</small></span><span class="vgo">›</span></button>
   <div class="seg viewseg"><button data-view="topics" class="${homeView==='topics'?'on':''}">${L('Themen','Topics')}</button><button data-view="units" class="${homeView==='units'?'on':''}">Units</button></div>${homeView==='units'?`<div class="seg viewseg jahr"><button data-jahr="2" class="${homeJahr===2?'on':''}">${stageName(2)}</button><button data-jahr="3" class="${homeJahr===3?'on':''}">${stageName(3)}</button></div>`:''}
   <div class="jump">${jump}</div></div>
   ${sec||`<p class="muted center">${L('Nichts gefunden.','Nothing found.')}</p>`}`;
  app.onclick=e=>{
+  if(e.target.closest('[data-write]'))return renderWrite();
   if(e.target.closest('[data-tprep]'))return renderTprep();
   const ut=e.target.closest('[data-utest]');if(ut){const [us,uu]=ut.dataset.utest.split('-').map(Number);homeY=window.scrollY;return renderUnitTest(us,uu)}
   const jy=e.target.closest('[data-jahr]');if(jy){const j=+jy.dataset.jahr;if(j===homeJahr)return;homeJahr=j;try{localStorage.setItem('el-jahr',String(j))}catch(_){}homeY=0;return renderHome(q)}
@@ -516,7 +518,7 @@ document.getElementById('rulesBtn').onclick=openRules;
 document.getElementById('feedbackBtn').onclick=()=>openAppFeedback();
 document.getElementById('langSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;LANG=b.dataset.l;try{localStorage.setItem('el-lang',LANG)}catch(err){}document.documentElement.lang=LANG;redraw()};
 function redraw(){setHeader();
- if(screen==='home')renderHome();else if(screen==='setup')renderSetup();else if(screen==='prac')renderPractice();else if(screen==='theory')renderTheory();else if(screen==='sheet')renderSheet();else if(screen==='results')renderResults();else if(screen==='slides')renderSlides();
+ if(screen==='home')renderHome();else if(screen==='setup')renderSetup();else if(screen==='prac')renderPractice();else if(screen==='theory')renderTheory();else if(screen==='sheet')renderSheet();else if(screen==='results')renderResults();else if(screen==='slides')renderSlides();else if(screen==='write')renderWrite();
  if(!modal.classList.contains('hidden')){if(modalMode==='search')openSearch(true);else if(modalMode==='verbs')drawVerbs();else openRules()}if(T.pres)drawPres()}
 document.getElementById('logoLink').onclick=e=>{e.preventDefault();if(T.pres)presOff();renderHome()};
 const FS=[.9,1,1.12,1.25];let fsi=1;
