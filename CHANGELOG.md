@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2.25.1
+- **Handschrift-Scan repariert:** Ohne eigenen Key lief die Abschrift bisher auf einen Beispieltext. Jetzt geht das Foto über den Worker (wie im Grammatik Trainer). PDF nur mit eigenem Key.
 - Writing Coach: Knopf «Beispieltext» entfernt (nur «Leeren» bleibt).
 
 ## 2.25

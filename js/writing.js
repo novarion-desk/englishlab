@@ -744,8 +744,13 @@ async function transcribe() {
   st.photoBusy = true; st.err = ''; draw();
   try {
     let text = '';
-    if (!st.key) { await sleep(900); text = EXAMPLE.text; st.photoDemo = true; }
-    else {
+    if (!st.key) {
+      if (st.photoPdf) throw new Error(L('PDF-Dateien gehen nur mit eigenem Key. Bitte ein Foto (JPG/PNG) verwenden.', 'PDF files only work with your own key. Please use a photo (JPG/PNG).'));
+      st.photoDemo = false;
+      const d = await callW('foto', { image: st.photo });
+      text = cleanOcr(d.content);
+      if (!text) throw new Error(L('Es wurde kein Text erkannt. Bitte ein schärferes Foto versuchen.', 'No text was found. Please try a sharper photo.'));
+    } else {
       st.photoDemo = false;
       if (st.photoPdf || st.photoMethod === 'ocr') {
         const d = await postJson('https://api.mistral.ai/v1/ocr', st.key, { model: 'mistral-ocr-latest', document: st.photoPdf ? { type: 'document_url', document_url: st.photo } : { type: 'image_url', image_url: st.photo } });
