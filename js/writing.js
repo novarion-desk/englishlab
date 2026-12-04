@@ -632,7 +632,7 @@ function screenHtml() {
       '<div style="margin-top:.5rem"><label><input type="checkbox" id="sc-ok"' + (st.photoOk ? ' checked' : '') + '> ' + L('Die Abschrift stimmt mit meinem Text überein.', 'The copy matches my text.') + '</label></div></div>' : '') +
     '</div>' +
     '<textarea id="sc-text" placeholder="' + E(L('Text hier eintippen oder einfügen …', 'Type or paste your text here …')) + '">' + E(st.text) + '</textarea>' +
-    '<div class="sc-row"><span class="muted" id="sc-count">' + countLabel(w) + '</span><span><button type="button" class="btn sm" data-a="sc-example">' + L('Beispieltext', 'Example text') + '</button> <button type="button" class="btn sm" data-a="sc-clear">' + L('Leeren', 'Clear') + '</button></span></div>' +
+    '<div class="sc-row"><span class="muted" id="sc-count">' + countLabel(w) + '</span><span><button type="button" class="btn sm" data-a="sc-clear">' + L('Leeren', 'Clear') + '</button></span></div>' +
     '<div class="sc-row"><span class="muted">' + L('Bitte keine Namen oder persönlichen Angaben eingeben.', 'Please do not enter names or personal details.') + '</span>' +
     '<button type="button" class="btn primary" data-a="sc-go"' + (st.loading ? ' disabled' : '') + '>' + (st.loading ? L('Einen Moment …', 'One moment …') : st.prev ? L('Nochmals prüfen', 'Check again') : L('Feedback holen', 'Get feedback')) + '</button></div>' +
     (st.err ? '<div class="sc-err">' + E(st.err) + '</div>' : '') + (st.err && st.rawDebug && st.key ? '<details><summary>Raw (test)</summary><pre style="white-space:pre-wrap;font-size:12px">' + E(st.rawDebug) + '</pre></details>' : '') + '</div>';

@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.25.1
+- Writing Coach: Knopf «Beispieltext» entfernt (nur «Leeren» bleibt).
+
 ## 2.25
 - **Writing Coach: Schreibaufträge pro Unit.** Wer eine Unit wählt, sieht die Schreibaufträge dieser Unit aus New Inspiration 2 (Stufe 2) und 3 (Stufe 3) mit Buchseite und erwartetem Umfang. Ein Tipp füllt Aufgabe und Textsorte aus; der Coach kennt den erwarteten Umfang. Ohne Unit bleibt alles wie bisher. Daten in `js/writing-tasks.js` (kurze Zusammenfassungen, nicht der Buchtext).
 
