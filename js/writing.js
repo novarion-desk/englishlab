@@ -321,9 +321,15 @@ const wordList = t => String(t).match(/\p{L}[\p{L}'’-]*/gu) || [];
 const STOP = new Set('the a an and or but so because that this these those i you he she it we they me him her us them my your his its our their to of in on at for with from by as is are was were be been am do does did have has had will would can could not no yes if then than when what who which there here very too also just about after before up out into over'.split(' '));
 const PALE = new Set('nice good very thing things stuff really cool great bad big got get lot lots'.split(' '));
 function vocabStats(text) {
-  const cnt = {};
-  wordList(text).forEach(x => { x = x.toLowerCase(); cnt[x] = (cnt[x] || 0) + 1; });
-  const keys = Object.keys(cnt);
+  const cnt = {}, names = new Set();
+  const re = /\p{L}[\p{L}'’-]*/gu; let m;
+  while ((m = re.exec(text))) {
+    const w = m[0], lo = w.toLowerCase();
+    const atStart = !/\S/.test(text.slice(0, m.index)) || /(^|[.!?:]["'»“”)]*|\n)\s*["'«“(]*$/.test(text.slice(0, m.index));
+    if (/^\p{Lu}/u.test(w) && !atStart && lo !== 'i') { names.add(lo); continue; }
+    cnt[lo] = (cnt[lo] || 0) + 1;
+  }
+  const keys = Object.keys(cnt).filter(k => !names.has(k));
   const top = (list, n) => list.sort((a, b) => cnt[b] - cnt[a]).slice(0, n).map(k => ({ word: k, n: cnt[k] }));
   return { frequent: top(keys.filter(k => k.length >= 4 && !STOP.has(k) && !PALE.has(k) && cnt[k] >= 3), 5), pale: top(keys.filter(k => PALE.has(k)), 6) };
 }
@@ -588,7 +594,7 @@ function resultHtml() {
   if (fb.teilFehler && fb.teilFehler.length) h += '<div class="card sc-ai"><b>' + L('Nicht alles konnte geprüft werden:', 'Not everything could be checked:') + '</b> ' + fb.teilFehler.map(E).join(', ') + '. ' + L('Tippe nochmals auf «Nochmals prüfen».', 'Tap "Check again".') + '</div>';
   if (st.fromPhoto) h += '<div class="card sc-ai">' + L('Dieser Text stammt aus einem Foto. Lesefehler bei der Abschrift sind möglich.', 'This text comes from a photo. The copy may contain reading mistakes.') + '</div>';
   h += '<div class="card sc-ai">' + E(AI_NOTE()) + '</div>';
-  if (st.real && st.testmode && st.meta) h += '<div class="sc-meta">Test: ' + (st.fbModus === 'kurz' ? 'Short' : 'Full') + ' · ' + E(st.meta.model) + ' · ' + (st.meta.ms / 1000).toFixed(1) + ' s' + (st.meta.cost ? ' · Tokens: ' + st.meta.cost.inT + ' in / ' + st.meta.cost.outT + ' out · ca. $' + st.meta.cost.usd.toFixed(5) : '') + (fb.dropped ? ' · ' + fb.dropped + ' unsichere Rechtschreib-Einträge ausgeblendet' : '') + '</div>';
+  if (!LIVE && st.real && st.testmode && st.meta) h += '<div class="sc-meta">Test: ' + (st.fbModus === 'kurz' ? 'Short' : 'Full') + ' · ' + E(st.meta.model) + ' · ' + (st.meta.ms / 1000).toFixed(1) + ' s' + (st.meta.cost ? ' · Tokens: ' + st.meta.cost.inT + ' in / ' + st.meta.cost.outT + ' out · ca. $' + st.meta.cost.usd.toFixed(5) : '') + (fb.dropped ? ' · ' + fb.dropped + ' unsichere Rechtschreib-Einträge ausgeblendet' : '') + '</div>';
   return h;
 }
 
@@ -867,7 +873,7 @@ function korrItems(text, corrected) {
   const ta = tokenize(text), tb = tokenize(corrected);
   const edits = diffTok(ta.map(x => x.w), tb.map(x => x.w));
   const isP = w => !/[\p{L}\p{N}]/u.test(w);
-  const items = []; let tooBig = 0;
+  let items = []; let tooBig = 0;
   const split = [];
   edits.forEach(ed0 => {
     let ed = ed0;
@@ -900,8 +906,17 @@ function korrItems(text, corrected) {
       wrong = prev.w; from = to = ed.a0 - 1;
       right = ins.every(d => isP(d.w)) ? prev.w + insTxt : prev.w + ' ' + insTxt;
     }
-    const context = text.slice(ta[Math.max(0, from - 1)].s, ta[Math.min(ta.length - 1, to + 1)].e);
+    const context = text.slice(ta[Math.max(0, from - 4)].s, ta[Math.min(ta.length - 1, to + 3)].e);
     items.push({ wrong: wrong, right: right, context: context, off: ta[from].s });
+  });
+  /* Reine Komma-Änderungen: Englisch braucht kaum Kommas. Hinzufügen und Streichen vor Bindewörtern ist Geschmack, kein Fehler. */
+  const CONJ = /^(because|but|so|and|or|when|while|although|though|as|after|before|until|then|who|which|if|since|that|whose)$/i;
+  items = items.filter(it => {
+    const plainW = it.wrong.replace(/,/g, ''), plainR = it.right.replace(/,/g, '');
+    if (plainW !== plainR || it.wrong === it.right || it.right === '(delete)') return true;
+    if (it.right.split(',').length > it.wrong.split(',').length) return false;
+    const nx = (text.slice((it.off || 0) + it.wrong.length).match(/^\s*([A-Za-z]+)/) || [])[1] || '';
+    return !CONJ.test(nx);
   });
   return { items: items, tooBig: tooBig };
 }
@@ -916,7 +931,11 @@ function ruleChecks(text, items) {
   ta.forEach((t, i) => {
     if (covered(i)) return;
     const w = t.w, lo = w.toLowerCase();
-    if (w === 'i') add(i, 'I', 'capital', L('«I» schreibt man immer gross.', '"I" is always a capital letter.'));
+    const pt = i > 0 ? ta[i - 1].w : '', ppw = i > 1 ? ta[i - 2].w : '', gap = i > 0 ? text.slice(ta[i - 1].e, t.s) : '';
+    const startAfterStop = /^[.!?]+$/.test(pt) && /^\s+$/.test(gap) && /\p{L}{3,}/u.test(ppw) && !/^(etc|vs|approx|pm|am)$/i.test(ppw);
+    const startOfLine = /^[.!?]+$/.test(pt) && /\n/.test(gap);
+    if (w !== 'i' && /^[a-z]/.test(w) && (i === 0 || startAfterStop || startOfLine)) add(i, w[0].toUpperCase() + w.slice(1), 'capital', L('Am Satzanfang schreibt man gross.', 'A sentence starts with a capital letter.'));
+    else if (w === 'i') add(i, 'I', 'capital', L('«I» schreibt man immer gross.', '"I" is always a capital letter.'));
     else if (DAYS_MONTHS.indexOf(w) !== -1) add(i, w[0].toUpperCase() + w.slice(1), 'capital', L('Wochentage und Monate schreibt man gross.', 'Days and months start with a capital letter.'));
     else if (APOS[lo] && (w === lo || w === lo[0].toUpperCase() + lo.slice(1))) add(i, w === lo || /^I/.test(APOS[lo]) ? APOS[lo] : APOS[lo][0].toUpperCase() + APOS[lo].slice(1), 'punct', L('Hier fehlt der Apostroph.', 'The apostrophe is missing.'));
   });

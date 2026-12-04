@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.24.1
+- Writing Coach: Komma-Änderungen vor Bindewörtern (because, but, so …) werden nicht mehr als Fehler angezeigt; Komma-Splice mit Punkt statt Strichpunkt.
+- Neue Regel: kleingeschriebener Satz- oder Zeilenanfang wird markiert (Abkürzungen ausgenommen).
+- Wortstatistik ignoriert Namen. Erklärungen sind ganze Sätze; Fehlertypen genauer; mehr Umgebung pro Fehler für die KI.
+- Test-Fusszeile nur noch ausserhalb der echten Seite. Worker-Prompts entsprechend aktualisiert.
+
 ## 2.24
 - **Neu: Writing Coach (✍️) auf dem Startbildschirm.** Marty gibt Feedback zu einem selbst geschriebenen englischen Text: Der ganze Text wird korrigiert (Temperatur 0), die App vergleicht Wort für Wort und markiert die Stellen im Text; eine zweite Anfrage ordnet jede Korrektur ein (Rechtschreibung, Grammatik, Zeitform, Zeichensetzung/Gross, Wortwahl). Lange Texte werden in Abschnitte geteilt. Dazu Rückmeldung zu Inhalt, Satzbau und Stil, Überarbeitungsschritte und «Erkläre das» pro Stelle.
 - Niveau A/B/C, Schuljahr (Year 2/3), Textsorte (pro Unit passende Vorschläge aus den Schreibaufträgen der Units), Bereiche wählbar, Modus «kurz» oder «ausführlich», Feedback auf Deutsch oder Englisch. Optional Unit-Bezug (Grammatikthemen der Unit) und Schreibauftrag.
