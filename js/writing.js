@@ -130,6 +130,8 @@ const UNIT_SORTEN = {
   3: { 1: ['aboutme', 'diary', 'news', 'story'], 2: ['review', 'place', 'opinion'], 3: ['advice', 'opinion'], 4: ['plans', 'story'], 5: ['aboutme', 'diary'], 6: ['process', 'opinion', 'report'], 7: ['news', 'story'], 8: ['advice', 'opinion', 'place'] }
 };
 const unitSorten = () => ((UNIT_SORTEN[st.jahr] || {})[st.unit] || []).filter(id => findText(id));
+const unitTasks = () => (window.WTASKS ? window.WTASKS.list(st.jahr, st.unit) : []);
+const curTask = () => { const l = unitTasks(); return st.taskId >= 0 && l[st.taskId] && st.task.trim() === l[st.taskId].e ? l[st.taskId] : null; };
 const sorteObj = id => { const x = findText(id) || TEXTS[0]; return { id: x.id, en: x.en, t: x.t, c: x.c.map(m => m[0]) }; };
 
 function effAreas(fokus) { const f = Array.isArray(fokus) ? fokus : []; const all = AREAS.map(a => a.id); return f.length ? all.filter(id => f.indexOf(id) !== -1) : all; }
@@ -413,7 +415,7 @@ const AI_NOTE = () => L('Dieses Feedback wurde von einer KI erstellt. Sie kann s
 
 const st = {
   diag: null, korrText: '', remaining: null, bench: null, benchSel: 'short', benchModels: 'mistral-small-2603, mistral-medium-latest, mistral-large-latest',
-  jahr: 2, unit: -1, sorte: 'email_inf', modus: null, lang: 'de', fokus: [], text: '', task: '',
+  jahr: 2, unit: -1, taskId: -1, sorte: 'email_inf', modus: null, lang: 'de', fokus: [], text: '', task: '',
   fb: null, real: false, meta: null, cmp: null, hadSp: false, fbModus: 'kurz', fbNiv: 'B',
   loading: false, err: '', expl: {}, explBusy: {}, explN: 0, items: [], ctx: null, prev: null, extra: null,
   key: '', modelKurz: 'mistral-small-2603', modelFull: 'mistral-small-2603', modelPhoto: 'mistral-small-2603', testmode: true,
@@ -611,14 +613,15 @@ function screenHtml() {
     '<label class="sc-l">' + L('Stufe', 'Stage') + '</label>' + chips([2, 3].map(x => ({ v: x, l: stageLbl(x) })), v => st.jahr === Number(v), 'sc-jahr') +
     '<label class="sc-l" for="sc-unit">' + L('Unit (freiwillig)', 'Unit (optional)') + '</label><select id="sc-unit"><option value="-1">' + L('Keine Unit', 'No unit') + '</option>' + units.map(u => '<option value="' + u.u + '"' + (st.unit === u.u ? ' selected' : '') + '>' + E(typeof unitName === 'function' ? unitName(u) : 'Unit ' + u.u) + '</option>').join('') + '</select>' +
     (st.unit >= 0 ? '<div class="muted" style="margin-top:.3rem">' + L('Der Coach prüft, ob Grammatik und Wörter dieser Unit vorkommen: ', 'The coach checks if grammar and words of this unit appear: ') + E(unitTopics(st.jahr, st.unit).map(t => t.name).join(', ')) + '</div>' : '') +
+    (unitTasks().length ? '<div class="sc-hint" style="margin-top:.5rem"><span class="muted">' + L('Schreibaufträge in Unit ' + st.unit + ' (tippen):', 'Writing tasks in Unit ' + st.unit + ' (tap):') + '</span><div style="display:flex;flex-direction:column;gap:.35rem;margin-top:.35rem">' + unitTasks().map((t, i) => '<button type="button" class="btn sm" style="text-align:left" data-a="sc-utask" data-v="' + i + '"' + (st.taskId === i ? ' aria-pressed="true"' : '') + '>S. ' + t.p + ' · ' + E(L(t.d, t.t)) + ' <span class="muted">(' + E(window.WTASKS.umfang(t, L(true, false))) + ')</span></button>').join('') + '</div></div>' : '') +
     '<label class="sc-l" for="sc-sorte">' + L('Textsorte', 'Text type') + '</label><select id="sc-sorte">' + TEXTS.map(t => '<option value="' + t.id + '"' + (t.id === st.sorte ? ' selected' : '') + '>' + E(L(t.de, t.en)) + '</option>').join('') + '</select>' +
-    (unitSorten().length ? '<div class="sc-hint" style="margin-top:.4rem"><span class="muted">' + L('Passt zu Unit ' + st.unit + ':', 'Fits Unit ' + st.unit + ':') + '</span> ' + unitSorten().map(id => '<button type="button" class="btn sm" data-a="sc-sorte" data-v="' + id + '"' + (id === st.sorte ? ' aria-pressed="true"' : '') + '>' + E(L(findText(id).de, findText(id).en)) + '</button>').join(' ') + '</div>' : '') +
+    (!unitTasks().length && unitSorten().length ? '<div class="sc-hint" style="margin-top:.4rem"><span class="muted">' + L('Passt zu Unit ' + st.unit + ':', 'Fits Unit ' + st.unit + ':') + '</span> ' + unitSorten().map(id => '<button type="button" class="btn sm" data-a="sc-sorte" data-v="' + id + '"' + (id === st.sorte ? ' aria-pressed="true"' : '') + '>' + E(L(findText(id).de, findText(id).en)) + '</button>').join(' ') + '</div>' : '') +
     '<ul class="sc-crit">' + s.c.map(m => '<li>' + E(L(m[1], m[0])) + '</li>').join('') + '</ul>' +
     '<label class="sc-l">' + L('Feedback', 'Feedback') + '</label>' + chips([{ v: 'kurz', l: L('Kurz', 'Short') }, { v: 'ausfuehrlich', l: L('Ausführlich', 'Detailed') }], v => mo === v, 'sc-modus') +
     '<label class="sc-l">' + L('Sprache des Feedbacks', 'Language of the feedback') + '</label>' + chips([{ v: 'de', l: 'Deutsch' }, { v: 'en', l: 'English' }], v => st.lang === v, 'sc-lang') +
     '<label class="sc-l">' + L('Worauf soll ich achten?', 'What should I look at?') + '</label>' + chips(fokusItems, fokusOn, 'sc-fokus') +
     '<div class="muted" style="margin-top:.4rem">' + (st.fokus.length ? L('Nur die gewählten Bereiche werden geprüft.', 'Only the chosen areas are checked.') : L('Allgemein: Feedback zu allen Bereichen. Tippe einen Bereich an, um selbst auszuwählen.', 'Overall: feedback on all areas. Tap an area to choose yourself.')) + '</div></div>';
-  h += '<div class="card"><h3 style="margin-top:0">2. ' + L('Deine Aufgabe (freiwillig)', 'Your task (optional)') + '</h3><textarea id="sc-task" style="min-height:90px" maxlength="600" placeholder="' + E(L('z. B. Write an email to your penfriend. Say where you were, what you did and ask two questions.', 'e.g. Write an email to your penfriend. Say where you were, what you did and ask two questions.')) + '">' + E(st.task) + '</textarea><div class="muted" style="margin-top:.3rem">' + L('Wenn du die Aufgabenstellung einfügst, prüft der Coach, ob du alles erfüllt hast.', 'If you paste the task, the coach checks whether you did everything.') + '</div></div>';
+  h += '<div class="card"><h3 style="margin-top:0">2. ' + L('Deine Aufgabe (freiwillig)', 'Your task (optional)') + '</h3><textarea id="sc-task" style="min-height:90px" maxlength="600" placeholder="' + E(L('z. B. Write an email to your penfriend. Say where you were, what you did and ask two questions.', 'e.g. Write an email to your penfriend. Say where you were, what you did and ask two questions.')) + '">' + E(st.task) + '</textarea>' + (curTask() ? '<div class="sc-hint" style="margin-top:.3rem"><b>' + L('Erwartet:', 'Expected:') + '</b> ' + E(window.WTASKS.umfang(curTask(), L(true, false))) + '</div>' : '') + '<div class="muted" style="margin-top:.3rem">' + L('Wenn du die Aufgabenstellung einfügst, prüft der Coach, ob du alles erfüllt hast.', 'If you paste the task, the coach checks whether you did everything.') + '</div></div>';
   h += '<div class="card"><h3 style="margin-top:0">3. ' + L('Dein Text', 'Your text') + '</h3>' +
     '<div class="sc-photo"><button type="button" class="btn sm" data-a="sc-photo">📷 ' + L('Handschrift fotografieren / Bild oder PDF wählen', 'Photograph handwriting / choose image or PDF') + '</button>' +
     '<input type="file" id="sc-file" accept="image/*,application/pdf" style="display:none">' +
@@ -1020,7 +1023,7 @@ async function go() {
   const areas = effAreas(st.fokus), mo = curModus();
   let hadSp = areas.indexOf('spelling') !== -1;
   const unit = st.unit >= 0 ? { nr: st.unit, topics: unitTopics(st.jahr, st.unit) } : null;
-  const c = { niv: niv(), jahr: st.jahr, sorte: st.sorte, sorteObj: sorteObj(st.sorte), text: text, modus: mo, areas: areas, lang: st.lang, unit: unit && unit.topics.length ? unit : null, task: st.task.trim() };
+  const c = { niv: niv(), jahr: st.jahr, sorte: st.sorte, sorteObj: sorteObj(st.sorte), text: text, modus: mo, areas: areas, lang: st.lang, unit: unit && unit.topics.length ? unit : null, task: (st.task.trim() + (curTask() ? ' Expected length: ' + window.WTASKS.umfang(curTask(), false) + '.' : '')).slice(0, 500) };
   resetResult(); st.loading = true; draw();
   const t0 = Date.now();
   try {
@@ -1087,7 +1090,8 @@ function onClick(e) {
   const a = b.dataset.a, v = b.dataset.v;
   switch (a) {
     case 'sc-niv': S.lvl = v; draw(); break;
-    case 'sc-jahr': st.jahr = Number(v); st.unit = -1; draw(); break;
+    case 'sc-jahr': st.jahr = Number(v); st.unit = -1; st.taskId = -1; draw(); break;
+    case 'sc-utask': { const t = unitTasks()[Number(v)]; if (t) { st.taskId = Number(v); st.task = t.e; st.sorte = t.s; resetResult(); draw(); } break; }
     case 'sc-modus': st.modus = v; draw(); break;
     case 'sc-sorte': st.sorte = v; resetResult(); draw(); break;
     case 'sc-lang': st.lang = v; draw(); break;
@@ -1127,7 +1131,7 @@ document.addEventListener('change', e => {
   const t = e.target;
   if (!t || !t.id || screen !== 'write') return;
   if (t.id === 'sc-sorte') { st.sorte = t.value; resetResult(); draw(); }
-  else if (t.id === 'sc-unit') { st.unit = Number(t.value); draw(); }
+  else if (t.id === 'sc-unit') { st.unit = Number(t.value); st.taskId = -1; draw(); }
   else if (t.id === 'sc-tm') { st.testmode = t.checked; draw(); }
   else if (t.id === 'sc-bsel') { st.benchSel = t.value; draw(); }
   else if (t.id === 'sc-ok') st.photoOk = t.checked;
