@@ -277,7 +277,7 @@ function cleanFeedback(fb, text, niv, modus, areas) {
   out.spelling.sort((a, b) => posOf(a, a.wrong) - posOf(b, b.wrong));
   out.limitSp = out.spelling.length > Lm.maxErr;
   out.spelling = out.spelling.slice(0, Lm.maxErr);
-  if (!Lm.kurz) {
+  {
     const seenK = new Set(), spSet = new Set(out.spelling.map(r => r.wrong));
     arr(fb && fb.corrections).forEach(k => {
       const typ = { gr: 'Gr', t: 'T', p: 'P', w: 'W' }[str(k && k.type).toLowerCase()];
@@ -290,8 +290,11 @@ function cleanFeedback(fb, text, niv, modus, areas) {
       seenK.add(pl); out.corrections.push({ typ: typ, place: pl, correction: co, note: str(k.note), sure: isSure(k) });
     });
     out.corrections.sort((a, b) => posOf(a, a.place) - posOf(b, b.place));
-    out.limitK = out.corrections.length > Lm.maxCor;
-    out.corrections = out.corrections.slice(0, Lm.maxCor);
+    const capK = Lm.kurz ? Math.max(0, Lm.maxErr - out.spelling.length) : Lm.maxCor;
+    out.limitK = out.corrections.length > capK;
+    out.corrections = out.corrections.slice(0, capK);
+  }
+  if (!Lm.kurz) {
     arr(fb && fb.steps).forEach(x => { if (str(x)) out.steps.push(str(x)); });
     out.steps = out.steps.slice(0, ab.steps);
     schritteOhneFehlerstellen(out);
@@ -415,7 +418,7 @@ const AI_NOTE = () => L('Dieses Feedback wurde von einer KI erstellt. Sie kann s
 
 const st = {
   diag: null, korrText: '', remaining: null, bench: null, benchSel: 'short', benchModels: 'mistral-small-2603, mistral-medium-latest, mistral-large-latest',
-  jahr: 2, unit: -1, taskId: -1, sorte: 'email_inf', modus: null, lang: 'de', fokus: [], text: '', task: '',
+  jahr: 2, unit: -1, taskId: -1, sorte: 'email_inf', modus: null, lang: null, fokus: [], text: '', task: '',
   fb: null, real: false, meta: null, cmp: null, hadSp: false, fbModus: 'kurz', fbNiv: 'B',
   loading: false, err: '', expl: {}, explBusy: {}, explN: 0, items: [], ctx: null, prev: null, extra: null,
   key: '', modelKurz: 'mistral-small-2603', modelFull: 'mistral-small-2603', modelPhoto: 'mistral-small-2603', testmode: true,
@@ -423,7 +426,7 @@ const st = {
 };
 
 const niv = () => S.lvl;
-const curModus = () => st.modus || NIV[niv()].modus;
+const curModus = () => st.modus || 'kurz';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 function draw() { const y = window.scrollY; renderWrite(true); window.scrollTo(0, y); }
 function resetResult() { st.sel = null; st.rawDebug = ''; st.fb = null; st.cmp = null; st.expl = {}; st.explBusy = {}; st.explN = 0; st.err = ''; st.extra = null; }
@@ -739,16 +742,49 @@ async function postJson(url, key, body) {
     return await res.json();
   } finally { clearTimeout(timer); }
 }
+/* PDF → Bilder (im Gerät, mit pdf.js aus js/vendor). Nur nötig, wenn der Worker abschreibt (kein eigener Key). */
+function loadPdfJs() {
+  if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+  return new Promise((resolve, reject) => {
+    const sc = document.createElement('script'); sc.src = 'js/vendor/pdf.min.js';
+    sc.onload = () => { try { window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'js/vendor/pdf.worker.min.js'; resolve(window.pdfjsLib); } catch (e) { reject(e); } };
+    sc.onerror = () => reject(new Error(L('Die PDF-Funktion konnte nicht geladen werden.', 'The PDF tool could not be loaded.')));
+    document.head.appendChild(sc);
+  });
+}
+async function pdfToImages(dataUrl, maxPages) {
+  const lib = await loadPdfJs();
+  const bin = atob(dataUrl.slice(dataUrl.indexOf(',') + 1)), bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  const pdf = await lib.getDocument({ data: bytes }).promise;
+  const n = Math.min(pdf.numPages, maxPages), out = [];
+  for (let i = 1; i <= n; i++) {
+    const page = await pdf.getPage(i), v1 = page.getViewport({ scale: 1 });
+    const vp = page.getViewport({ scale: Math.min(3, 1600 / Math.max(v1.width, v1.height)) });
+    const c = document.createElement('canvas'); c.width = Math.round(vp.width); c.height = Math.round(vp.height);
+    const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
+    await page.render({ canvasContext: g, viewport: vp }).promise;
+    out.push(c.toDataURL('image/jpeg', 0.85));
+  }
+  return { images: out, total: pdf.numPages };
+}
 async function transcribe() {
   if (!st.photo || st.photoBusy) return;
   st.photoBusy = true; st.err = ''; draw();
   try {
-    let text = '';
+    let text = '', note = '';
     if (!st.key) {
-      if (st.photoPdf) throw new Error(L('PDF-Dateien gehen nur mit eigenem Key. Bitte ein Foto (JPG/PNG) verwenden.', 'PDF files only work with your own key. Please use a photo (JPG/PNG).'));
       st.photoDemo = false;
-      const d = await callW('foto', { image: st.photo });
-      text = cleanOcr(d.content);
+      if (st.photoPdf) {
+        const pj = await pdfToImages(st.photo, 4);
+        const parts = [];
+        for (const im of pj.images) { const d = await callW('foto', { image: im }); const t = cleanOcr(d.content); if (t) parts.push(t); }
+        text = parts.join('\n\n');
+        if (text && pj.total > pj.images.length) note = L('Nur die ersten ' + pj.images.length + ' Seiten wurden gelesen.', 'Only the first ' + pj.images.length + ' pages were read.');
+      } else {
+        const d = await callW('foto', { image: st.photo });
+        text = cleanOcr(d.content);
+      }
       if (!text) throw new Error(L('Es wurde kein Text erkannt. Bitte ein schärferes Foto versuchen.', 'No text was found. Please try a sharper photo.'));
     } else {
       st.photoDemo = false;
@@ -761,7 +797,7 @@ async function transcribe() {
       }
       if (!text) throw new Error(L('Es wurde kein Text erkannt. Bitte ein schärferes Foto versuchen.', 'No text was found. Please try a sharper photo.'));
     }
-    st.text = text; st.fromPhoto = true; st.photoOk = false; st.photoOrig = text; st.prev = null; resetResult();
+    st.text = text; st.fromPhoto = true; st.photoOk = false; st.photoOrig = text; st.prev = null; resetResult(); st.err = note;
   } catch (e) { st.err = (e.message || String(e)) + (e instanceof TypeError ? ' (Network error: connection or browser block?)' : ''); }
   st.photoBusy = false; draw();
 }
@@ -1043,8 +1079,7 @@ async function go() {
       const model = mo === 'kurz' ? st.modelKurz : st.modelFull;
       const usage = { prompt_tokens: 0, completion_tokens: 0 };
       let parsed, partErr = [];
-      if (mo === 'kurz') parsed = await askPart(model, c, { p: undefined, tok: 1200, temp: 0.2, name: 'Short' }, usage);
-      else { const pl = await runPipelineKorr(model, c, usage); parsed = pl.parsed; partErr = pl.teilFehler; st.diag = pl.diag; st.korrText = pl.korrText; }
+      { const pl = await runPipelineKorr(model, c, usage); parsed = pl.parsed; partErr = pl.teilFehler; st.diag = pl.diag; st.korrText = pl.korrText; }
       st.fb = cleanFeedback(parsed, text, c.niv, mo, areas);
       st.fb.teilFehler = partErr;
       if (partErr.indexOf(L('Rechtschreibung', 'Spelling')) !== -1) hadSp = false;
@@ -1081,6 +1116,7 @@ async function explain(id, itemOver) {
 
 /* ----- Einbindung in EnglishLab ----- */
 function renderWrite(keep) {
+  if (st.lang == null) st.lang = niv() === 'A' ? 'en' : 'de'; /* Startwert: A = English, B/C = Deutsch; danach bleibt die Wahl */
   screen = 'write'; topic = null;
   if (!keep) { try { setHeader(); setHH(); } catch (e) {} }
   document.body.classList.add('scw');
