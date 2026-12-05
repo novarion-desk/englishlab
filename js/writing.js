@@ -244,6 +244,7 @@ function istScheinfehler(f, ri, note, text) {
 }
 function cleanFeedback(fb, text, niv, modus, areas) {
   const Lm = limits(niv, modus), ab = ausbau(niv);
+  if (Lm.kurz) { Lm.maxErr = 999; Lm.maxCor = 999; } /* Kurz zeigt alle Fehler, nur weniger Rückmeldung */
   const out = { summary: str(fb && fb.summary), strengths: [], checklist: [], improve: [], areas: [], spelling: [], corrections: [], steps: [], rewrites: [], wordalts: [], unit: [], task: [], limitSp: false, limitK: false, dropped: 0 };
   const has = k => areas.indexOf(k) !== -1;
   arr(fb && fb.strengths).slice(0, Lm.maxGood).forEach(g => { if (g && str(g.point)) { const q = quotesOf(g, text, 2); out.strengths.push({ point: str(g.point), quotes: q, quote: q[0] || '' }); } });
@@ -290,7 +291,7 @@ function cleanFeedback(fb, text, niv, modus, areas) {
       seenK.add(pl); out.corrections.push({ typ: typ, place: pl, correction: co, note: str(k.note), sure: isSure(k) });
     });
     out.corrections.sort((a, b) => posOf(a, a.place) - posOf(b, b.place));
-    const capK = Lm.kurz ? Math.max(0, Lm.maxErr - out.spelling.length) : Lm.maxCor;
+    const capK = Lm.maxCor;
     out.limitK = out.corrections.length > capK;
     out.corrections = out.corrections.slice(0, capK);
   }

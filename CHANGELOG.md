@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2.25.1
-- Writing Coach: «Kurz» ist für alle Niveaus der Standard. «Kurz» sucht die Fehler jetzt gleich gründlich wie «Ausführlich» (Korrekturtext + Vergleich), zeigt aber nur höchstens 8 Fehler, 1 Stärke und 2 Tipps (ohne Schritte, Umformulierungen, Wortalternativen).
+- Writing Coach: «Kurz» ist für alle Niveaus der Standard. «Kurz» sucht die Fehler jetzt gleich gründlich wie «Ausführlich» (Korrekturtext + Vergleich), zeigt aber ALLE gefundenen Fehler, dazu nur 1 Stärke und 2 Tipps (ohne Schritte, Umformulierungen, Wortalternativen).
 - Writing Coach: Startsprache des Feedbacks je nach Niveau (A = English, B und C = Deutsch). Danach bleibt die Wahl des Schülers.
 - **Handschrift-Scan repariert:** Ohne eigenen Key lief die Abschrift bisher auf einen Beispieltext. Jetzt geht das Foto über den Worker (wie im Grammatik Trainer). PDF geht auch ohne Key: Die App wandelt die Seiten (bis 4) im Gerät in Bilder um (pdf.js in `js/vendor/`) und liest sie über den Worker.
 - Writing Coach: Knopf «Beispieltext» entfernt (nur «Leeren» bleibt).
