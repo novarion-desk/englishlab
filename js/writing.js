@@ -777,11 +777,20 @@ async function transcribe() {
     if (!st.key) {
       st.photoDemo = false;
       if (st.photoPdf) {
+        try {
+          const d = await callW('foto', { image: st.photo });
+          text = cleanOcr(d.content);
+        } catch (e0) {
+          if (e0 && (e0.code === 'device' || e0.code === 'global' || e0.code === 'ip')) throw e0;
+          text = '';
+        }
+        if (!text) {
         const pj = await pdfToImages(st.photo, 4);
         const parts = [];
         for (const im of pj.images) { const d = await callW('foto', { image: im }); const t = cleanOcr(d.content); if (t) parts.push(t); }
         text = parts.join('\n\n');
         if (text && pj.total > pj.images.length) note = L('Nur die ersten ' + pj.images.length + ' Seiten wurden gelesen.', 'Only the first ' + pj.images.length + ' pages were read.');
+        }
       } else {
         const d = await callW('foto', { image: st.photo });
         text = cleanOcr(d.content);
