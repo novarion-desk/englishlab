@@ -244,7 +244,7 @@ function istScheinfehler(f, ri, note, text) {
 }
 function cleanFeedback(fb, text, niv, modus, areas) {
   const Lm = limits(niv, modus), ab = ausbau(niv);
-  if (Lm.kurz) { Lm.maxErr = 999; Lm.maxCor = 999; } /* Kurz zeigt alle Fehler, nur weniger Rückmeldung */
+  Lm.maxErr = 999; Lm.maxCor = 999; /* Keine Fehlerlimits: Kurz und Ausführlich markieren und zeigen alle gefundenen Fehler, nur das Feedback ist unterschiedlich lang */
   const out = { summary: str(fb && fb.summary), strengths: [], checklist: [], improve: [], areas: [], spelling: [], corrections: [], steps: [], rewrites: [], wordalts: [], unit: [], task: [], limitSp: false, limitK: false, dropped: 0 };
   const has = k => areas.indexOf(k) !== -1;
   arr(fb && fb.strengths).slice(0, Lm.maxGood).forEach(g => { if (g && str(g.point)) { const q = quotesOf(g, text, 2); out.strengths.push({ point: str(g.point), quotes: q, quote: q[0] || '' }); } });
