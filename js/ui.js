@@ -44,7 +44,7 @@ const SEEN_KEY='el-seen',SEEN_MAX=6000;
 let seenMem={n:0,m:{}};
 try{const x=JSON.parse(localStorage.getItem(SEEN_KEY));if(x&&x.m)seenMem=x}catch(e){}
 function seenId(it){
- const s=String(it.sol);
+ const s=(it.src?String(it.src).replace(/<[^>]*>/g,' ')+' ':'')+String(it.sol);
  return s.toLowerCase().replace(/\[[^\]]*\]\s*$/,'').replace(/[^a-z0-9äöü]+/g,' ').trim();
 }
 function markSeen(it){

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.26.1
+- Knappe Übungen aufgefüllt: «Umformen» (mindestens 20 Aufgaben je Thema), «Zuordnen» (mehr Gruppen auf Niveau C) und die Steigerungsformen (mehr Adjektive).
+- Kurzantworten und Umformen: Die Erinnerung unterscheidet jetzt nach der Frage, nicht nur nach der Lösung.
+
 ## 2.26
 - **Viel mehr Übungssätze** (Rückmeldung aus dem Unterricht: Sätze wiederholten sich). Pro Grammatikthema jetzt rund 40 Sätze auf Niveau C, 65 auf B und 90 auf A. Mehr Aufgaben auch bei «Umformen», «Zuordnen», Modalverben, Vergleichen, Mengenwörtern und Präpositionen.
 - **Die App merkt sich, was schon dran war** (nur auf dem Gerät): Neue Aufgaben kommen zuerst, danach die, die am längsten zurückliegen, auch nach dem Schliessen der App.
