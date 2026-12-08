@@ -152,3 +152,5 @@
 3|The exam wasn't {nearly as hard} as I expected.|nearly so hard than/near as hard
 `).map(b=>{if(/the \{(?:[a-z]+est|most|least|best|worst)/.test(b.s)||/\b(the|one of the) ___/.test(b.s))b.sup=1;if(/ as /.test(b.s))b.as=1;return b});
 })();
+/* Kein Leerschlag zwischen Lücke und Satzzeichen (auch bei älteren Sätzen). */
+TOPICS.forEach(t=>{if(t.data&&t.data.bank)t.data.bank.forEach(b=>{b.s=b.s.replace(/___ +([.,!?])/g,'___$1')})});
