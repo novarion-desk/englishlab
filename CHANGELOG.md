@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.26
+- **Viel mehr Übungssätze** (Rückmeldung aus dem Unterricht: Sätze wiederholten sich). Pro Grammatikthema jetzt rund 40 Sätze auf Niveau C, 65 auf B und 90 auf A. Mehr Aufgaben auch bei «Umformen», «Zuordnen», Modalverben, Vergleichen, Mengenwörtern und Präpositionen.
+- **Die App merkt sich, was schon dran war** (nur auf dem Gerät): Neue Aufgaben kommen zuerst, danach die, die am längsten zurückliegen, auch nach dem Schliessen der App.
+- Fehler behoben: Doppelte «Zuordnen»-Aufgaben wurden nicht erkannt.
+
 ## 2.25.1
 - Writing Coach: Keine Fehlerlimits mehr, in keinem Niveau und in keinem Modus. Alle gefundenen Fehler werden gezeigt und im Text markiert. Der Unterschied zwischen «Kurz» und «Ausführlich» ist nur die Menge der Rückmeldung.
 - Writing Coach: «Kurz» ist für alle Niveaus der Standard. «Kurz» sucht die Fehler jetzt gleich gründlich wie «Ausführlich» (Korrekturtext + Vergleich), zeigt aber ALLE gefundenen Fehler, dazu nur 1 Stärke und 2 Tipps (ohne Schritte, Umformulierungen, Wortalternativen).

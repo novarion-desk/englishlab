@@ -29,6 +29,7 @@ TOPICS.push((()=>{
   ['Last week we ___ stay at home because it was snowing.','had to',['must','should'],3,'must','Vergangenheit: had to.|Past: had to.'],
   ['___ I call you later? I am busy now.','Should',['Do','Am'],3,'should','Should I …? = Soll ich …?|Should I …? = Do you want me to …?']
  ];
+ window.MODAL_SC=SC;
  const gnd=r=>r.m==='have to'?(r.S.th?'has to':'have to'):r.m;
  const rec=(mods,noI,noWe)=>({m:rnd(mods),S:rnd(SUBJ.filter(s=>!(noI&&s.nq)&&!(noWe&&s.ns))),vp:rnd(VP)});
  const stmt=r=>cap(r.S.t)+' '+gnd(r)+' '+r.vp+'.';

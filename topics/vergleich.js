@@ -14,7 +14,8 @@ TOPICS.push((()=>{
  const lvAdj=()=>ADJ.filter(x=>x.lv<=(S.lvl==='A'?3:S.lvl==='B'?2:1));
  const FACT=[['A giraffe','a horse','tall'],['A cheetah','a lion','fast'],['A car','a bike','expensive'],['The Rhine','the Aare','long'],['Mount Everest','the Matterhorn','high'],['Summer','winter','warm'],
   ['An elephant','a mouse','heavy'],['Zurich','Basel','big'],['A plane','a train','fast'],['Gold','silver','expensive'],['A mouse','a cat','small'],['A snail','a rabbit','slow'],['The Pacific','the Atlantic','big'],
-  ['Antarctica','Switzerland','cold'],['A lion','a cat','strong'],['Bern','Zurich','small'],['A castle','a skyscraper','old'],['A shark','a goldfish','dangerous']];
+  ['Antarctica','Switzerland','cold'],['A lion','a cat','strong'],['Bern','Zurich','small'],['A castle','a skyscraper','old'],['A shark','a goldfish','dangerous'],
+  ['An elephant','a horse','big'],['Russia','Switzerland','big'],['The Sun','the Earth','big'],['A blue whale','a dolphin','big'],['Africa','Europe','big'],['The Pacific','the Atlantic','big'],['A lion','a cat','big'],['Canada','Italy','big'],['Jupiter','Mars','big'],['A mouse','a rat','small'],['Switzerland','France','small'],['A bee','a bird of prey','small'],['The Moon','the Earth','small'],['A village','a city','small'],['A cheetah','a lion','fast'],['A plane','a train','fast'],['A car','a bicycle','fast'],['A horse','a cow','fast'],['A rocket','a plane','fast'],['A snail','a mouse','slow'],['A tortoise','a rabbit','slow'],['Walking','cycling','slow'],['A giraffe\'s neck','a horse\'s neck','long'],['The Nile','the Rhine','long'],['A marathon','a sprint','long'],['A year','a month','long'],['A python','an earthworm','long'],['Mount Everest','the Matterhorn','high'],['The Matterhorn','the Uetliberg','high'],['Mont Blanc','the Rigi','high'],['Antarctica','Europe','cold'],['Ice','water','cold'],['Winter in Norway','winter in Spain','cold'],['A freezer','a fridge','cold'],['Egypt','Iceland','warm'],['Summer','spring','warm'],['A wool jumper','a T-shirt','warm'],['The Sahara','the Alps','hot'],['Boiling water','tea with ice','hot'],['The Sun','a candle flame','hot'],['A car','a motorbike','heavy'],['A hippo','a sheep','heavy'],['A brick','a feather','heavy'],['An elephant','a car','heavy'],['A giraffe','a zebra','tall'],['An adult','a baby','tall'],['A skyscraper','a farmhouse','tall'],['The pyramids','the Eiffel Tower','old'],['Dinosaur bones','Roman coins','old'],['A grandmother','her grandchild','old'],['A gorilla','a human','strong'],['Steel','paper','strong'],['An ox','a goat','strong'],['A pencil','a laptop','cheap'],['A bus ticket','a plane ticket to Japan','cheap'],['Gold','iron','expensive'],['A new car','a new bike','expensive'],['A diamond','a glass bead','expensive']];
  const SUP=[['Mount Everest','mountain in the world','high'],['The blue whale','animal in the world','big'],['The cheetah','land animal','fast'],['Russia','country in the world','big'],
   ['The Vatican','country in the world','small'],['Antarctica','continent','cold'],['Jupiter','planet in our solar system','big'],['Mercury','planet in our solar system','small'],
   ['The Dufourspitze','mountain in Switzerland','high'],['The giraffe','land animal','tall']];
@@ -63,6 +64,8 @@ TOPICS.push((()=>{
   },
   choice(){
    const lv=S.lvl,mx=lv==='A'?3:lv==='B'?2:1;
+   const X=(window.CMP_MEHR||[]).filter(b=>b.lv<=mx);
+   if(X.length&&Math.random()<.75){const b=rnd(X),p=pickOpts(b.ok[0],[b.ok[0],...b.bad],2);return mkChoice(b.s,p.opts,p.idx,L('Welche Form passt?','Which form fits?'),b.sup?why.s():b.as?why.a():why.c())}
    if(lv!=='C'&&Math.random()<.4){
     const s=rnd(SUP.filter(x=>AD[x[2]].lv<=mx)),a=AD[s[2]];
     const p=pickOpts(a.s,[a.s,...badSup(a)],2);

@@ -3,6 +3,7 @@
 Englisch-Grammatik üben und nachlesen (Teaching Cockpit). Eigenständige App, unabhängig vom Tense Trainer.
 
 - 36 Themen in 6 Gruppen (Zeiten, Verben & Satzbau, Indirekte Rede, Nomen, Adjektive, Präpositionen); Ansicht «Themen» oder «Units» (`topics/zzzzz_units.js`)
+- **Übungsmenge (2.26):** Zusatzsätze in `topics/zz_zzm*.js` (Format steht in `zz_zzm0.js`), Zusatz für Umformen/Zuordnen in `topics/zzzzz_mehr_formen.js`. Gezeigte Aufgaben werden im Gerät gemerkt (`localStorage` `el-seen`, `js/ui.js`).
 - Übungen mit Niveau A/B/C, Regeln (📘), Arbeitsblatt mit Lösungen, Feedback, DE/EN
 - Lehrerbereich: Lehrer-Login (Firebase, gleiches Projekt wie Grammatik Trainer; Konto legt Kevin in der Firebase-Konsole an, das Passwort setzt man selber über «Passwort vergessen?»; angemeldet öffnet «Lehrer ✓» die Lehrer-Einstellungen mit Abmelden), Folien mit Präsentationsmodus (DE/EN, Übungsfolien, Hinweise). Ohne Anmeldung nur mit `?demo`.
 - Pro Thema die Buttons Theorie / Üben (/ Folien für Lehrpersonen)

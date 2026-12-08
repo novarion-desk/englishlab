@@ -39,9 +39,33 @@ async function askKI(ctx){
  kiBusy=false;
 }
 const seenG=new Set();
+/* Merkt sich auf dem Gerät, welche Aufgaben schon gezeigt wurden (auch nach dem Schliessen). */
+const SEEN_KEY='el-seen',SEEN_MAX=6000;
+let seenMem={n:0,m:{}};
+try{const x=JSON.parse(localStorage.getItem(SEEN_KEY));if(x&&x.m)seenMem=x}catch(e){}
+function seenId(it){
+ const s=String(it.sol);
+ return s.toLowerCase().replace(/\[[^\]]*\]\s*$/,'').replace(/[^a-z0-9äöü]+/g,' ').trim();
+}
+function markSeen(it){
+ const k=seenId(it);if(!k)return;
+ seenMem.m[k]=++seenMem.n;
+ const keys=Object.keys(seenMem.m);
+ if(keys.length>SEEN_MAX)keys.sort((a,b)=>seenMem.m[a]-seenMem.m[b]).slice(0,keys.length-SEEN_MAX).forEach(x=>delete seenMem.m[x]);
+ try{localStorage.setItem(SEEN_KEY,JSON.stringify(seenMem))}catch(e){}
+}
 function build(n){
  const out=[],seq=typeSeq(n),seen=new Set();
- for(const t of seq){let it,k=0;do{it=topic.gen[t]();k++}while((seen.has(it.sol)||seenG.has(it.sol))&&k<40);seen.add(it.sol);seenG.add(it.sol);it.kind=t;if(it.type==='fill'&&!it.instr)it.instr=topic.fillInstr?topic.fillInstr():L('Setze das passende Wort ein.','Fill in the correct word.');out.push(it)}
+ for(const t of seq){
+   /* Neue Aufgabe zuerst; sonst die, die am längsten nicht dran war. */
+   let it=null,best=Infinity,bestId='';
+   for(let k=0;k<150;k++){
+    const c=topic.gen[t](),id=seenId(c);
+    const age=(seen.has(id)||seenG.has(id))?Number.MAX_SAFE_INTEGER:(seenMem.m[id]||0);
+    if(!it||age<best){it=c;best=age;bestId=id}
+    if(age===0)break;
+   }
+   seen.add(bestId);seenG.add(bestId);it.kind=t;if(it.type==='fill'&&!it.instr)it.instr=topic.fillInstr?topic.fillInstr():L('Setze das passende Wort ein.','Fill in the correct word.');out.push(it)}
  return out;
 }
 const typeLabel=k=>{const t=topic.types().find(x=>x.k===k);return t?t.icon+' '+t.label:k};
@@ -170,6 +194,7 @@ function start(){
 const stemHtml=s=>esc(s).replace('___','<span class="gap">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>');
 function renderTask(){
  screen='task';const it=items[idx];answered=false;built=[];mpick=[];
+ markSeen(it);
  let body='';
  const instr=`<p class="instr">${it.instr||''}</p>`;
  if(it.type==='fill'){
