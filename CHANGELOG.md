@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.32
+- Test-Werkstatt: Voreingestellt sind Niveau A und 0 Aufgaben pro Fragetyp, auch wieder nach «Zum Ablauf».
+
 ## 2.31
 - Test-Werkstatt, Tense Trainer: **Zeiten wählbar** (Aufgaben gleichmässig verteilt) und neuer Fragetyp **Umformen** (nicht für Past continuous).
 

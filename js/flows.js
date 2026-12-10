@@ -1,5 +1,5 @@
 /* ===== Test-Werkstatt (nur Lehrpersonen): Blöcke zu einem Ablauf zusammenstellen, beamen, drucken. Speichern: js/flowsync.js ===== */
-const FL={mix:50,de:true,unit:'',tid:'zpf',lvl:'B',counts:{},countsFor:'',per:(()=>{try{return +localStorage.getItem('el-flper')===5?5:1}catch(e){return 1}})(),flows:null,cur:null,editing:null,open:new Set(),del:false,slides:[],si:0,shown:false};
+const FL={mix:50,de:true,unit:'',tid:'zpf',lvl:'A',counts:{},countsFor:'',per:(()=>{try{return +localStorage.getItem('el-flper')===5?5:1}catch(e){return 1}})(),flows:null,cur:null,editing:null,open:new Set(),del:false,slides:[],si:0,shown:false};
 const FL_KEY='el-flows';
 const flT=id=>TOPICS.find(t=>t.id===id&&hasEx(t));
 const flNew=()=>({id:'f'+Date.now(),title:'',blocks:[]});
@@ -94,7 +94,7 @@ function renderFlows(){
  if(!list.some(t=>t.id===FL.tid))FL.tid=list[0].id;
  if(FL.editing&&!f.blocks.includes(FL.editing))FL.editing=null;
  const types=flTypes(FL.tid,FL.lvl);
- if(FL.countsFor!==FL.tid){FL.countsFor=FL.tid;FL.counts={[types[0].k]:5}}
+ if(FL.countsFor!==FL.tid){FL.countsFor=FL.tid;FL.counts={}}
  const tn=FL.tid==='ztt'?flTenses():null;
  if(tn&&!FL.tenses)FL.tenses=tn.map(x=>x.k);
  const noRw=tn&&!FL.tenses.some(flRw);if(noRw)delete FL.counts.rewrite;
@@ -150,14 +150,14 @@ function flBind(){
   if(b.id==='flHome')return renderHome();
   if(b.id==='flBeam')return flBeam();
   if(b.id==='flPaper')return flPaper();
-  if(b.id==='flCancel'){stop();return R()}
+  if(b.id==='flCancel'){stop();FL.countsFor='';return R()}
   if(b.id==='flAdd'){
    const nb={tid:FL.tid,lvl:FL.lvl,forms:flTypes(FL.tid,FL.lvl).map(x=>x.k).filter(k=>FL.counts[k]>0),items:[]};
    if(!nb.forms.length)return;
    if(nb.tid==='zvf'){nb.mix=FL.mix;nb.de=FL.de}
    if(nb.tid==='ztt')nb.tenses=flTenses().map(x=>x.k).filter(k=>FL.tenses.includes(k));
    const x=FL.editing;if(x&&x.tid===nb.tid&&x.lvl===nb.lvl&&x.de===nb.de)nb.items=x.items.filter(it=>nb.forms.includes(it.kind)&&(!nb.tenses||(it.tense?nb.tenses.includes(it.tense):nb.tenses.length===flTenses().length)));
-   flFill(nb,FL.counts);if(!nb.items.length)return;if(x){Object.assign(x,nb);stop()}else B.push(nb);return R();
+   flFill(nb,FL.counts);if(!nb.items.length)return;if(x){Object.assign(x,nb);stop()}else B.push(nb);FL.countsFor='';return R();
   }
   if(b.id==='flDel'){
    if(!FL.del){FL.del=true;b.textContent=L('Löschen?','Delete?');setTimeout(()=>{FL.del=false;if(b.isConnected)b.textContent='🗑'},3000);return}
