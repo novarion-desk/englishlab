@@ -14,10 +14,10 @@ TOPICS.push((()=>{
   V('read','reads','read',['w:a book','w:the news','w:comics']),
   V('drink','drinks','drank',['w:tea','w:milk','w:water']),
   V('buy','buys','bought',['w:a new phone','w:bread','w:a ticket']),
-  V('see','sees','saw',['w:a film','w:your friends']),
+  V('see','sees','saw',['w:a film','h:your friends']),
   V('write','writes','wrote',['w:emails','w:a letter','w:a story']),
   V('make','makes','made',['w:lunch','w:a cake','w:a video']),
-  V('have','has','had',['w:a dog','w:a bike','w:two brothers']),
+  V('have','has','had',['w:a dog','w:a bike','w:a cat']),
   V('listen','listens','listened',['n:to music','n:to the radio','n:to podcasts']),
   V('live','lives','lived',['p:in Zurich','p:in a small town','p:near the station']),
   V('work','works','worked',['p:in a shop','p:in a hospital','p:at a bank']),
@@ -25,21 +25,23 @@ TOPICS.push((()=>{
   V('go','goes','went',['p:to school','p:to the cinema','p:to the gym']),
   V('walk','walks','walked',['p:to school','p:in the park']),
   V('swim','swims','swam',['p:in the lake','p:in the pool']),
-  V('meet','meets','met',['w:friends','w:my cousins']),
-  V('call','calls','called',['w:a friend','w:the doctor','w:the dentist']),
-  V('help','helps','helped',['w:a classmate','w:our neighbour']),
+  V('meet','meets','met',['h:friends','h:my cousins']),
+  V('call','calls','called',['h:a friend','h:the doctor','h:the dentist']),
+  V('help','helps','helped',['h:a classmate','h:our neighbour']),
   V('cook','cooks','cooked',['w:dinner','w:pasta','w:a big meal']),
   V('sing','sings','sang',['w:a song','p:in the choir']),
   V('take','takes','took',['w:the bus','w:photos']),
-  V('visit','visits','visited',['w:our grandparents','w:a museum'])
+  V('visit','visits','visited',['h:our grandparents','w:a museum'])
  ];
- const TM={PS:['every day','on Saturdays','every morning','at the weekend','after school'],PaS:['yesterday','last week','last night','two days ago','on Saturday']};
+ const TM={PS:['every day','on Saturdays','every morning','at the weekend','after school'],PaS:['yesterday','last week','last night','two days ago','last Saturday']};
  const TNAME={PS:'Present Simple',PaS:'Past Simple'};
  const tenses=()=>S.lvl==='C'?['PS']:(sub('q').length?sub('q'):['PS']);
  function rec(noI,noWe){
   const v=rnd(VERBS),o=rnd(v.objs),t=rnd(tenses());
   const subj=rnd(SUBJ.filter(s=>!(noI&&s.nq)&&!(noWe&&s.ns)));
-  return {v,o,t,S:subj,tm:(t==='PaS'||Math.random()<.5)?rnd(TM[t]):''};
+  /* Zustandsverben passen nicht zu «every morning» oder «last night» */
+  const state=['like','have','live'].includes(v.i);
+  return {v,o,t,S:subj,tm:state?(t==='PaS'?'last year':''):(t==='PaS'||Math.random()<.5)?rnd(TM[t]):''};
  }
  const vf=r=>r.t==='PaS'?r.v.p:(r.S.th?r.v.s:r.v.i);
  const aux=r=>r.t==='PaS'?'did':(r.S.th?'does':'do');
@@ -55,7 +57,9 @@ TOPICS.push((()=>{
  };
  const gen={
   fill(){
-   const r=rec(1);
+   /* nur Zeitangaben, die Present und Past eindeutig machen */
+   let r=rec(1);while(['like','have','live'].includes(r.v.i))r=rec(1);
+   if(r.t==='PS')r.tm=rnd(['every day','on Saturdays','every morning']);
    if(Math.random()<.5){
     const a=aux(r),con=a==='does'?"doesn't":a==='do'?"don't":"didn't";
     return mkFill(cap(r.S.t)+' ',' '+r.v.i+' '+r.o.o+tmS(r)+'.',[con,a+' not'],L('verneint','negative'),why.n());
@@ -83,14 +87,16 @@ TOPICS.push((()=>{
   short(){
    const r=rec(1,1),yes=Math.random()<.5,a=aux(r);
    const ans=yes?'Yes, '+r.S.ans+' '+a+'.':'No, '+r.S.ans+' '+a+"n't.";
-   const it=mkText(ques(r),L('Antworte mit einer Kurzantwort: ','Give a short answer: ')+(yes?'Yes':'No'),[ans,...(yes?[]:['No, '+r.S.ans+' '+a+' not.'])],why.s());
+   const it=mkText(ques(r),L('Antworte mit einer Kurzantwort: ','Give a short answer: ')+(yes?'Yes':'No'),[ans,...(yes?[]:['No, '+r.S.ans+' '+a+' not.']),
+    /* «you» kann auch «we» heissen, die Lehrperson auch «she» */
+    ...(r.S.t==='you'?['we']:r.S.t==='the teacher'?['she']:[]).flatMap(p=>{const x=p==='we'&&a==='does'?'do':a;return yes?['Yes, '+p+' '+x+'.']:['No, '+p+' '+x+"n't.",'No, '+p+' '+x+' not.']})],why.s());
    it.instr=L('Antworte mit einer Kurzantwort: ','Give a short answer: ')+'<b>'+(yes?'Yes':'No')+'</b>';return it;
   },
   whq(){
    const kind=rnd(['w','p','who']);let r;
-   for(let i=0;i<40;i++){r=rec(1);if(kind==='who'&&!r.S.who)continue;if(kind==='w'&&r.o.k!=='w')continue;if(kind==='p'&&r.o.k!=='p')continue;break}
+   for(let i=0;i<40;i++){r=rec(1);if(kind==='who'&&!r.S.who)continue;if(kind==='w'&&r.o.k!=='w'&&r.o.k!=='h')continue;if(kind==='p'&&r.o.k!=='p')continue;break}
    if(kind==='who'&&!r.S.who)r.S=rnd(SUBJ.filter(s=>s.who));
-   if(kind==='w'&&r.o.k!=='w'){r.v=VERBS[0];r.o=r.v.objs[0]}
+   if(kind==='w'&&r.o.k!=='w'&&r.o.k!=='h'){r.v=VERBS[0];r.o=r.v.objs[0]}
    if(kind==='p'&&r.o.k!=='p'){r.v=VERBS.find(v=>v.i==='live');r.o=r.v.objs[0]}
    let src,q,wh;
    if(kind==='who'){
@@ -98,11 +104,11 @@ TOPICS.push((()=>{
     src='<mark class="t">'+esc(cap(r.S.t))+'</mark> '+esc(vf(r))+' '+esc(r.o.o)+esc(tmS(r))+'.';
     q='Who '+(r.t==='PaS'?r.v.p:r.v.s)+' '+r.o.o+tmS(r)+'?';
    }else{
-    wh=kind==='w'?'What':'Where';
+    wh=kind==='p'?'Where':r.o.k==='h'?'Who':'What';
     src=esc(cap(r.S.t))+' '+esc(vf(r))+' <mark class="t">'+esc(r.o.o)+'</mark>'+esc(tmS(r))+'.';
     q=wh+' '+aux(r)+' '+r.S.t+' '+r.v.i+tmS(r)+'?';
    }
-   return {type:'text',src,instr:L('Frage nach dem markierten Teil. Beginne mit <b>'+wh+'</b>.','Ask about the highlighted part. Start with <b>'+wh+'</b>.'),answers:[q],sol:q,why:why.w()};
+   return {type:'text',src,instr:L('Frage nach dem markierten Teil. Beginne mit <b>'+wh+'</b>.','Ask about the highlighted part. Start with <b>'+wh+'</b>.'),answers:kind==='w'&&wh==='Who'?[q,'Whom'+q.slice(3)]:[q],sol:q,why:why.w()};
   }
  };
  return {id:'q',grp:'verben',ic:'❓',ready:1,fillInstr:()=>L('Setze das passende Hilfsverb ein.','Fill in the correct auxiliary.'),

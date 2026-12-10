@@ -17,7 +17,7 @@
   /* Niveau|Art|Satz|Antwort|falsch/falsch */
   `1|can|My sister ___ play the violin. She is very good.|can|mustn't/has to
 1|can|Penguins are birds, but they swim well. They ___ stay under water for minutes.|can|mustn't/has to
-1|can|___ I borrow your pencil, please?|Can|Am/Do
+1|can|___ I borrow your pencil, please?|Can|Am/Have
 1|can|I ___ see the sea from my window. It is beautiful.|can|mustn't/have to
 1|can|Parrots ___ copy human voices.|can|mustn't/has to
 1|cant|It is too dark. I ___ see anything.|can't|mustn't have to/don't have to
@@ -73,11 +73,11 @@
 3|could|___ you speak a bit more slowly, please? I'm still learning.|Could|Must/Are
 3|had|Did you ___ pay extra for the bag?|have to|had to/must
 3|had|He didn't ___ wait long. The doctor saw him at once.|have to|had to/must
-3|dont|You ___ shout. I can hear you perfectly well.|don't have to|can't to/haven't to
+3|dont|You ___ shout. I can hear you perfectly well.|don't have to|can't to/hasn't to
 3|dont|We ___ get up early last Sunday, so we slept until ten.|didn't have to|mustn't/hadn't to
 3|mustnt|You ___ forget your passport, or they won't let you on the plane.|mustn't|don't have to/can
 3|have|Will you ___ take the exam again?|have to|must/has to
-3|should|___ we invite the neighbours, do you think?|Should|Do/Are
+3|should|___ we invite the neighbours, do you think?|Should|Have/Are
 3|should|You look exhausted. Perhaps you ___ take a break.|should|mustn't/can't
 3|cant|They ___ get in without a key, and the key is lost.|can't|don't have to/shouldn't to
 3|have|Our dog ___ stay outside when we eat. That's our rule.|has to|have to/can to`

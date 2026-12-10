@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.44
+- Grammatikthemen gegengelesen: «falsche» Auswahlen und Sätze ersetzt, die richtiges Englisch waren (u. a. Passiv, used to, Präpositionen, Infinitiv des Zwecks).
+- Fragen: bei Personen «Who» statt «What»; keine Sätze wie «has a dog every morning»; eindeutige Zeitangaben beim Einsetzen.
+- Modalverben: keine Sätze wie «I have to call me»; kein richtiger Satz mehr als Fehler.
+- Weitere richtige Lösungen bei Umformen und Kurzantworten.
+
 ## 2.43
 - Zeitformen: Sätze mit Lösung in einer anderen Zeit kommen nur, wenn beide Zeiten gewählt sind (Tense Trainer, Test-Werkstatt) bzw. das Unterthema bewusst angetippt ist; Klammer nennt dann beide Zeiten.
 - «Welcher Satz ist richtig?» im Tense Trainer nur noch aus den gewählten Zeiten.

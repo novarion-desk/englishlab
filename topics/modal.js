@@ -7,7 +7,7 @@ TOPICS.push((()=>{
   ['Look! That dog ___ swim very well.','can',['must','should'],1,'can','can = Fähigkeit.|can = ability.'],
   ['She is only three, so she ___ read yet.',"can't",['must','should'],1,'can','can\'t = nicht können.|can\'t = not able to.'],
   ['He ___ speak three languages. He is amazing!','can',["mustn't",'should'],1,'can','can = Fähigkeit.|can = ability.'],
-  ['___ I open the window, please? It is very hot in here.','Can',['Do','Am'],1,'can','Bitte um Erlaubnis: Can I …?|Asking for permission: Can I …?'],
+  ['___ I open the window, please? It is very hot in here.','Can',['Have','Am'],1,'can','Bitte um Erlaubnis: Can I …?|Asking for permission: Can I …?'],
   ['You ___ eat so much sugar. It is bad for your teeth.',"shouldn't",['can','must'],1,'should','shouldn\'t = Rat, etwas nicht zu tun.|shouldn\'t = advice not to do something.'],
   ['You look tired. You ___ go to bed early tonight.','should',["mustn't","don't have to"],1,'should','should = Rat.|should = advice.'],
   ['I have a bad cold. I ___ see a doctor.','should',["mustn't","don't have to"],1,'should','should = Rat.|should = advice.'],
@@ -27,11 +27,13 @@ TOPICS.push((()=>{
   ['She ___ come to the party if she does not want to. It is her choice.',"doesn't have to",["mustn't","can't"],2,'must','doesn\'t have to = nicht nötig.|doesn\'t have to = not necessary.'],
   ['I am sorry, you ___ park here. It is a private car park.',"can't",["don't have to",'should'],3,'can','can\'t = nicht erlaubt.|can\'t = not allowed.'],
   ['Last week we ___ stay at home because it was snowing.','had to',['must','should'],3,'must','Vergangenheit: had to.|Past: had to.'],
-  ['___ I call you later? I am busy now.','Should',['Do','Am'],3,'should','Should I …? = Soll ich …?|Should I …? = Do you want me to …?']
+  ['___ I call you later? I am busy now.','Should',['Have','Am'],3,'should','Should I …? = Soll ich …?|Should I …? = Do you want me to …?']
  ];
  window.MODAL_SC=SC;
  const gnd=r=>r.m==='have to'?(r.S.th?'has to':'have to'):r.m;
- const rec=(mods,noI,noWe)=>({m:rnd(mods),S:rnd(SUBJ.filter(s=>!(noI&&s.nq)&&!(noWe&&s.ns))),vp:rnd(VP)});
+ const rec=(mods,noI,noWe)=>{const m=rnd(mods),S=rnd(SUBJ.filter(s=>!(noI&&s.nq)&&!(noWe&&s.ns)));
+  /* nicht «I call me» oder «we help us» */
+  return {m,S,vp:rnd(VP.filter(v=>!(S.t==='I'&&v==='call me')&&!(S.t==='we'&&v==='help us')))}};
  const stmt=r=>cap(r.S.t)+' '+gnd(r)+' '+r.vp+'.';
  const ques=r=>r.m==='have to'?(r.S.th?'Does':'Do')+' '+r.S.t+' have to '+r.vp+'?':cap(r.m)+' '+r.S.t+' '+r.vp+'?';
  const negForms=r=>r.m==='can'?["can't",'cannot','can not']:r.m==='should'?["shouldn't",'should not']:r.m==='must'?["mustn't",'must not']:(r.S.th?["doesn't have to",'does not have to']:["don't have to",'do not have to']);
@@ -48,10 +50,11 @@ TOPICS.push((()=>{
  };
  const gen={
   fill(){const sc=rnd(scs());const all=[sc[1],...sc[2]];const o=sc[0].indexOf('___');
-   const ALT={"mustn't":["can't",'must not','cannot'],"can't":['cannot','can not',"mustn't"],"shouldn't":['should not'],"don't have to":['do not have to'],"doesn't have to":['does not have to'],'must':['have to'],'have to':['must']};
+   const ALT={"mustn't":["can't",'must not','cannot'],"can't":['cannot','can not',"mustn't"],"shouldn't":['should not'],"don't have to":['do not have to'],"doesn't have to":['does not have to'],'must':['have to'],'have to':['must'],'Could':['Can','Would','Will'],'Can':['Could','May'],'Should':['Shall']};
    let ans=[sc[1],...(ALT[sc[1]]||[])];
    if(sc[1]==='have to'&&/\b(do|does|did|don't|doesn't|didn't|will|won't)\b[^.?!]*___/i.test(sc[0]))ans=['have to'];
    if(sc[1]==="can't")ans=[sc[1],'cannot','can not',...(/forbidden|park here/.test(sc[0])?["mustn't"]:[])];
+   if(/drop litter/.test(sc[0]))ans.push("mustn't",'must not');
    return mkFill(sc[0].slice(0,o),sc[0].slice(o+3),ans,all.slice().sort().join(' / '),whyS(sc))},
   choice(){const sc=rnd(scs());const pr=pickOpts(sc[1],[sc[1],...sc[2]],2);return mkChoice(sc[0],pr.opts,pr.idx,L('Welches Wort passt?','Which word fits?'),whyS(sc))},
   question(){const r=rec(qMods(),1);return mkText(stmt(r),L('Mach eine Frage aus dem Satz.','Make a question from the sentence.'),[ques(r)],w.q())},
@@ -64,11 +67,14 @@ TOPICS.push((()=>{
    if(yes)ans='Yes, '+r.S.ans+' '+pos+'.';
    else if(hv){ans='No, '+r.S.ans+' '+pos+"n't.";alts=['No, '+r.S.ans+' '+pos+' not.']}
    else{const nf=negForms(r);ans='No, '+r.S.ans+' '+nf[0]+'.';alts=nf.slice(1).map(f=>'No, '+r.S.ans+' '+f+'.')}
+   if(r.S.t==='you'){const p=hv?'do':r.m;alts.push(...(yes?['Yes, we '+p+'.']:hv?["No, we don't.",'No, we do not.']:negForms(r).map(f=>'No, we '+f+'.')))}
    const it=mkText(ques(r),'',[ans,...alts],w.s());
    it.instr=L('Antworte mit einer Kurzantwort: ','Give a short answer: ')+'<b>'+(yes?'Yes':'No')+'</b>';return it;
   },
   errors(){
    const r=rec(['can','should','have to'],1,0),S0=cap(r.S.t),hv=r.m==='have to';
+   /* «has read the text» wäre richtiges Present perfect */
+   if(hv&&r.vp==='read the text')r.vp='swim';
    const ok=stmt(r);
    const wr=hv?[S0+' '+(r.S.th?'have to':'has to')+' '+r.vp+'.',S0+' must to '+r.vp+'.',S0+' '+(r.S.th?'has':'have')+' '+r.vp+'.']
              :[S0+' '+r.m+'s '+r.vp+'.',S0+' '+r.m+' to '+r.vp+'.',S0+' does '+r.m+' '+r.vp+'.'];
