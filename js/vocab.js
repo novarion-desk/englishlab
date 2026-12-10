@@ -271,7 +271,7 @@ function answerChoice(i){
 }
 /* ---------- Sätze übersetzen ---------- */
 const CONTR=[[/\bcan't\b/g,'can not'],[/\bcannot\b/g,'can not'],[/\bwon't\b/g,'will not'],[/\bshan't\b/g,'shall not'],[/n't\b/g,' not'],[/\bi'm\b/g,'i am'],[/\b(he|she|it|that|there|what|here|who|where)'s\b/g,'$1 is'],[/\b(you|we|they)'re\b/g,'$1 are'],[/'ve\b/g,' have'],[/'ll\b/g,' will']];
-function normSent(x){let t=normEn(x);CONTR.forEach(([a,b])=>{t=t.replace(a,b)});return t.replace(/\s+/g,' ').trim()}
+function normSent(x){let t=normEn(x);if(typeof SPELL!=='undefined')SPELL.forEach(([a,b])=>{t=t.replace(a,b)});CONTR.forEach(([a,b])=>{t=t.replace(a,b)});return t.replace(/\s+/g,' ').trim()}
 function normDeS(x){return normDe(normEn(String(x)).replace(/[«»„“”‚]/g,' '))}
 function acceptSent(w,d){return d==='e'?[normDeS(w.de)]:[...new Set([w.en].concat(w.alts||[]).map(normSent))]}
 function judgeSent(input,w,d){

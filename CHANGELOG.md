@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.35
+- «Umformen» neu in 20 weiteren Themen (je rund 24 Sätze, nach Niveau gestuft).
+- Antwortprüfung: britische und amerikanische Schreibweise sowie Kurz- und Langformen gelten gleich; weitere richtige Lösungen hinterlegt und unter «Auch richtig» gezeigt.
+- Wortstellung: Zeitangabe vorne oder hinten und vertauschte Haupt-/Nebensätze zählen als richtig.
+
 ## 2.34
 - Wiederholungsschutz gestärkt (merkt sich bis 20 000 Aufgaben, sucht gründlicher nach ungesehenen). Auf iPad/iPhone im Safari-Tab ein einmaliger Tipp «Zum Home-Bildschirm».
 

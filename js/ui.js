@@ -257,13 +257,19 @@ function renderTask(){
  if(it.type==='forms')vfBindTask();
 }
 function drawBuilt(){const el=document.getElementById('built');if(el)el.innerHTML=built.map(w=>`<button disabled>${esc(w)}</button>`).join('')}
+function alsoOk(it){
+ if(it.type!=='text'||!it.answers||it.answers.length<2)return '';
+ const seen=new Set(answerForms(it.sol)),more=[];
+ it.answers.forEach(a=>{const f=answerForms(a);if(more.length<2&&!f.some(x=>seen.has(x))){more.push(a);f.forEach(x=>seen.add(x))}});
+ return more.length?`<div class="muted" style="font-size:.85em">${L('Auch richtig','Also correct')}: ${more.map(esc).join(' · ')}</div>`:'';
+}
 function done(ok,val){
  const it=items[idx];answered=true;if(ok)score++;
  results.push({it,ok,val});
  const fb=document.getElementById('fb');
  if(testMode&&!UT.fb){fb.innerHTML='';const go0=document.getElementById('go');const last0=idx===items.length-1,lab0=last0?L('Auswertung','See results'):L('Weiter →','Next →');if(go0){go0.textContent=lab0}else{document.querySelector('.actions').innerHTML=`<button class="primary" id="go">${lab0}</button>`}const inp0=document.getElementById('inp');if(inp0)inp0.readOnly=true;return}
  const praise=rnd(L('Richtig!|Super!|Genau!|Stark!','Correct!|Great!|Well done!|Nice one!').split('|'));
- fb.innerHTML=ok?`<div class="fb ok"><div class="fbt">${praise}</div></div>`:`<div class="fb bad"><div class="fbt">${L('Nicht ganz.','Not quite.')}</div>${L('Richtig wäre:','Correct:')} <b>${esc(it.sol)}</b><div class="rule">${it.why}</div></div>`;
+ fb.innerHTML=ok?`<div class="fb ok"><div class="fbt">${praise}</div></div>`:`<div class="fb bad"><div class="fbt">${L('Nicht ganz.','Not quite.')}</div>${L('Richtig wäre:','Correct:')} <b>${esc(it.sol)}</b>${alsoOk(it)}<div class="rule">${it.why}</div></div>`;
  if(KI_ON()&&it.type!=='forms'){const fr=!['fill','choice','order','match'].includes(it.type);fb.insertAdjacentHTML('beforeend','<div class="kirow"><button class="btn-link" id="kiBtn">💡 '+((fr&&!ok)?L('Frag Marty: Ist mein Satz auch richtig?','Ask Marty: Is my sentence also right?'):L('Frag Marty','Ask Marty'))+'</button></div><div id="kiBox"></div>')}
  const go=document.getElementById('go');
  const last=!infinite&&idx===items.length-1;
@@ -284,7 +290,7 @@ function check(){
  }
  if(it.type==='order'){val=built.join(' ');if(!built.length)return}
  else{const inp=document.getElementById('inp');val=inp.value;if(!val.trim()){inp.focus();return}}
- done(it.answers.some(a=>nrm(a)===nrm(val)),val);
+ done(answerOk(it.answers,val),val);
 }
 function answerChoice(i){
  const it=items[idx];

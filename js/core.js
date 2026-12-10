@@ -7,6 +7,31 @@ const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const nrm=s=>String(s).toLowerCase().replace(/[’‘`´]/g,"'").replace(/[.,!?;:]/g,' ').replace(/\s+/g,' ').trim();
+/* Antworten prüfen: britisch und amerikanisch, Kurz- und Langform, somebody/someone gelten gleich */
+const SPELL=[[/\b(col|fav|neighb|behavi|hum|hon|flav|harb|lab|rum)our/g,'$1or'],[/\b(organ|real|apolog|recogn|memor|critic|summar|special|emphas|minim|maxim)is(e|es|ed|ing|ation)\b/g,'$1iz$2'],[/\banalys(e|es|ed|ing)\b/g,'analyz$1'],
+ [/\bpractis(e|es|ed|ing)\b/g,'practic$1'],[/\b(travel|cancel|model|label|fuel)l(ed|ing|er|ers)\b/g,'$1$2'],[/\b(cent|theat|met|lit|kilomet|centimet|fib)re(s?)\b/g,'$1er$2'],
+ [/\b(learn|burn|dream|spell|smell|spill|lean|spoil)t\b/g,'$1ed'],[/\bgotten\b/g,'got'],[/\bgrey\b/g,'gray'],[/\bmum(s?)\b/g,'mom$1'],[/\bprogramme(s?)\b/g,'program$1'],[/\bpyjamas\b/g,'pajamas'],[/\bjewellery\b/g,'jewelry'],[/\bcosy\b/g,'cozy'],[/\bmaths\b/g,'math'],[/\b(toward|afterward|forward|backward)s\b/g,'$1'],[/\blicence\b/g,'license'],[/\bcatalogue\b/g,'catalog'],[/\bokay\b/g,'ok'],
+ [/\bon the weekend(s?)\b/g,'at the weekend$1'],[/\b(some|any|every)one\b/g,'$1body'],[/\bno one\b/g,'nobody']];
+function answerForms(s,tag){
+ let x=nrm(s);SPELL.forEach(([r,v])=>x=x.replace(r,v));
+ /* beim Frageanhängsel am Schluss bleibt n't stehen */
+ let end='';
+ if(tag){const m=x.match(/ \S+ (?:i|you|he|she|it|we|they|there)$/);if(m){end=m[0];x=x.slice(0,-end.length)}}
+ x=x.replace(/\bwon't\b/g,'will not').replace(/\bcan't\b|\bcannot\b/g,'can not').replace(/\bshan't\b/g,'shall not').replace(/n't\b/g,' not');
+ x=x.replace(/\bi'm\b/g,'i am').replace(/'re\b/g,' are').replace(/'ve\b/g,' have').replace(/'ll\b/g,' will').replace(/\blet's\b/g,'let us');
+ /* 's kann is oder has sein, 'd had oder would */
+ let out=[x];
+ [[/\b(it|he|she|that|there|what|who|where|here|how)'s\b/,['$1 is','$1 has']],[/\b(i|you|he|she|it|we|they|there|who)'d\b/,['$1 had','$1 would']]].forEach(([r,vs])=>{
+  for(let i=0;i<3;i++)out=out.flatMap(o=>r.test(o)?vs.map(v=>o.replace(r,v)):[o]);
+ });
+ return out.map(o=>o+end);
+}
+/* Bei Frageanhängseln bleibt n't, weil «is not he?» falsch wäre */
+function answerOk(answers,val){
+ const tag=answers.some(a=>/,\s*[\w']+ (i|you|he|she|it|we|they|there)\?\s*$/i.test(a));
+ const got=new Set(answerForms(val,tag));
+ return answers.some(a=>answerForms(a,tag).some(f=>got.has(f)));
+}
 const app=document.getElementById('app'),modal=document.getElementById('modal'),modalBody=document.getElementById('modalBody');
 const S={lvl:'A',count:10};
 const ST={};
@@ -16,7 +41,18 @@ const mkChoice=(stem,opts,okIdx,instr,why)=>({type:'choice',stem,opts,correct:ok
 function pickOpts(ok,pool,n){const w=shuffle([...new Set(pool.filter(x=>x!==ok))]).slice(0,n);const opts=shuffle([ok,...w]);return {opts,idx:opts.indexOf(ok)}}
 function mkWords(ok,wrongs,instr,why){const p=pickOpts(ok,[ok,...wrongs],2);return mkChoice('',p.opts,p.idx,instr,why)}
 const mkText=(src,instr,answers,why)=>({type:'text',src:esc(src),instr,answers,sol:answers[0],why});
-const mkOrder=(sentence,why)=>({type:'order',words:shuffle(sentence.split(' ')),instr:L('Bringe die Wörter in die richtige Reihenfolge.','Put the words in the correct order.'),answers:[sentence],sol:sentence,why});
+const mkOrder=(sentence,why)=>({type:'order',words:shuffle(sentence.split(' ')),instr:L('Bringe die Wörter in die richtige Reihenfolge.','Put the words in the correct order.'),answers:orderAlts(sentence),sol:sentence,why});
+/* Weitere richtige Wortstellungen: Zeitangabe vorne oder hinten, Haupt- und Nebensatz vertauscht */
+function orderAlts(s){
+ const out=[s],m=s.match(/^(.*?)([.!])$/);if(!m)return out;
+ const body=m[1].replace(/,/g,''),T='(?:yesterday|today|tonight|tomorrow(?: morning| evening)?|(?:last|next) (?:night|week|weekend|month|year|summer|winter|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)|this (?:morning|afternoon|evening|week|weekend)|every (?:day|morning|evening|week|weekend|summer|Saturday|Sunday)|at the weekend|on (?:Mondays?|Tuesdays?|Wednesdays?|Thursdays?|Fridays?|Saturdays?|Sundays?)|in the (?:morning|afternoon|evening))';
+ const low=x=>/^(I\b|(?!(?:He|She|It|We|They|You|My|The|His|Her|Our|Their)\b)[A-Z][a-z]+ (?:and|is|was|has)\b)/.test(x)?x:x.charAt(0).toLowerCase()+x.slice(1),cap=x=>x.charAt(0).toUpperCase()+x.slice(1);
+ let r=body.match(new RegExp('^(.+) ('+T+')$','i'));if(r&&!/\b(and|or|than|from|until|since|for|of|about)$/i.test(r[1]))out.push(cap(r[2])+' '+low(r[1])+m[2]);
+ r=body.match(new RegExp('^('+T+') (.+)$','i'));if(r)out.push(cap(r[2])+' '+low(r[1])+m[2]);
+ r=body.match(/^(.+) (when|while|because|if|although) (.+)$/i);
+ if(r&&!/^(when|while|because|if|although)\b/i.test(body)&&!/\b(know|knows|ask|asked|wonder|see|remember|sure|only|even|as)$/i.test(r[1]))out.push(cap(r[2])+' '+low(r[3])+' '+low(r[1])+m[2]);
+ return out;
+}
 const ML='ABCDEFGH';
 function mkMatch(pairs,instr,why){const P=shuffle(pairs),R=shuffle(pairs.map(p=>p[1]));return {type:'match',instr,left:P.map(p=>p[0]),right:R,correct:P.map(p=>R.indexOf(p[1])),sol:pairs.map(p=>p[0]+' '+p[1]).sort().join(' / '),why}}
 const fillStem=(stem,w)=>stem.replace('___',w);

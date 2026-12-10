@@ -141,7 +141,6 @@ function renderFlows(){
   ${FL.tid==='zvf'?`<h2>2 · ${L('Welche Verben?','Which verbs?')}</h2>${vfMixHtml(FL.mix)}<div class="chips">${vfDeBtn(FL.de)}</div>`:`<h2>2 · ${L('Niveau','Level')}</h2><div class="seg">${['C','B','A'].map(l=>`<button data-lv="${l}" class="${FL.lvl===l?'on':''}">${l}</button>`).join('')}</div>`}
   ${tn?`<h2>3 · ${L('Welche Zeiten?','Which tenses?')}</h2><div class="chips">${tn.map(x=>`<button class="chip ${FL.tenses.includes(x.k)?'on':''}" data-tense="${x.k}">${FL.tenses.includes(x.k)?'☑':'☐'} ${esc(x.n)}</button>`).join('')}</div>`:''}
   <h2>${tn?4:3} · ${L('Anzahl pro Fragetyp','Number per task type')}</h2>${types.map(x=>{const n=FL.counts[x.k]||0;return `<div class="fl-ty ${n?'on':''}"><span>${x.icon} ${esc(x.label)}</span><button class="fl-mini" data-minus="${x.k}" ${n?'':'disabled'} aria-label="−">−</button><input class="fl-n" type="number" inputmode="numeric" min="0" max="60" value="${n}" data-ty="${x.k}" ${noRw&&x.k==='rewrite'?'disabled':''} aria-label="${esc(x.label)}"><button class="fl-mini" data-plus="${x.k}" aria-label="+" ${noRw&&x.k==='rewrite'?'disabled':''}>+</button></div>`}).join('')}
-  ${tn&&FL.tenses.includes('zpast')?`<p class="fl-sync">${L('Umformen gibt es für Past continuous nicht.','There are no rewrite tasks for the past continuous.')}</p>`:''}
   <button class="primary" id="flAdd" style="margin-top:12px" ${nsum?'':'disabled'}>${flAddText(nsum)}</button>
   ${FL.editing?`<button class="secondary" id="flCancel" style="margin-top:6px">${L('Abbrechen','Cancel')}</button>`:''}
  </div>

@@ -41,7 +41,7 @@ function mqDone(el,ok,val){
 }
 function mqCheck(el){
  const m=el._m,it=m.cur,inp=el.querySelector('[data-mqin]');if(!inp||!inp.value.trim()){if(inp)inp.focus();return}
- mqDone(el,it.answers.some(a=>nrm(a)===nrm(inp.value)),inp.value);
+ mqDone(el,answerOk(it.answers,inp.value),inp.value);
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest('.mq button');if(!b)return;
