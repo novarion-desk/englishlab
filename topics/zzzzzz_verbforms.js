@@ -40,6 +40,7 @@ function vfPick(irr,used){
 }
 /* n Aufgaben im gewählten Verhältnis; vorhandene Aufgaben (Übungsfolien) bleiben */
 function vfBuild(n,kinds,keep=[]){
+ if(!kinds.length)kinds=['vfb'];
  const exact=n*VF.mix/100,nIrr=Math.floor(exact)+(Math.random()<exact%1?1:0);
  const oi=keep.filter(x=>x.irr).slice(0,nIrr),or=keep.filter(x=>!x.irr).slice(0,n-nIrr);
  const used=new Set(oi.concat(or).map(x=>x.v));
@@ -113,10 +114,12 @@ function vfCheck(it){
  const ok=hits(best)===inps.length;
  if(!(testMode&&!UT.fb))inps.forEach(x=>x.classList.add(vfOk(best,+x.dataset.vf,x.value)?'right':'wrong'));
  inps.forEach(x=>x.readOnly=true);
+ const got=hits(best);
  done(ok,it.forms.map((f,i)=>{const x=inps.find(y=>+y.dataset.vf===i);return x?(x.value.trim()||'…'):f}).join(' – '));
+ results[results.length-1].got=got; /* Teilpunkte im Test */
 }
 /* --- Arbeitsblatt und Beamer --- */
-const vfSheet=(it,num)=>`<div class="t vfs"><div class="vfr vfh"><span></span>${vfCols().map(x=>`<span>${x}</span>`).join('')}<span>${L('Deutsch','German')}</span></div><div class="vfr"><span>${num}</span>${it.forms.map((f,i)=>it.given[i]?`<b>${esc(f)}</b>`:'<i></i>').join('')}<em>${it.showDe?esc(it.de):''}</em></div></div>`;
+const vfSheet=(it,n,p)=>`<div class="t vfs"><div class="vfr vfh"><span></span>${vfCols().map(x=>`<span>${x}</span>`).join('')}<span>${L('Deutsch','German')}</span></div><div class="vfr"><span><span class="n">${n}.</span></span>${it.forms.map((f,i)=>it.given[i]?`<b>${esc(f)}</b>`:'<i></i>').join('')}<em>${it.showDe?esc(it.de):''}${p?` <b>(${p} ${L('P.','pts')})</b>`:''}</em></div></div>`;
 const vfSlide=(it,shown)=>(it.showDe?`<p class="fl-ins">${esc(it.de)}</p>`:'')+`<div class="vf-grid vf-big">${it.forms.map((f,i)=>`<div class="vf-cell"><small>${vfCols()[i]}</small>${it.given[i]?`<b>${esc(f)}</b>`:shown?`<b class="vf-sol">${esc(f)}</b>`:'<b>______</b>'}</div>`).join('')}</div>`;
 const vfShort=it=>it.forms.map((f,i)=>it.given[i]?f:'___').join(' – ')+(it.showDe?' ('+it.de+')':'');
 

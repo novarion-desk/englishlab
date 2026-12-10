@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.29
+- Testvorbereitung: **Verbformen** als Thema wählbar (allein oder gemischt), mit Anteil, Varianten und Deutsch-Anzeige. Am Bildschirm und gedruckt zählt jede richtige Lücke 1 Punkt.
+
 ## 2.28
 - **Neu: 🔤 Verbformen** (Kachel neben dem Tense Trainer). Anteil unregelmässig/regelmässig wählbar (Standard 50/50). Vorgabe wählbar: Grundform (Standard), nur Deutsch, irgendeine Form oder zwei Formen; deutsche Bedeutung abschaltbar. Jedes Feld wird einzeln markiert, Fehler lassen sich nochmals üben, Arbeitsblatt möglich. Auch als Block in den Übungsfolien.
 

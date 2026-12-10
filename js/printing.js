@@ -1,6 +1,8 @@
 /* ===== Drucken: Theorie (A4) und Unit-Test (nur Grammatik) ===== */
 const UT={s:2,u:1,per:5,off:{},key:'',free:false,sel:new Set(),total:20,custom:20,timer:false,fb:false,noForm:new Set()};
-const ptsOf=it=>(it.type==='order'||it.type==='text'||it.type==='match')?2:1;
+/* Verbformen: 1 Punkt pro Lücke, auch einzeln */
+const gotOf=r=>r.ok?ptsOf(r.it):(r.got||0);
+const ptsOf=it=>it.type==='forms'?it.given.filter(g=>!g).length:(it.type==='order'||it.type==='text'||it.type==='match')?2:1;
 const utBack=()=>UT.free?renderTprep():renderUnitTest(UT.s,UT.u);
 const THK='el-tests';
 const tHist=()=>{try{return JSON.parse(localStorage.getItem(THK))||{}}catch(e){return {}}};
@@ -11,7 +13,7 @@ const utTopics=()=>UT.free?TOPICS.filter(t=>hasEx(t)&&UT.sel.has(t.id)):[...new 
 /* --- Aufgabenformen wählen (nur Formen, die die gewählten Themen auch haben, sind wählbar) --- */
 const FORM_ORD=['fill','choice','errors','order','question','neg','short','whq','forms'];
 function formsInner(){
- const ts=utTopics().filter(t=>UT.free||!UT.off[t.id]),cat={},cnt={};
+ const ts=utTopics().filter(t=>(UT.free||!UT.off[t.id])&&!t.custom),cat={},cnt={};
  TOPICS.filter(t=>hasEx(t)&&!t.custom).forEach(t=>t.types().forEach(x=>{if(!cat[x.k])cat[x.k]=x}));
  ts.forEach(t=>t.types().forEach(x=>{if(x.A&&S.lvl!=='A')return;cnt[x.k]=(cnt[x.k]||0)+1}));
  const keys=Object.keys(cat).sort((a,b)=>{const i=FORM_ORD.indexOf(a),j=FORM_ORD.indexOf(b);return (i<0?99:i)-(j<0?99:j)});
@@ -117,19 +119,28 @@ function renderUnitSheet(){
 function startTimer(){clearInterval(UT.clk);if(!UT.timer)return;UT.clk=setInterval(()=>{const e=document.getElementById('clk');if(!e){if(screen!=='task')clearInterval(UT.clk);return}const s=Math.floor((Date.now()-UT.t0)/1000);e.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')},500)}
 
 /* --- Testvorbereitung: Themen frei mischen, Punkte, Blatt --- */
+/* Einstellungen zu den Verbformen, nur wenn das Thema gewählt ist */
+function vfTprep(){
+ const el=document.getElementById('tpVf');if(!el)return;
+ if(!UT.sel.has('zvf')){el.innerHTML='';return}
+ const t=TOPICS.find(x=>x.id==='zvf'),sel=ST.zvf.types;
+ el.innerHTML=`<div class="card"><h2>🔤 ${t.name()}</h2>${vfMixHtml(VF.mix)}<div class="chips" style="margin-top:10px">${t.types().map(x=>`<button class="chip ${sel.includes(x.k)?'on':''}" data-vfm="${x.k}">${x.icon} ${x.label}</button>`).join('')}</div><div class="chips" style="margin-top:8px">${vfDeBtn(VF.de)}</div></div>`;
+ el.querySelector('.vf-range').oninput=e=>{VF.mix=+e.target.value;el.querySelector('.vf-mixlab').innerHTML=vfMixLab(VF.mix)};
+}
 function tprepInfo(){
  const el=document.getElementById('tpInfo');if(!el)return;
- formsRefresh();const n=UT.sel.size,tot=UT.total==='custom'?Math.max(1,Math.min(60,parseInt(UT.custom,10)||20)):+UT.total;
- el.textContent=n?L(`${n} Themen, ${tot} Aufgaben (Niveau ${S.lvl}). Punkte: Einsetzen und Auswählen 1, Satz ordnen und Umformen 2.`,`${n} topics, ${tot} tasks (level ${S.lvl}). Points: fill in and choose 1, word order and rewriting 2.`):L('Wähle mindestens ein Thema.','Choose at least one topic.');
+ formsRefresh();vfTprep();const n=UT.sel.size,tot=UT.total==='custom'?Math.max(1,Math.min(60,parseInt(UT.custom,10)||20)):+UT.total;
+ el.textContent=n?L(`${n} Themen, ${tot} Aufgaben (Niveau ${S.lvl}). Punkte: Einsetzen und Auswählen 1, Satz ordnen und Umformen 2${UT.sel.has('zvf')?', Verbformen 1 pro Lücke':''}.`,`${n} topics, ${tot} tasks (level ${S.lvl}). Points: fill in and choose 1, word order and rewriting 2${UT.sel.has('zvf')?', verb forms 1 per gap':''}.`):L('Wähle mindestens ein Thema.','Choose at least one topic.');
  ['tpGo','tpSheet'].forEach(id=>{const b=document.getElementById(id);if(b)b.disabled=!n});
 }
 function renderTprep(){
  UT.free=true;screen='tprep';topic=null;testMode=false;setHeader();
- const ts=TOPICS.filter(t=>hasEx(t)&&!t.custom);
+ const ts=TOPICS.filter(hasEx);
  const grp=GROUPS.map(g=>({g,ts:ts.filter(t=>t.grp===g.id)})).filter(x=>x.ts.length);
  app.innerHTML=`<button class="btn-link" id="tpHome">${L('‹ Themen','‹ Topics')}</button>
  <div class="hero"><h1>📝 ${L('Testvorbereitung','Test preparation')}</h1><p>${L('Wähle die Themen deines Tests. Die Aufgaben werden gemischt und du sammelst Punkte. Danach siehst du, was du noch üben musst.','Pick the topics of your test. The tasks are mixed and you collect points. Then you see what to practise.')}</p></div>
  <div class="card"><h2>1 · ${L('Themen','Topics')}</h2>${grp.map(x=>`<div class="tlab">${x.g.ic} ${x.g.n()} <button class="btn-link" data-tg="${x.ts.map(t=>t.id).join(',')}">${L('alle/keine','all/none')}</button></div><div class="chips">${x.ts.map(t=>`<button class="chip ${UT.sel.has(t.id)?'on':''}" data-tp="${t.id}">${t.ic} ${esc(t.name())}</button>`).join('')}</div>`).join('')}</div>
+ <div id="tpVf"></div>
  <div class="card"><h2>2 · ${L('Niveau','Level')}</h2><div class="seg">${[['C',L('C (einfach)','C (easy)')],['B',L('B (mittel)','B (medium)')],['A',L('A (anspruchsvoll)','A (demanding)')]].map(([k,l])=>`<button data-plv="${k}" class="${S.lvl===k?'on':''}">${l}</button>`).join('')}</div></div>
  ${formsCard(3)}
  <div class="card"><h2>4 · ${L('Anzahl Aufgaben','Number of tasks')}</h2><div class="seg">${['10','20','30','custom'].map(v=>`<button data-ptot="${v}" class="${String(UT.total)===v?'on':''}">${v==='custom'?L('eigene','custom'):v}</button>`).join('')}</div>
@@ -142,6 +153,8 @@ function renderTprep(){
  app.onclick=e=>{const b=e.target.closest('button');if(!b)return;
   if(b.id==='tpHome')return renderHome();
   if(b.dataset.pform)return formsToggle(b.dataset.pform);
+  if(b.dataset.vfm){const k=b.dataset.vfm,st=ST.zvf;if(!st.types.includes(k))st.types=VF_KEYS.filter(x=>x===k||st.types.includes(x));else if(st.types.length>1)st.types=st.types.filter(x=>x!==k);return vfTprep()}
+  if(b.dataset.vfde){VF.de=!VF.de;return vfTprep()}
   if(b.dataset.tp){const k=b.dataset.tp;UT.sel.has(k)?UT.sel.delete(k):UT.sel.add(k);b.classList.toggle('on',UT.sel.has(k));return tprepInfo()}
   if(b.dataset.tg){const ids=b.dataset.tg.split(',');const all=ids.every(k=>UT.sel.has(k));ids.forEach(k=>all?UT.sel.delete(k):UT.sel.add(k));app.querySelectorAll('[data-tp]').forEach(x=>x.classList.toggle('on',UT.sel.has(x.dataset.tp)));return tprepInfo()}
   if(b.dataset.plv){S.lvl=b.dataset.plv;app.querySelectorAll('[data-plv]').forEach(x=>x.classList.toggle('on',x.dataset.plv===S.lvl));return tprepInfo()}
@@ -165,8 +178,8 @@ function startDigital(){
 function renderTestResult(){
  screen='tresult';topic=null;setHeader();
  clearInterval(UT.clk);const secs=Math.round((Date.now()-(UT.t0||Date.now()))/1000);
- const total=results.reduce((a,r)=>a+ptsOf(r.it),0),pts=results.reduce((a,r)=>a+(r.ok?ptsOf(r.it):0),0);
- const per=UT.tsecs.map(sc=>{const rs=results.filter(r=>r.it.tid===sc.id),n=rs.reduce((a,r)=>a+ptsOf(r.it),0),ok=rs.reduce((a,r)=>a+(r.ok?ptsOf(r.it):0),0);return {...sc,n,ok,pct:n?Math.round(ok/n*100):0}});
+ const total=results.reduce((a,r)=>a+ptsOf(r.it),0),pts=results.reduce((a,r)=>a+gotOf(r),0);
+ const per=UT.tsecs.map(sc=>{const rs=results.filter(r=>r.it.tid===sc.id),n=rs.reduce((a,r)=>a+ptsOf(r.it),0),ok=rs.reduce((a,r)=>a+gotOf(r),0);return {...sc,n,ok,pct:n?Math.round(ok/n*100):0}});
  if(!UT.free){const hist=tHist(),key=UT.s+'-'+UT.u;hist[key]=hist[key]||{};per.forEach(p=>{hist[key][p.id]=[p.pct,Date.now()]});tSave(hist);}
  const lvl=p=>p>=80?['hi',L('sitzt','solid')]:p>=60?['mid',L('fast','almost')]:['low',L('üben','practise')];
  const col=p=>p>=80?'var(--ok)':p>=60?'#d99a2b':'var(--bad)';

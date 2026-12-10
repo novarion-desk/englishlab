@@ -8,7 +8,7 @@ function initTopics(){
 }
 let mpick=[];
 let FORMSEL=null; /* nur beim Bauen eines Tests gesetzt: {has:k=>…} = vom Schüler gewählte Aufgabenformen */
-const effTypes=()=>{const all=topic.types().filter(x=>!x.A||S.lvl==='A');const dflt=all.filter(x=>ST[topic.id].types.includes(x.k)).map(x=>x.k);if(!FORMSEL)return dflt;const w=all.filter(x=>FORMSEL.has(x.k)).map(x=>x.k);return w.length?w:dflt};
+const effTypes=()=>{const all=topic.types().filter(x=>!x.A||S.lvl==='A');const dflt=all.filter(x=>ST[topic.id].types.includes(x.k)).map(x=>x.k);if(!FORMSEL||topic.custom)return dflt;const w=all.filter(x=>FORMSEL.has(x.k)).map(x=>x.k);return w.length?w:dflt};
 function typeSeq(n){const m=effTypes();let bag=[],seq=[];for(let i=0;i<n;i++){if(!bag.length)bag=shuffle(m);let j=0;if(m.length>1&&seq.length&&bag[0]===seq[seq.length-1])j=bag.findIndex(x=>x!==seq[seq.length-1])||0;if(j<0)j=0;seq.push(bag.splice(j,1)[0])}return seq}
 /* «Frag Marty» (KI-Erklärung): für alle sichtbar; mit «#ki-aus» im Link auf dem Gerät abschaltbar */
 const KI_URL='https://tc-ki-proxy.novarian-desk.workers.dev/ask';
@@ -296,7 +296,7 @@ function openSheet(){
 }
 function sheetTask(it,n,p){
  const num=`<span class="n">${n}.</span>`+(p?`<span class="pt">${p} ${L('P.','pts')}</span>`:'');
- if(it.type==='forms')return vfSheet(it,num);
+ if(it.type==='forms')return vfSheet(it,n,p);
  if(it.type==='fill')return `<div class="t"><div class="ins">${it.instr}${it.hint?' <span class="hint">'+esc(it.hint)+'</span>':''}</div>${num}${esc(it.before)}<span class="blank" style="width:${Math.max(9,it.answers[0].length+5)}ch"></span>${esc(it.after)}</div>`;
  if(it.type==='choice')return `<div class="t"><div class="ins">${it.instr}</div>${it.stem?`<div>${num}${esc(it.stem)}</div><div>${it.opts.map(o=>`<span class="opt"><span class="box"></span>${esc(o)}</span>`).join('')}</div>`:it.opts.map((o,i)=>`<div style="margin:2px 0">${i===0?num:'<span class="n" style="visibility:hidden">0.</span>'}<span class="box"></span>${esc(o)}</div>`).join('')}</div>`;
  if(it.type==='match')return `<div class="t"><div class="ins">${it.instr}</div>${num}<table style="width:100%;border-collapse:collapse;margin-top:4px"><tr><td style="vertical-align:top;width:55%">${it.left.map((l,i)=>`<div style="margin:3px 0">${i+1}. ${esc(l)} <b>____</b></div>`).join('')}</td><td style="vertical-align:top">${it.right.map((r,j)=>`<div style="margin:3px 0"><b>${ML[j]}</b> ${esc(r)}</div>`).join('')}</td></tr></table></div>`;
