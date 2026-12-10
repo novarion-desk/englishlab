@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.43
+- Zeitformen: Sätze mit Lösung in einer anderen Zeit kommen nur, wenn beide Zeiten gewählt sind (Tense Trainer, Test-Werkstatt) bzw. das Unterthema bewusst angetippt ist; Klammer nennt dann beide Zeiten.
+- «Welcher Satz ist richtig?» im Tense Trainer nur noch aus den gewählten Zeiten.
+
 ## 2.42
 - Zeitformen: Richtige Sätze, die als «falsch» geführt waren (Fehler finden / korrigieren / auswählen), ersetzt; «doesn't not eat» und «Tom never is late» korrigiert.
 

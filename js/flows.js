@@ -22,7 +22,7 @@ const flRwType=k=>k==='rwform'||k==='rwtense';
 /* eine Aufgabe zu einer bestimmten Zeit; Fehlersuche kommt direkt aus dem Zeit-Thema.
    Beim Umformen ist die Zeit das Ziel, Ausgangszeiten sind alle gewählten. */
 function flTense(b,k,used,tense){
- const own=k==='errors'||k==='rewrite',rw=flRwType(k),st=ST.ztt,s0=st.subs;st.subs=rw?(b.tenses||flTenses().map(x=>x.k)):[tense];
+ const own=k==='errors'||k==='rewrite',rw=flRwType(k),st=ST.ztt,s0=st.subs,sel=b.tenses||flTenses().map(x=>x.k);st.subs=rw?sel:[tense];st.sel=sel;
  try{return flWith(own?tense:'ztt',b.lvl,t=>{
   for(let i=0;i<150;i++){
    const it=t.gen[k](rw?tense:undefined);if(!it)return null;
@@ -31,7 +31,7 @@ function flTense(b,k,used,tense){
    return it;
   }
   return null;
- })}finally{st.subs=s0}
+ })}finally{st.subs=s0;delete st.sel}
 }
 /* die gewählte Zeit, die im Block am seltensten vorkommt (bei Gleichstand zufällig) */
 function flNextTense(b,k,items,skip){

@@ -98,20 +98,33 @@ const slide=(t,h,note,kind)=>({t,h,note:note||'',kind:kind||'info'});
 const tryS=(t,items,note)=>({t,h:SL.try(typeof items==='function'?items():items),note:note||'',kind:'try'});
 /* ===== Themen aus Aufgaben-Bank (ohne eigenen Generator) ===== */
 const BK=(s,ok,bad,lv,sb,h)=>({s,ok,bad,lv,sub:sb||'',h:h||'',w:''});
+/* Vergleichsaufgaben (b.need = die zweite Zeit): nur wenn diese auch gewählt ist.
+   ST.ztt.sel = Auswahl der Test-Werkstatt. Im einzelnen Zeit-Thema: nur bei bewusst gewähltem Unterthema. */
+const CONTRAST=['vs','whn','ifw'];
+function needOk(b,o){
+ if(!b.need)return true;
+ const sel=ST.ztt&&ST.ztt.sel;
+ if(sel)return sel.includes(b.need);
+ const s=sub(o.id);
+ if(o.id==='ztt')return !s.length||s.includes(b.need);
+ return CONTRAST.includes(b.sub)&&s.includes(b.sub)&&!!o.subs&&s.length<o.subs().length;
+}
 function bankTopic(o){
  const lvl=()=>S.lvl==='A'?3:S.lvl==='B'?2:1;
  const pool=()=>{
   const s=o.subs?sub(o.id):[];
-  let p=o.bank.filter(b=>b.lv<=lvl()&&(!o.subs||!s.length||s.includes(b.sub)));
+  const all=o.bank.filter(b=>needOk(b,o));
+  let p=all.filter(b=>b.lv<=lvl()&&(!o.subs||!s.length||s.includes(b.sub)));
   if(p.length)return p;
-  const q=o.bank.filter(b=>!o.subs||!s.length||s.includes(b.sub));
-  return q.length?q:o.bank.filter(b=>b.lv<=lvl());
+  const q=all.filter(b=>!o.subs||!s.length||s.includes(b.sub));
+  return q.length?q:all.filter(b=>b.lv<=lvl());
  };
  const whyOf=b=>{const w=o.why[b.sub||'_']||o.why._||'';return w.split('|')[LANG==='de'?0:1]};
  const base=bankGens(pool,whyOf);
  const gen={fill:base.fill,choice:base.choice,order:base.order,errors:base.errors,fix:base.fix};
  if(o.err){
-  const ep=()=>{const l=o.err.filter(e=>e[2]<=lvl());return l.length?l:o.err};
+  /* e[3] = Zeit des Satzes (Tense Trainer): nur gewählte Zeiten */
+  const ep=()=>{const s=o.subs?sub(o.id):[],a=o.err.filter(e=>!e[3]||!s.length||s.includes(e[3])),all=a.length?a:o.err,l=all.filter(e=>e[2]<=lvl());return l.length?l:all};
   gen.errors=()=>{
    if(Math.random()<.5){const e=rnd(ep());return mkWords(e[0],e[1],L('Welcher Satz ist richtig?','Which sentence is correct?'),(o.errWhy?o.errWhy.split('|')[LANG==='de'?0:1]:whyOf({sub:''}))||'')}
    return base.errors();
