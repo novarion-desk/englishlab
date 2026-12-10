@@ -14,13 +14,14 @@ const SPELL=[[/\b(col|fav|neighb|behavi|hum|hon|flav|harb|lab|rum)our/g,'$1or'],
  [/\bon the weekend(s?)\b/g,'at the weekend$1'],[/\b(some|any|every)one\b/g,'$1body'],[/\bno one\b/g,'nobody']];
 function answerForms(s,tag){
  let x=nrm(s);SPELL.forEach(([r,v])=>x=x.replace(r,v));
+ const NS=/\b(\w+)'s (?=(?:very|never|not|got|been|just|already|always|really|so)\b)/;
  /* beim Frageanhängsel am Schluss bleibt n't stehen */
  let end='';
  if(tag){const m=x.match(/ \S+ (?:i|you|he|she|it|we|they|there)$/);if(m){end=m[0];x=x.slice(0,-end.length)}}
  x=x.replace(/\bwon't\b/g,'will not').replace(/\bcan't\b|\bcannot\b/g,'can not').replace(/\bshan't\b/g,'shall not').replace(/n't\b/g,' not');
  x=x.replace(/\bi'm\b/g,'i am').replace(/'re\b/g,' are').replace(/'ve\b/g,' have').replace(/'ll\b/g,' will').replace(/\blet's\b/g,'let us');
  /* 's kann is oder has sein, 'd had oder would */
- let out=[x];
+ let out=NS.test(x)&&!/\b(it|he|she|that|there|what|who|where|here|how|let)'s\b/.test(x)?[x.replace(NS,'$1 is '),x.replace(NS,'$1 has ')]:[x];
  [[/\b(it|he|she|that|there|what|who|where|here|how)'s\b/,['$1 is','$1 has']],[/\b(i|you|he|she|it|we|they|there|who)'d\b/,['$1 had','$1 would']]].forEach(([r,vs])=>{
   for(let i=0;i<3;i++)out=out.flatMap(o=>r.test(o)?vs.map(v=>o.replace(r,v)):[o]);
  });

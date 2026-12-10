@@ -277,6 +277,8 @@ function acceptSent(w,d){return d==='e'?[normDeS(w.de)]:[...new Set([w.en].conca
 function judgeSent(input,w,d){
  const x=d==='e'?normDeS(input):normSent(input);if(!x)return {res:'empty'};
  const acc=acceptSent(w,d);if(acc.includes(x))return {res:'ok'};
+ /* 's kann is oder has sein, 'd had oder would */
+ if(d!=='e'&&answerOk([w.en].concat(w.alts||[]),input))return {res:'ok'};
  let best=acc[0],bd=1e9;acc.forEach(a=>{const d=lev(x,a);if(d<bd){bd=d;best=a}});
  if(bd<=Math.max(1,Math.floor(best.length/25)))return {res:'near',best};
  return {res:'bad',best};

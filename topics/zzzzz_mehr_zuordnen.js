@@ -9,7 +9,7 @@ add('k',`
 1|If you wear sunglasses,=your eyes will feel better.|If I bake a cake,=the whole house will smell nice.|If we run,=we will catch the tram.|If you tell me a secret,=I won't tell anyone.
 1|If the baby wakes up,=she will start to cry.|If I have a headache,=I will lie down.|If you buy the tickets,=I will pay for the popcorn.|If the sky turns black,=there will be a storm.
 2|If they close the road,=we will take another route.|If I pass my driving test,=my parents will celebrate with me.|If you leave ice cream in the sun,=it will melt.|If the cinema is full,=we will play cards at home.
-2|If you copy someone else's work,=you will get into trouble.|If the volunteers help,=the festival will be a success.|If I don't write it on my hand,=I will forget the number.|If the batteries are empty,=the torch won't work.
+2|If you copy someone else's work,=you will get into trouble.|If the volunteers help,=the festival will be a success.|If I don't write it on my hand,=I will forget the number.|If the batteries are flat,=the torch won't work.
 1|If the phone rings,=I will answer it.|If you eat your vegetables,=you will get dessert.|If it snows tonight,=we will build a snowman.|If I get lost,=I will ask someone the way.
 2|If you lend me your notes,=I will copy them tonight.|If the alarm doesn't go off,=I will oversleep.|If we plant these seeds now,=we will have tomatoes in summer.|If he keeps shouting,=he will lose his voice.
 3|If the government builds more cycle paths,=more people will ride bikes.|If you don't charge your battery,=your phone will die.|If the lake freezes,=we will go ice skating.|If she gets the job,=she will move to Bern.
@@ -17,7 +17,7 @@ add('k',`
 1|If you drop that glass,=it will break.|If I see Anna,=I will say hello from you.|If the dog is thirsty,=I will give it some water.|If you go to bed late,=you will be tired tomorrow.
 2|If the wifi doesn't work,=I won't be able to send the email.|If you touch the oven,=you will burn your fingers.|If our team wins today,=we will be in the final.|If I save enough money,=I will buy a new skateboard.
 3|If you ask your parents first,=you will avoid trouble.|If the weather stays dry,=the farmers will cut the grass.|If she misses the last train,=she will have to take a taxi.|If nobody waters the garden,=the flowers will not survive.
-3|As soon as the lesson ends,=I will text you.|Unless you book early,=there won't be any tickets left.|Provided that you finish your work,=you can use the tablet.|In case it gets cold later,=I will pack a jumper.
+3|As soon as the lesson ends,=I will run to the bus stop.|Unless you book early,=there won't be any tickets left.|Provided that you finish your work,=you can use the tablet.|In case it gets cold later,=I will pack a jumper.
 `);
 add('c2',`
 1|If I had wings,=I would fly to school.|If I were a chef,=I would invent new pizzas.|If it were Saturday,=I would still be in bed.|If I had a garden,=I would grow strawberries.
@@ -43,7 +43,7 @@ add('lw',`
 3|The film was a success;=consequently, a sequel was made.|On the one hand it is cheap;=on the other hand it breaks easily.|No sooner had we sat down=than the phone rang.|Provided that it is dry,=the concert will be outside.
 1|I was hungry,=so I ate an apple.|I like summer,=but I don't like wasps.|He is smiling=because he got a present.|You can have tea=or you can have juice.
 1|She can't come=because she is ill.|It was sunny,=so we went to the park.|The bag is small=but very heavy.|We played cards=and then we went to bed.
-2|Although it was late,=he went on reading.|I'll write it down=so that I don't forget it.|We waited=until the rain stopped.|She sang=while she was cooking.
+2|Although it was late,=he went on reading.|I'll write it down=so that I don't forget it.|We waited=until the rain stopped.|She cut her finger=while she was cooking.
 2|Take a map=in case you get lost.|He saved money=in order to buy a bike.|I haven't seen her=since she moved to Basel.|Wash your hands=before you start to eat.
 2|The shop was closed.=Therefore, we bought nothing.|The hotel was nice.=However, the food was bad.|The flat is cheap.=Moreover, it is near the station.|We were tired.=Nevertheless, we kept walking.
 3|He practised every day;=as a result, he won the competition.|My sister loves horror films,=whereas I can't stand them.|She not only plays the violin=but also composes music.|Unless you wear a helmet,=you are not allowed to ride.
@@ -72,7 +72,7 @@ add('p',`
 2|excited=about the trip|kind=to animals|ashamed=of his behaviour|popular=with teenagers
 3|apologise=for the mistake|believe=in yourself|borrow something=from a neighbour|explain something=to the class
 1|laugh=at the clown|look forward=to the holidays|search=for your keys|take care=of the baby
-2|bored=with the game|surprised=by the news|tired=of waiting|married=to a pilot
+2|good=for your health|surprised=by the news|tired=of waiting|married=to a pilot
 3|specialise=in children's books|depend=on your results|apply=for a job|protect someone=from the sun
 1|look=at the picture|talk=to a friend|ask=for help|dream=of a holiday
 1|pay=for the tickets|worry=about the test|agree=with you|arrive=at the station
@@ -84,7 +84,7 @@ add('p',`
 3|accuse someone=of stealing|prevent someone=from leaving|congratulate someone=on winning|remind someone=about the meeting
 `);
 add('rf',`
-1|I can do it=myself.|He cut=himself with the knife.|We made the cake=ourselves.|You should be proud of=yourself, Tom.
+1|I can do it=myself.|He cut=himself with the knife.|We made the cake=ourselves.|Tom, you should be proud of=yourself.
 2|The cat washes=itself.|My parents painted the house=themselves.|Mia taught=herself to knit.|Help=yourselves, everyone!
 3|The computer switches=itself off.|He was talking to=himself.|I couldn't stop=myself from laughing.|Did you two enjoy=yourselves?
 `);

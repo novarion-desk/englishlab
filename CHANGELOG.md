@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.37
+- Übersetzungssätze: jede Lesson hat mindestens 8 (134 neue, gegengelesen).
+- Schreibaufträge: jede Unit hat 4 (7 eigene Zusatzaufträge).
+- Übersetzen: 's und 'd werden als is/has bzw. had/would erkannt.
+- Doppeldeutige Zuordnungen korrigiert.
+
 ## 2.36
 - Dünne Unterthemen aufgefüllt: jetzt überall mindestens 25 Sätze (rund 470 neue, gegengelesen und korrigiert).
 - «Zuordnen»: überall mindestens 25 Varianten auf Niveau A.

@@ -1,6 +1,6 @@
 /* Writing Coach: Schreibaufträge pro Unit (New Inspiration 2 = Stufe 2, New Inspiration 3 = Stufe 3).
    Kurze englische Zusammenfassungen der Aufträge (nicht der Buchtext). Wer eine Unit wählt, sieht diese Aufträge zur Auswahl.
-   Felder: p = Buchseite, s = Textsorte (id aus writing.js), d = Kurztitel deutsch, t = Kurztitel englisch, e = Auftrag englisch, k = Umfang ('s' Sätze / 'p' Absätze), n = Anzahl. */
+   Felder: p = Buchseite (0 = eigener Zusatzauftrag), s = Textsorte (id aus writing.js), d = Kurztitel deutsch, t = Kurztitel englisch, e = Auftrag englisch, k = Umfang ('s' Sätze / 'p' Absätze), n = Anzahl. */
 (function (root) {
 'use strict';
 const T = (p, s, d, t, e, k, n) => ({ p: p, s: s, d: d, t: t, e: e, k: k, n: n });
@@ -38,7 +38,9 @@ const WTASKS = {
     ],
     6: [
       T(75, 'aboutme', 'Erfahrungen (present perfect)', 'Experiences (present perfect)', 'Write sentences and then a paragraph about your experiences.', 'p', 1),
-      T(81, 'place', 'Lieblingsort', 'Favourite place', 'Write a paragraph about your favourite place.', 'p', 1)
+      T(81, 'place', 'Lieblingsort', 'Favourite place', 'Write a paragraph about your favourite place.', 'p', 1),
+      T(0, 'email_inf', 'E-Mail aus den Ferien', 'Email from your holiday', 'You are on holiday. Write an email to a friend. Say what you have already done and what you haven\'t done yet.', 'p', 2),
+      T(0, 'postcard', 'Postkarte von einer Sehenswürdigkeit', 'Postcard from a famous sight', 'Write a postcard from a famous place. Describe what you can see and what you have visited.', 's', 5)
     ],
     7: [
       T(89, 'advice', 'Regeln in deiner Stadt', 'Rules in your town', 'What things must and mustn\'t you do in your town? Write lists of places and rules, for example on a bus, at the cinema, in a park, at a restaurant.', 's', 6),
@@ -49,7 +51,8 @@ const WTASKS = {
     8: [
       T(103, 'aboutme', 'Eine andere Person', 'Another person', 'Write sentences about another person.', 's', 5),
       T(105, 'person', 'Drei Stars beschreiben', 'Describe three stars', 'Describe three film or TV stars without saying their names.', 's', 6),
-      T(107, 'process', 'Ablauf beschreiben', 'Describe a process', 'Describe a process, for example how a computer animation is made.', 'p', 1)
+      T(107, 'process', 'Ablauf beschreiben', 'Describe a process', 'Describe a process, for example how a computer animation is made.', 'p', 1),
+      T(0, 'opinion', 'Handy und Computer', 'Phones and computers', 'Write about how you use your phone or computer. What do you like and what don\'t you like about it?', 'p', 1)
     ]
   },
   3: {
@@ -62,7 +65,8 @@ const WTASKS = {
     2: [
       T(23, 'review', 'Kurze Filmkritik', 'Short film review', 'Write a short film review.', 'p', 1),
       T(25, 'report', 'Umfrage vergleichen', 'Compare survey answers', 'Compare the answers of a survey.', 's', 5),
-      T(27, 'place', 'Lieblingsbild beschreiben', 'Favourite picture', 'Describe your favourite picture.', 'p', 1)
+      T(27, 'place', 'Lieblingsbild beschreiben', 'Favourite picture', 'Describe your favourite picture.', 'p', 1),
+      T(0, 'aboutme', 'Hobbys und Ziele', 'Hobbies and aims', 'Write about a hobby. Say what you enjoy doing, what you have learnt to do and what you would like to try.', 'p', 1)
     ],
     3: [
       T(35, 'report', 'Definitionen', 'Definitions', 'Write definitions of five things.', 's', 5),
@@ -79,7 +83,8 @@ const WTASKS = {
     5: [
       T(61, 'aboutme', 'Wunschliste und Erlebtes', 'Wish list and experiences', 'Write a wish list and a paragraph about what you have tried.', 'p', 1),
       T(65, 'aboutme', 'Absatz über dich', 'A paragraph about you', 'Write a paragraph about yourself. Use the present perfect.', 'p', 1),
-      T(67, 'diary', 'Blog: Backpacking-Reise', 'Backpacking blog', 'Write a blog about a backpacking trip.', 'p', 2)
+      T(67, 'diary', 'Blog: Backpacking-Reise', 'Backpacking blog', 'Write a blog about a backpacking trip.', 'p', 2),
+      T(0, 'email_inf', 'Erlebnisse erzählen', 'Tell a friend your news', 'Write an email to a friend. Tell your news with the present perfect and give details with the past simple.', 'p', 2)
     ],
     6: [
       T(73, 'story', 'after + past perfect', 'after + past perfect', 'Write sentences with after and the past perfect.', 's', 5),
@@ -89,7 +94,9 @@ const WTASKS = {
     ],
     7: [
       T(89, 'news', 'Gute Nachrichten wiedergeben', 'Report good news', 'Report good news. Use reported speech.', 's', 5),
-      T(93, 'news', 'Eigene News-Story: Rettung', 'News story: a rescue', 'Write your own news story about a rescue.', 'p', 2)
+      T(93, 'news', 'Eigene News-Story: Rettung', 'News story: a rescue', 'Write your own news story about a rescue.', 'p', 2),
+      T(0, 'report', 'Interview wiedergeben', 'Report an interview', 'Ask someone five questions about animals or the internet. Report the questions and answers in reported speech.', 's', 6),
+      T(0, 'opinion', 'Haustiere: dafür oder dagegen', 'Pets: for or against', 'Should every family have a pet? Give your opinion with reasons.', 'p', 2)
     ],
     8: [
       T(99, 'opinion', 'Hypothetische Situationen', 'Imaginary situations', 'Write two paragraphs about imaginary situations.', 'p', 2),
