@@ -24,7 +24,7 @@ MEHR('zpas',`
 1:neg|We {didn't win/did not win} the game last Saturday.|didn't won/not win|(not / win)
 1:neg|She {didn't call/did not call} me yesterday.|didn't called/doesn't call|(not / call)
 1:q|{Did} you see the match last night?|Do/Were
-1:q|{Did} she like the present?|Does/Was
+1:q|{Did} she like the present?|Do/Was
 1:q|What {did} you do yesterday?|do/were
 1:q|Where {did} they go last summer?|do/are
 2:reg|We {studied} for the test last night.|studyed/study|(study)
@@ -42,8 +42,8 @@ MEHR('zpas',`
 3:irr|She {taught} me to swim when I was six.|teached/teach|(teach)
 3:irr|The thief {stole} her bag last week.|stealed/stolen|(steal)
 3:irr|I {fell} off my bike yesterday.|falled/fallen|(fall)
-3:irr|The window {broke} during the storm last night.|breaked/broken|(break)
-3:neg|He {couldn't/could not} swim when he was four.|didn't could/can't
+3:irr|The window {broke/was broken/got broken} during the storm last night.|breaked/broken|(break)
+3:neg|He {couldn't/could not/wasn't able to/was not able to} swim when he was four.|didn't could/can't
 3:neg|We {weren't/were not} able to find a room last night.|didn't/wasn't
 3:neg|She {didn't feel/did not feel} well yesterday.|didn't felt/not felt|(not / feel)
 3:q|Who {broke} the window yesterday?|did break/did broke|(break)
@@ -52,10 +52,10 @@ MEHR('zpas',`
 3:q|Which book {did} you choose last time?|do/were
 `);
 MEHR('zpast',`
-1:aff|I {was sleeping} at midnight.|slept/were sleeping|(sleep)
+1:aff|I {was sleeping} at midnight.|were sleeping/was sleep|(sleep)
 1:aff|He {was doing} his homework at six.|were doing/did doing|(do)
 1:aff|We {were having} dinner at seven o'clock.|was having/had having|(have)
-1:aff|It {was raining} all morning.|were raining/did rain|(rain)
+1:aff|It {was raining/rained} all morning.|were raining/was rain|(rain)
 1:aff|You {were talking} to Sam at break.|was talking/did talking|(talk)
 1:aff|My mum {was working} at that time.|were working/was work|(work)
 1:aff|The children {were laughing} loudly.|was laughing/were laugh|(laugh)
@@ -75,16 +75,16 @@ MEHR('zpast',`
 1:q|Where {was} he going?|were/did
 1:q|{Was} it raining at lunchtime?|Were/Did
 1:q|Why {were} they running?|was/did
-1:whn|I was reading {when} the phone rang.|while/during
-1:whn|{While} I was walking home, I saw a fox.|During/Until
-1:whn|She was cooking when the lights {went} out.|were going/go|(go)
+1:whn|I was reading {when} the phone rang.|during/meanwhile
+1:whn|{While/When/As} I was walking home, I saw a fox.|During/Until
+1:whn|She was cooking when the lights {went} out.|goed/go|(go)
 1:whn|We {were playing} outside when it started to rain.|play/was playing|(play)
 1:whn|He was running when he {fell} .|falls/was falled|(fall)
-1:whn|I was having a shower when you {called} .|call/were calling|(call)
+1:whn|I was having a shower when you {called} .|call/did called|(call)
 1:whn|They {were eating} when we arrived.|eat/was eating|(eat)
 1:whn|Tom was sleeping when his alarm {rang} .|ringed/rings|(ring)
-1:whn|{While} she was studying, her brother played games.|During/Until
-2:aff|He {was lying} on the sofa all evening.|was lieing/were lying|(lie)
+1:whn|{While/When/As} she was studying, her brother played games.|During/Until
+2:aff|He {was lying/lay} on the sofa all evening.|was lieing/were lying|(lie)
 2:aff|We {were driving} to Italy at this time last week.|was driving/were driveing|(drive)
 2:aff|The birds {were singing} when I woke up.|was singing/are singing|(sing)
 2:aff|I {was writing} an email at nine yesterday.|was writeing/were writing|(write)
@@ -101,16 +101,16 @@ MEHR('zpast',`
 2:whn|When I {saw} her, she was waiting for the bus.|was seeing/see|(see)
 2:whn|She cut her finger while she {was cooking} .|cooks/were cooking|(cook)
 2:whn|The doorbell rang while I {was doing} my homework.|did doing/were doing|(do)
-3:aff|At that moment everybody {was looking} at me.|were looking/was look|(look)
+3:aff|At that moment everybody {was looking/looked} at me.|were looking/was look|(look)
 3:aff|The phone {was always ringing} that day.|were always ringing/did always ring|(always / ring)
-3:aff|All night the wind {was blowing} strongly.|were blowing/was blowed|(blow)
+3:aff|All night the wind {was blowing/blew} strongly.|were blowing/was blowed|(blow)
 3:aff|My friends {were planning} a surprise all week.|was planning/were planing|(plan)
 3:neg|Nobody {was listening} to the speaker.|were listening/did listening|(listen)
 3:neg|He {wasn't telling/was not telling} the truth.|weren't telling/didn't telling|(not / tell)
 3:neg|They {weren't getting/were not getting} on well at that time.|wasn't getting/didn't getting|(not / get)
-3:neg|I {didn't see/did not see} the car because it was dark.|didn't saw/wasn't see|(not / see)
+3:neg|I {didn't see/did not see/couldn't see/could not see} the car because it was dark.|didn't saw/wasn't see|(not / see)
 3:q|What {happened} while I was sleeping?|did happened/was happen|(happen)
-3:q|Who {was sitting} next to you during the test?|were sitting/did sit|(sit)
+3:q|Who {was sitting/sat} next to you during the test?|were sitting/did sit|(sit)
 3:q|Why {was} the dog barking all night?|were/did
 3:q|What {did} you do when the alarm went off?|were/do
 3:whn|As soon as the bell {rang} , we ran out.|was ringing/rings|(ring)
@@ -128,12 +128,12 @@ MEHR('zpf',`
 1:en|{Have} you ever been to London?|Has/Did
 1:en|{Has} she ever ridden a horse?|Have/Is
 1:en|I have {never} seen a whale.|ever/yet
-1:en|Have you {ever} eaten snails?|never/yet
+1:en|Have you {ever} eaten snails?|ago/for
 1:en|He {has never flown} in a plane.|have never flown/has never flew|(never / fly)
-1:jay|I have {just} finished. Look, here it is.|yet/ever
-1:jay|Have you done your homework {yet} ?|already/just
+1:jay|I have {just/already} finished. Look, here it is.|yet/ever
+1:jay|Have you done your homework {yet/already} ?|just/still
 1:jay|We haven't eaten {yet} .|already/just
-1:jay|She has {already} left, so you can't talk to her.|yet/ever
+1:jay|She has {already/just} left, so you can't talk to her.|yet/ever
 1:jay|They {have just arrived} .|has just arrived/have just arrive|(just / arrive)
 1:bg|Dad isn't here. He has {gone} to the shop.|been/go
 1:bg|I have {been} to Paris twice.|gone/was
@@ -143,7 +143,7 @@ MEHR('zpf',`
 1:fs|She has been ill {since} Monday.|for/ago
 1:fs|We have known him {for} a long time.|since/during
 1:vs|I {saw} him yesterday.|have seen/seen|(see)
-1:vs|She {has lost} her key. She still can't find it.|loses/have lost|(lose)
+1:vs|She {has lost/lost} her key. She still can't find it.|loses/have lost|(lose)
 2:form|The bus {hasn't arrived/has not arrived} yet.|haven't arrived/didn't arrived|(not / arrive)
 2:fs|He has had that bike {since} he was ten.|for/ago
 2:vs|We {visited} Rome in 2022.|have visited/have visit|(visit)
@@ -158,7 +158,7 @@ MEHR('zpf',`
 3:fs|It has rained a lot {since} last Friday.|for/ago
 3:fs|I haven't seen my cousin {for} ages.|since/ago
 3:bg|My parents have {gone} to Italy and they will be back on Sunday.|been/went
-3:vs|When {did} you start learning English?|have/do
+3:vs|When {did} you start learning English?|have/were
 3:vs|How long {have} you had your phone?|do/are
 3:vs|I {lost} my wallet two days ago.|have lost/losed|(lose)
 3:vs|She {has written} three books so far.|writes/have written|(write)
@@ -179,7 +179,7 @@ MEHR('zpp',`
 1|I knew the story because I had {read} the book.|reading/readed|(read)
 1|Mum was angry because I had {broken} a cup.|broke/breaking|(break)
 1|By eight o'clock she had {done} all her work.|did/doing|(do)
-1|The grass was wet because it had {rained} .|rain/raining|(rain)
+1|The grass was wet because it had {rained/been raining} .|rain/raining|(rain)
 1|After they had {packed} their bags, they left.|pack/packing|(pack)
 1|He didn't want to watch the film. He had {seen} it before.|saw/seeing|(see)
 1|The room was clean because Dad had {tidied} it.|tidy/tidying|(tidy)
@@ -200,9 +200,9 @@ MEHR('zpp',`
 2|I {hadn't/had not} been to London before 2020.|haven't/wasn't
 2|He failed the test because he {hadn't/had not} studied.|hasn't/wasn't
 2|{Had} you ever flown before that holiday?|Have/Were
-2|{Had} she finished when you arrived?|Has/Was
+2|{Had} she finished when you arrived?|Has/Did
 2|Where {had} you put the key before you lost it?|have/were
-2|The match {had} already started when I turned on the TV.|has/was
+2|The match {had} already started when I turned on the TV.|has/did
 2|She didn't come with us because she {had} promised to help her mum.|has/is
 2|He was nervous because he had never {spoken} to a large crowd before.|spoke/speaking|(speak)
 2|I recognised him because I had {seen} his photo.|saw/seeing|(see)
@@ -211,7 +211,7 @@ MEHR('zpp',`
 2|By the end of the day they had {sold} all the cakes.|sell/selling|(sell)
 2|He told me that he had {left} his bag on the train.|leaved/leaving|(leave)
 2|I was surprised that they had not {invited} me.|invite/inviting|(invite)
-3|Before she moved to Bern, she {had lived} in Basel for ten years.|has lived/was living since|(live)
+3|Before she moved to Bern, she {had lived/had been living} in Basel for ten years.|has lived/was living since|(live)
 3|When the teacher came in, the class {had already stopped} talking.|has already stopped/already stops|(already / stop)
 3|He {had never driven} a car until last week.|has never driven/had never drove|(never / drive)
 3|No sooner {had} we sat down than the phone rang.|have/did
@@ -219,13 +219,13 @@ MEHR('zpp',`
 3|By the time he was twelve, he had {become} a great swimmer.|became/becoming|(become)
 3|They had {known} each other for years before they got married.|knew/knowing|(know)
 3|The police found that someone had {stolen} the painting.|stole/stealing|(steal)
-3|It was the best day I {had} ever had.|have/was
-3|We had {waited} for an hour when the bus finally came.|wait/waiting|(wait)
+3|It was the best day I {had} ever had.|has/was
+3|We had {waited/been waiting} for an hour when the bus finally came.|wait/waiting|(wait)
 3|She realised that she had {chosen} the wrong answer.|chose/choosing|(choose)
 3|Hardly had he opened the door when the dog {ran} out.|had run/runs|(run)
 3|If I had {known} , I would have helped you.|knew/knowing|(know)
 3|He asked me whether I had {fed} the cat.|feeded/feeding|(feed)
-3|The ground was white because it had {snowed} during the night.|snow/snowing|(snow)
+3|The ground was white because it had {snowed/been snowing} during the night.|snow/snowing|(snow)
 3|She didn't recognise her old school because it had {changed} so much.|change/changing|(change)
 3|I was sure I had {shut} the window.|shutted/shutting|(shut)
 3|Until that moment nobody had {told} me the truth.|telled/telling|(tell)
@@ -243,34 +243,34 @@ MEHR('zfut',`
 1:gt|Watch out! You {are going to} fall!|is going to/are going
 1:gt|He {is going to} buy a bike. He has saved the money.|are going to/is going
 1:gt|They {are going to} move to Bern next year. They have found a flat.|is going to/going to
-1:pc|I {am meeting} Tom at five o'clock today.|meets/am meet|(meet)
-1:pc|We {are flying} to Spain on Saturday. We have the tickets.|flies/are fly|(fly)
-1:pc|She {is seeing} the doctor tomorrow at ten.|see/are seeing|(see)
+1:pc|I {am meeting/am going to meet} Tom at five o'clock today.|meets/am meet|(meet)
+1:pc|We {are flying/are going to fly} to Spain on Saturday. We have the tickets.|flies/are fly|(fly)
+1:pc|She {is seeing/is going to see} the doctor tomorrow at ten.|see/are seeing|(see)
 1:pc|What {are} you doing tonight?|do/is
-1:shall|{Shall} I open the window for you?|Will/Am
-1:shall|{Shall} we go for a walk?|Will/Are
-1:ifw|If it is sunny, we {will} go swimming.|are/do
+1:shall|{Shall/Should/Can} I open the window for you?|Will/Am
+1:shall|{Shall/Should/Can} we go for a walk?|Are/Let's
+1:ifw|If it is sunny, we {will} go swimming.|are/were
 1:ifw|When I get home, I {will/'ll} call you.|am/do
 1:ifw|If you {hurry} , you will catch the bus.|will hurry/hurried|(hurry)
 1:ifw|I will text you when I {arrive} .|will arrive/arrived|(arrive)
 1:will|She {won't/will not} be at school tomorrow. She is ill.|isn't/doesn't
 1:gt|{Are} you going to join the club?|Do/Will
-1:shall|{Shall} I carry your bag?|Will/Do
+1:shall|{Shall/Should/Can} I carry your bag?|Will/Do
 2:will|I'm sure our team {will} win.|is/does
-2:will|I promise I {won't/will not} tell anyone.|don't/am not
+2:will|I promise I {won't/will not} tell anyone.|am not/not will
 2:gt|I {am not going to} eat that. It looks horrible.|don't going to/am not going
-2:pc|They {are getting} married in June. The date is fixed.|gets/is getting|(get)
-2:shall|What {shall} we cook tonight?|will/are
+2:pc|They {are getting/are going to get} married in June. The date is fixed.|gets/is getting|(get)
+2:shall|What {shall/should/will} we cook tonight?|are/is
 2:ifw|If she {doesn't come/does not come} , we will start without her.|won't come/didn't come|(not / come)
 2:ifw|We will wait until the rain {stops} .|will stop/stopped|(stop)
 3:will|By the way, I expect he {will} be late again.|is/does
 3:will|{Will} you still be friends when you are fifty?|Are/Do
 3:gt|{Is} your brother going to look for a job?|Does/Will
 3:gt|What {are} you going to do after school?|do/will
-3:pc|He {isn't coming/is not coming} on Friday. He has a match.|doesn't coming/aren't coming|(not / come)
-3:pc|Who {is} looking after your dog next weekend?|does/are
-3:shall|Where {shall} we meet?|are/do
-3:shall|{Shall} I explain it again?|Will/Am
+3:pc|He {isn't coming/is not coming/isn't going to come/is not going to come} on Friday. He has a match.|doesn't coming/aren't coming|(not / come)
+3:pc|Who {is/will be} looking after your dog next weekend?|does/are
+3:shall|Where {shall/should/will} we meet?|are/is
+3:shall|{Shall/Should/Can} I explain it again?|Will/Am
 3:ifw|As soon as I {know} the answer, I will tell you.|will know/knew|(know)
 3:ifw|Unless you {study} , you won't pass.|will study/studied|(study)
 3:ifw|Before you {leave} , you will have to tidy your room.|will leave/left|(leave)

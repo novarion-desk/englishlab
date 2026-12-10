@@ -7,7 +7,7 @@ MEHR('ad',`
 1|My dad sings {badly} .|bad/baddly|(bad)
 1|She smiled {nicely} .|nice/nicly|(nice)
 1|He shouted {angrily} .|angry/angryly|(angry)
-1|The sun shone {brightly} .|bright/brightely|(bright)
+1|The sun shone {brightly} .|brightely/brightlly|(bright)
 1|They waited {patiently} .|patient/patiencely|(patient)
 1|Walk {carefully} on the ice.|careful/carefuly|(careful)
 1|She dances {well} .|good/goodly|(good)
@@ -49,7 +49,7 @@ MEHR('ad',`
 2|I {truly} believe you.|true/truely|(true)
 2|The bag was {terribly} heavy.|terrible/terriblely|(terrible)
 2|She speaks English {fluently} .|fluent/fluentely|(fluent)
-2|He feels {sick} .|sickly/sickely|(sick)
+2|He feels {sick} .|sickely/sickness|(sick)
 2|They sang {enthusiastically} .|enthusiastic/enthusiasticly|(enthusiastic)
 3|I can {hardly} hear you.|hard/hardy|(hard)
 3|Have you seen him {lately} ?|late/latly|(late)
@@ -119,7 +119,7 @@ MEHR('pa',`
 2|I'm {satisfied} with my marks.|satisfying/satisfy|(satisfy)
 2|Finishing a puzzle is very {satisfying} .|satisfied/satisfy|(satisfy)
 2|The journey was long and {exhausting} .|exhausted/exhaust|(exhaust)
-2|He gave me a {puzzled} look.|puzzling/puzzle|(puzzle)
+2|He gave me a {puzzled} look.|puzzle/puzzles|(puzzle)
 2|The result was very {encouraging} .|encouraged/encourage|(encourage)
 2|Spiders are {disgusting} , in my opinion.|disgusted/disgust|(disgust)
 2|She was {disgusted} by the dirty kitchen.|disgusting/disgust|(disgust)
@@ -136,7 +136,7 @@ MEHR('pa',`
 3|We found the museum surprisingly {interesting} .|interested/interest|(interest)
 3|The speaker bored everyone. The audience looked {bored} .|boring/bore|(bore)
 3|I find it {worrying} that he hasn't called.|worried/worry|(worry)
-3|The {frightened} horse ran away.|frightening/frighten|(frighten)
+3|The {frightened} horse ran away.|frighten/frightens|(frighten)
 3|What an {inspiring} woman she is!|inspired/inspire|(inspire)
 3|After her talk, I felt really {inspired} .|inspiring/inspire|(inspire)
 3|The test was {challenging} but fair.|challenged/challenge|(challenge)
@@ -197,23 +197,23 @@ MEHR('p',`
 1:p|The cat is sleeping {on} the roof.|at/into
 1:p|The bank is {between} the café and the school.|among of/between to
 1:p|We sat {in} a small room.|on/at
-1:p|She is {at} school now.|on/to
+1:p|She is {at/in} school now.|on/to
 1:p|He keeps his keys {in} his pocket.|on/at
 1:p|Zurich is {in} the north of Switzerland.|on/at
 1:m|We walked {to} school.|at/in
-1:m|The boy jumped {into} the pool.|on/at
-1:m|She took her phone {out of} her bag.|from of/out from
+1:m|The boy jumped {into/in} the pool.|on/at
+1:m|She took her phone {out of/from} her bag.|from of/out from
 1:m|We drove {through} the tunnel.|on/at
-1:m|The dog ran {across} the street.|on/at
+1:m|The dog ran {across} the street.|at/of
 1:m|He climbed {up} the ladder.|at/in
-1:m|They walked {along} the river.|in/at
-1:m|The cat jumped {off} the table.|of/from of
+1:m|They walked {along/by/beside} the river.|at/of
+1:m|The cat jumped {off/from} the table.|of/from of
 1:m|I'm going {to} the dentist.|at/in
 1:m|The ball rolled {down} the hill.|at/in
-1:m|Get {into} the car, please.|on/at
-1:m|The plane flew {over} the city.|on/at
-1:m|We went {past} the church and turned left.|passed to/by of
-1:m|Come {into} the house. It's cold.|on/at
+1:m|Get {into/in} the car, please.|on/at
+1:m|The plane flew {over/above} the city.|on/at
+1:m|We went {past/by} the church and turned left.|passed to/by of
+1:m|Come {into/in} the house. It's cold.|on/at
 1:f|She is good {at} drawing.|in/on
 1:f|I'm afraid {of} spiders.|from/for
 1:f|Listen {to} your teacher.|at/on
@@ -225,10 +225,10 @@ MEHR('p',`
 1:f|My bag is full {of} books.|with/from
 1:f|I saw it {on} TV.|in/at
 1:f|We go there {on} foot.|by/with
-1:f|Are you angry {with} me?|on/over to
-2:p|The post office is {opposite} the cinema.|in front/against of
-2:p|Sit {next to} me.|next of/beside of
-2:p|There is a lamp {above} the table.|on top/over of
+1:f|Are you angry {with/at} me?|on/over to
+2:p|The post office is {opposite/across from} the cinema.|in front/against of
+2:p|Sit {next to/beside/by} me.|next of/beside of
+2:p|There is a lamp {above/over} the table.|on top/over of
 2:p|He is standing {in front of} the door.|in front from/before of
 2:f|It was very kind {of} you.|from/for
 2:f|I agree {with} you.|to/at

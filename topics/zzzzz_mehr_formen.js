@@ -84,7 +84,7 @@
 2|q|The shop will be open.|Will the shop be open?
 2|n|They will win the match.|They won't win the match./They will not win the match.
 3|q|Anna is going to study medicine.|Is Anna going to study medicine?
-3|n|I will tell anyone.|I won't tell anyone./I will not tell anyone.
+3|n|I will tell someone.|I won't tell anyone./I will not tell anyone.
 `);
  ru('zpf',`
 1|q|You have seen this film.|Have you seen this film?
@@ -96,7 +96,7 @@
 2|q|Tom has broken his arm.|Has Tom broken his arm?
 2|n|She has done her homework.|She hasn't done her homework./She has not done her homework.
 2|q|Your parents have bought a house.|Have your parents bought a house?
-3|q|He has ever been to Rome.|Has he ever been to Rome?
+3|q|He has been to Rome.|Has he ever been to Rome?/Has he been to Rome?
 3|n|I have seen him today.|I haven't seen him today./I have not seen him today./I've not seen him today.
 `);
  ru('k',`
@@ -137,7 +137,7 @@
 2|pas|Shakespeare wrote this play.|This play was written by Shakespeare.
 2|pas|My mum made this cake.|This cake was made by my mum.
 2|pas|The police caught the thief.|The thief was caught by the police./The thief was caught.
-2|pas|Farmers grow rice in China.|Rice is grown in China by farmers./Rice is grown in China.
+2|pas|Farmers grow rice in China.|Rice is grown in China by farmers./Rice is grown in China./Rice is grown by farmers in China.
 3|pas|Somebody invited us to the party.|We were invited to the party.
 3|pas|They don't allow dogs here.|Dogs aren't allowed here./Dogs are not allowed here.
 3|pas|A famous artist painted these pictures.|These pictures were painted by a famous artist.
@@ -152,9 +152,9 @@
 2|rep|He said: “I am reading a book.”|He said he was reading a book./He said that he was reading a book.
 2|rep|They said: “We don't like fish.”|They said they didn't like fish./They said that they didn't like fish./They said they did not like fish.
 2|rep|She said: “My dog is old.”|She said her dog was old./She said that her dog was old.
-3|rep|He said: “I saw the film.”|He said he had seen the film./He said that he had seen the film./He said he saw the film.
+3|rep|He said: “I saw the film.”|He said he had seen the film./He said that he had seen the film./He said he saw the film./He said that he saw the film.
 3|rep|She said: “I have finished my work.”|She said she had finished her work./She said that she had finished her work.
-3|rep|Ben said: “I must go.”|Ben said he had to go./Ben said that he had to go./Ben said he must go.
+3|rep|Ben said: “I must go.”|Ben said he had to go./Ben said that he had to go./Ben said he must go./Ben said that he must go.
 `);
  ru('ia',`
 1|rep|He said to me: “Sit down.”|He told me to sit down./He asked me to sit down.
@@ -177,18 +177,18 @@
 2|rep|She asked me: “Can you swim?”|She asked me if I could swim./She asked me whether I could swim.
 2|rep|He asked me: “What do you want?”|He asked me what I wanted.
 2|rep|She asked Tom: “Where is your bag?”|She asked Tom where his bag was.
-3|rep|He asked me: “Did you see the match?”|He asked me if I had seen the match./He asked me whether I had seen the match./He asked me if I saw the match.
+3|rep|He asked me: “Did you see the match?”|He asked me if I had seen the match./He asked me whether I had seen the match./He asked me if I saw the match./He asked me whether I saw the match.
 3|rep|She asked me: “Will you help?”|She asked me if I would help./She asked me whether I would help.
 `);
  ru('c',`
 1|cmp|An elephant is bigger than a dog.|A dog is smaller than an elephant./A dog is not as big as an elephant./A dog isn't as big as an elephant.
 1|cmp|A train is faster than a bus.|A bus is slower than a train./A bus is not as fast as a train./A bus isn't as fast as a train.
-1|cmp|July is warmer than April.|April is colder than July./April is not as warm as July./April isn't as warm as July.
+1|cmp|July is warmer than April.|April is colder than July./April is not as warm as July./April isn't as warm as July./April is cooler than July.
 1|cmp|Lisa is older than Ben.|Ben is younger than Lisa./Ben is not as old as Lisa./Ben isn't as old as Lisa.
-1|cmp|My bag is heavier than your bag.|Your bag is lighter than my bag./Your bag is not as heavy as my bag./Your bag isn't as heavy as my bag.
-2|cmp|The red car is more expensive than the blue car.|The blue car is cheaper than the red car./The blue car is not as expensive as the red car./The blue car isn't as expensive as the red car./The blue car is less expensive than the red car.
-2|cmp|This exercise is more difficult than that exercise.|That exercise is easier than this exercise./That exercise is not as difficult as this exercise./That exercise is less difficult than this exercise./That exercise isn't as difficult as this exercise.
-2|cmp|The first film was better than the second film.|The second film was worse than the first film./The second film was not as good as the first film./The second film wasn't as good as the first film.
+1|cmp|My bag is heavier than your bag.|Your bag is lighter than my bag./Your bag is not as heavy as my bag./Your bag isn't as heavy as my bag./Your bag is lighter than mine./Your bag is not as heavy as mine.
+2|cmp|The red car is more expensive than the blue car.|The blue car is cheaper than the red car./The blue car is not as expensive as the red car./The blue car isn't as expensive as the red car./The blue car is less expensive than the red car./The blue car is cheaper than the red one./The blue car is less expensive than the red one./The blue car is not as expensive as the red one.
+2|cmp|This exercise is more difficult than that exercise.|That exercise is easier than this exercise./That exercise is not as difficult as this exercise./That exercise is less difficult than this exercise./That exercise isn't as difficult as this exercise./That exercise is easier than this one./That exercise is less difficult than this one./That exercise is not as difficult as this one.
+2|cmp|The first film was better than the second film.|The second film was worse than the first film./The second film was not as good as the first film./The second film wasn't as good as the first film./The second film was worse than the first one./The second film was not as good as the first one.
 2|cmp|A lion is stronger than a fox.|A fox is weaker than a lion./A fox is not as strong as a lion./A fox isn't as strong as a lion.
 3|cmp2|Tom is the fastest runner in the team.|No other runner in the team is faster than Tom./No other runner in the team is as fast as Tom.
 3|cmp2|Everest is the highest mountain in the world.|No other mountain in the world is higher than Everest./No other mountain in the world is as high as Everest.
@@ -291,23 +291,23 @@
 `);
  rz('lw',`
 1 # It was hot, > so we went swimming. # I couldn't sleep > because of the noise. # He is small, > but he is very strong. # Wash your hands > before you eat.
-1 # She was hungry, > so she made toast. # We stayed inside > because it was snowing. # I called him, > but he didn't answer. # We waited > until the rain stopped.
+1 # She was hungry, > so she made toast. # We stayed inside > because it was snowing. # I called him, > but he didn't answer. # Don't open the present > until it is your birthday.
 2 # Although it was late, > nobody wanted to leave. # He left early > in order to catch the train. # Take some money > in case you get thirsty. # The queue was so long > that we gave up.
 2 # First of all, > open the packet. # After that, > add hot water. # While it is cooking, > lay the table. # Finally, > enjoy your meal.
 2 # She is the girl > who won the prize. # This is the song > which I told you about. # That is the shop > where I bought it. # He is the man > whose dog got lost.
 `);
  rz('rf',`
 1 # I made it > myself. # He made it > himself. # She made it > herself. # We made it > ourselves.
-1 # You can help > yourself to a drink, Sam. # They can help > themselves to drinks. # The cat is washing > itself. # We are enjoying > ourselves.
+1 # Sam, you can help > yourself to a drink. # They can help > themselves to drinks. # The cat is washing > itself. # We are enjoying > ourselves.
 2 # The boy cut > himself with the scissors. # The girls saw > themselves on TV. # I told > myself to stay calm. # My aunt lives by > herself.
 `);
  rz('r',`
 1 # A vet is a person > who looks after animals. # A key is a thing > which opens a lock. # A school is a place > where children learn. # An orphan is a child > whose parents have died.
 1 # A chef is someone > who cooks in a restaurant. # A hotel is a building > where tourists sleep. # A clock is a machine > which shows the time. # A widow is a woman > whose husband has died.
-2 # This is the man > whose car was stolen. # This is the street > where I grew up. # This is the present > which she gave me. # This is the nurse > who looked after me.
+2 # This is the man > whose car was stolen. # This is the street > where I grew up. # This is the present > which she gave me. # This is the day > when we first met.
 `);
  rz('p',`
-1 # good > at maths # afraid > of snakes # interested > in history # proud of > my little sister
+1 # good > at maths # afraid > of snakes # interested > in history # proud > of my little sister
 1 # arrive > at the station # pay > for the tickets # talk > to a friend # worry > about the exam
 2 # famous > for its chocolate # married > to a doctor # angry > with her brother # full > of water
 2 # spend money > on clothes # agree > with someone # dream > of becoming a singer # ask > for help

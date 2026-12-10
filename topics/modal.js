@@ -50,7 +50,7 @@ TOPICS.push((()=>{
   fill(){const sc=rnd(scs());const all=[sc[1],...sc[2]];const o=sc[0].indexOf('___');
    const ALT={"mustn't":["can't",'must not','cannot'],"can't":['cannot','can not',"mustn't"],"shouldn't":['should not'],"don't have to":['do not have to'],"doesn't have to":['does not have to'],'must':['have to'],'have to':['must']};
    let ans=[sc[1],...(ALT[sc[1]]||[])];
-   if(sc[1]==='have to'&&/\bDo (you|we)\b|^Do /.test(sc[0]))ans=['have to'];
+   if(sc[1]==='have to'&&/\b(do|does|did|don't|doesn't|didn't|will|won't)\b[^.?!]*___/i.test(sc[0]))ans=['have to'];
    if(sc[1]==="can't")ans=[sc[1],'cannot','can not',...(/forbidden|park here/.test(sc[0])?["mustn't"]:[])];
    return mkFill(sc[0].slice(0,o),sc[0].slice(o+3),ans,all.slice().sort().join(' / '),whyS(sc))},
   choice(){const sc=rnd(scs());const pr=pickOpts(sc[1],[sc[1],...sc[2]],2);return mkChoice(sc[0],pr.opts,pr.idx,L('Welches Wort passt?','Which word fits?'),whyS(sc))},

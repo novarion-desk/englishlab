@@ -14,16 +14,16 @@ MEHR('o',`
 1:a|She is {my} best friend.|mine/I
 1:a|Is this pencil {yours} ? (you)|your/you
 1:a|Tom can't find {his} shoes.|hers/him
-1:a|Anna is calling {her} mum.|his/hers
+1:a|Anna is calling {her} mum.|she/hers
 1:a|This isn't my key. It's {his} . (he)|him/he's
 1:p|This is {Tom's} room. (Tom)|Toms/Tom
 1:p|My {mum's} car is green. (mum)|mums/mum
 1:p|{Whose} phone is this?|Who's/Who
-1:p|The {dog's} basket is dirty. (one dog)|dogs/dog
+1:p|The {dog's} basket is dirty. (one dog)|dogs/dogs'
 1:p|{Anna's} brother is very tall. (Anna)|Annas/Anna
 1:p|I like your {sister's} dress. (one sister)|sisters/sister
 1:p|{Whose} shoes are these?|Who's/Who
-1:p|That is the {teacher's} desk. (one teacher)|teachers/teacher
+1:p|That is the {teacher's} desk. (one teacher)|teachers/teachers'
 1:p|My {friend's} name is Ben. (one friend)|friends/friend
 1:p|The {cat's} eyes are yellow. (one cat)|cats/cat
 1:p|It is {Dad's} birthday. (Dad)|Dads/Dad
@@ -55,14 +55,14 @@ MEHR('o',`
 3:a|The company has changed {its} name.|it's/their's
 3:a|{Its} colour has faded in the sun.|It's/It
 3:a|{It's} a long way to my school.|Its/It
-3:a|Nobody likes {their} own voice on a recording.|theirs/them
+3:a|Nobody likes {their/his/his or her} own voice on a recording.|theirs/them
 3:a|I have a room of {my} own.|mine/me
 3:a|{You're} sitting in my seat.|Your/Yours
 3:a|{Your} answer is better than mine.|You're/Yours
 3:a|They said the dog wasn't {theirs} . (they)|there's/their
 3:a|My opinion is different from {hers} . (she)|her/she's
 3:p|We stayed at my {aunt and uncle's} house. (aunt and uncle together)|aunt's and uncle/aunt and uncles
-3:p|It was a {two hours'} walk. (two hours)|two hour's/two hours's
+3:p|It is {two hours'} walk to the village. (two hours)|two hour's/two hours's
 3:p|Have you read {today's} newspaper? (today)|todays/todays'
 3:p|I bought it at the {baker's} . (the shop of the baker)|bakers/bakers's
 3:p|My {brother-in-law's} job is very interesting. (brother-in-law)|brother's-in-law/brother-in-laws
@@ -111,31 +111,31 @@ MEHR('ob',`
 2:o|Between you and {me} , the film was boring.|I/my
 2:o|This is a secret between {us} .|we/our
 2:o|Everyone left except {him} .|he/his
-2:o|She is taller than {me} .|my/mine
+2:o|She is taller than {me/I} .|my/mine
 2:o|It was very kind of {them} to help.|they/their
 2:o|Let {me} carry that for you.|I/my
-2:d|Can you send the photo {to} me?|for/at
+2:d|Can you send the photo {to} me?|at/in
 2:d|I bought a present {for} my sister.|to/at
 2:d|He showed his drawing {to} the class.|for/at
 2:d|She made a sandwich {for} her brother.|to/at
 2:d|Please lend your pen {to} Sam.|for/at
 2:d|Dad built a tree house {for} us.|to/at
-2:d|I'll write a letter {to} my uncle.|for/at
+2:d|I'll write a letter {to} my uncle.|at/of
 2:d|Could you find a chair {for} our guest?|to/at
 2:d|Give {me} the ball, please.|to me/I
 2:d|They sent {us} a postcard.|to us/we
 2:d|I'll get {you} a drink.|to you/your
 2:d|He gave the money to {her} .|she/hers
 3:d|The shop assistant handed the bag {to} me.|for/at
-3:d|She sang a song {for} the baby.|at/of
-3:d|Grandpa told a story {to} the children.|for/at
+3:d|She sang a song {for/to} the baby.|on/in
+3:d|Grandpa told a story {to} the children.|at/in
 3:d|Can you do a favour {for} me?|to/at
-3:d|The waiter brought the bill {to} our table.|for/of
+3:d|The waiter brought the bill {to} our table.|at/in
 3:d|I owe ten francs {to} him.|for/at
 3:d|He offered {her} his seat.|to her/she
-3:d|The teacher explained the rule {to} us.|for/at
+3:d|The teacher explained the rule {to} us.|at/in
 3:d|Could you explain {to me} how it works?|me/I
-3:d|She described the thief {to} the police.|for/at
+3:d|She described the thief {to} the police.|at/on
 3:d|I ordered a pizza {for} everyone.|at/of
 3:d|My aunt left her piano {to} me in her will.|for/at
 3:d|Who did you give the key {to} ?|for/at
@@ -143,8 +143,8 @@ MEHR('ob',`
 3:d|It's for {you} and not for your brother.|your/yours
 3:o|{He} and I have been friends for years.|Him/His
 3:o|Nobody knows the way better than {she} does.|her/hers
-3:o|The people {who} we met were very friendly.|which/whose
-3:o|Let you and {me} try it together.|I/my
+3:o|The people {who/whom/that} we met were very friendly.|which/whose
+3:o|Please let Tom and {me} try it.|I/my
 3:o|They invited my parents and {me} to dinner.|I/my
 3:o|We want {them} to win.|they/their
 3:o|My cousin and {I} are going camping.|me/my
@@ -153,7 +153,7 @@ MEHR('ob',`
 MEHR('ip',`
 1|{Someone/Somebody} has taken my pencil.|Anyone/Anybody
 1|I am bored. I have got {nothing} to do.|anything/something
-1|Is {anyone/anybody} at home?|no one/everywhere
+1|Is {anyone/anybody/someone/somebody} at home?|anything/everywhere
 1|There is {something} in my shoe!|anything/anywhere
 1|I can't see {anything} without my glasses.|something/nothing
 1|{Everyone/Everybody} in my class likes music.|All/Every
@@ -161,7 +161,7 @@ MEHR('ip',`
 1|Let's go {somewhere} warm this winter.|anything/nothing
 1|I looked for my keys, but I didn't find them {anywhere} .|somewhere/nowhere
 1|{Nobody/No one} knows the answer. It's too hard.|Anybody/Somebody
-1|Did you buy {anything} at the shop?|nothing/anywhere
+1|Did you buy {anything/something} at the shop?|nowhere/anywhere
 1|The room is empty. There is {nobody/no one} here.|anybody/somebody
 1|Can I get you {something/anything} to drink?|somewhere/nothing
 1|I have {nowhere} to put my books.|anywhere/somewhere
@@ -171,7 +171,7 @@ MEHR('ip',`
 1|Have you seen my glasses {anywhere} ?|nowhere/anything
 1|Quiet! I can hear {something} .|anything/anywhere
 1|There was {nothing} in the box. It was empty.|anything/something
-1|{Someone/Somebody} is ringing the bell.|Anyone/Something
+1|{Someone/Somebody} is ringing the bell.|Anyone/Somewhere
 1|I want to live {somewhere} near the sea.|anything/nothing
 1|We didn't do {anything} special at the weekend.|nothing/something
 1|{Everybody/Everyone} is here, so we can start.|Anybody/Nobody
@@ -180,7 +180,7 @@ MEHR('ip',`
 1|He has {something} important to tell you.|anything/somewhere
 1|It's a secret. Don't tell {anyone/anybody} .|someone/nobody
 1|I've got {nothing} to wear!|anything/something
-1|Does {anybody/anyone} want the last biscuit?|nobody/anything
+1|Does {anybody/anyone/someone/somebody} want the last biscuit?|anything/anywhere
 1|My phone isn't here. It must be {somewhere} else.|anything/nothing
 1|{Nothing} happened. Everything was fine.|Anything/Nobody
 2|Everyone {is} ready.|are/be
@@ -188,15 +188,15 @@ MEHR('ip',`
 2|Somebody {has} left the door open.|have/are
 2|Everything {looks} different now. (look)|look/looking
 2|{Is} there anything on TV tonight?|Are/Has
-2|No one {was} at the station.|were/are
+2|No one {was/is} at the station.|were/are
 2|You can sit {anywhere} you like.|nowhere/something
 2|{Anyone/Anybody} can learn to cook. It's easy.|Anything/Nobody
 2|I know {nothing} about cars.|anything/something
 2|I don't know {anything} about cars.|nothing/something
-2|Would you like {something} else?|nothing/somewhere
+2|Would you like {something/anything} else?|nothing/somewhere
 2|The shop is closed. There's {nowhere} to buy bread.|anywhere/somewhere
 2|She never says {anything} in class.|nothing/something
-2|Is there {somewhere/anywhere} we can sit?|nowhere/something
+2|Is there {somewhere/anywhere} we can sit?|something/everything
 2|{Nobody/No one} phoned while you were out.|Anybody/Somebody
 2|He went out without saying {anything} .|nothing/something
 2|There's {something} wrong with my computer.|anything/somewhere
@@ -204,18 +204,18 @@ MEHR('ip',`
 2|Everybody {has} to wear a helmet.|have/are
 3|Hardly {anybody/anyone} came to the meeting.|nobody/somebody
 3|I've never been {anywhere} so beautiful.|nowhere/something
-3|If {anyone/anybody} asks, say I'm busy.|no one/nobody
-3|Everyone brought {their} own lunch.|theirs/them
-3|Is there {anything} I can do to help?|nothing/anyone
+3|If {anyone/anybody/someone/somebody} asks, say I'm busy.|no one/nobody
+3|Everyone brought {their/his or her} own lunch.|theirs/them
+3|Is there {anything/something} I can do to help?|anyone/anywhere
 3|{Nowhere} else in the world can you see this bird.|Anywhere/Somewhere
 3|You hardly ever say {anything} nice about him.|nothing/somewhere
 3|I'd like to meet {someone/somebody} who speaks Russian.|something/nobody
 3|There is {no one/nobody} I trust more than you.|anyone/someone
 3|{Something} tells me you are not telling the truth.|Anything/Somewhere
 3|Almost {everything} was destroyed in the fire.|everybody/anyone
-3|Somebody's left {their} umbrella here.|theirs/them
+3|Somebody's left {their/his or her} umbrella here.|theirs/them
 3|She is afraid of {nothing} . She is very brave.|anything/something
-3|Take {anything} you need from the fridge.|nothing/anyone
+3|Take {anything/everything} you need from the fridge.|nothing/anyone
 3|Does everyone {have} a ticket?|has/having
 3|I can't think of {anywhere} better for a holiday.|nowhere/something
 3|Nothing {is} impossible if you try.|are/be
@@ -257,14 +257,14 @@ MEHR('r',`
 1|That is the girl {whose} brother plays in a band.|who/which
 1|I met a man {who/that} has travelled all over the world.|which/what
 1|The story {which/that} he told was not true.|who/what
-1|He is a singer {who/that} everybody knows.|which/what
+1|He is a singer {who/that/whom} everybody knows.|which/what
 2|The hotel {where} we stayed had a pool.|which/who
 2|That's the teacher {whose} lessons are always fun.|who/which
 2|The restaurant {where} they met has closed.|which/who
 2|The family {whose} house burned down is staying with us.|who/which
-2|I remember the day {when} we first met.|who/which
+2|I remember the day {when/that} we first met.|who/which
 2|Summer is the season {when} we spend most time outside.|who/which
-2|The reason {why} I called is simple.|which/who
+2|The reason {why/that} I called is simple.|which/who
 2|Is there anything {that} I can do?|who/what
 2|Everything {that} he said was wrong.|what/who
 2|The girl {to whom} I spoke was very polite.|to who/to which
@@ -284,7 +284,7 @@ MEHR('r',`
 3|The Eiffel Tower, {which} was built in 1889, is made of iron.|that/who
 3|He failed the test, {which} surprised everybody.|that/what
 3|We went to Lugano, {where} the weather was lovely.|which/that
-3|My best friend, {who} I have known for years, is moving away.|that/which
+3|My best friend, {who/whom} I have known for years, is moving away.|that/which
 3|{What} I like about her is her honesty.|That/Which
 3|I don't understand {what} you mean.|which/that
 3|The house in {which} he grew up is now a museum.|that/where
@@ -339,12 +339,12 @@ MEHR('rf',`
 2|You and your sister should do it {yourselves} .|yourself/themselves
 2|My mum and I cooked it {ourselves} .|us/themselves
 2|The Queen {herself} opened the new bridge.|her/hers
-2|I {felt} very tired after the race.|felt myself/felt me
-2|We {met} at the station at six.|met ourselves/met us
-2|He {relaxed} on the sofa all afternoon.|relaxed himself/relaxed him
-2|Please {concentrate} on your work.|concentrate yourself/concentrate you
-2|She {remembered} his birthday just in time.|remembered herself/remembered her
-2|Tom and Lea look at {each other} and smile.|themself/them
+2|I {felt} very tired after the race.|felt myself/felt me|(feel, past)
+2|We {met} at the station at six.|met ourselves/met us|(meet, past)
+2|He {relaxed} on the sofa all afternoon.|relaxed himself/relaxed him|(relax, past)
+2|Please {concentrate} on your work.|concentrate yourself/concentrate you|(concentrate)
+2|She {remembered} his birthday just in time.|remembered herself/remembered her|(remember, past)
+2|Tom and Lea look at {each other/one another} and smile.|themself/them
 2|Don't worry about me. I can take care of {myself} .|me/mine
 2|The old man was talking to {himself} on the bus.|him/his
 2|Did your parents enjoy {themselves} ?|them/theirselves
@@ -355,20 +355,20 @@ MEHR('rf',`
 3|He considers {himself} very lucky.|him/his
 3|We should ask {ourselves} what we really want.|us/our
 3|The film {itself} was good, but the music was too loud.|it/its
-3|I {woke up} at six.|woke up myself/woke me up
-3|They have known {each other} since nursery school.|themselves/theirselves
-3|Sam and Ben blamed {each other} for the broken window.|themself/them
+3|I {woke up} at six.|woke up myself/woke me up|(wake up, past)
+3|They have known {each other/one another} since nursery school.|themselves/theirselves
+3|Sam and Ben blamed {each other/one another} for the broken window.|themself/them
 3|She found {herself} in a difficult situation.|her/hers
 3|Let me introduce {myself} .|me/I
 3|The students organised the party all by {themselves} .|them/theirselves
 3|You'll have to see it for {yourself} . (one person)|you/your
 3|He kept the secret to {himself} .|him/his
-3|We gave {each other} presents.|ourself/us
+3|We gave {each other/one another} presents.|ourself/us
 3|The company calls {itself} the best in town.|it/its
 3|Take your brother with {you} .|yourself/yours
 3|She isn't {herself} today. Something is wrong.|her/hers
-3|I {complained} about the noise.|complained myself/complained me
-3|Between {ourselves} , I think he is wrong.|us/our
+3|I {complained} about the noise.|complained myself/complained me|(complain, past)
+3|Between {ourselves/us} , I think he is wrong.|our/ourself
 3|People who talk about {themselves} all the time are boring.|them/theirselves
 3|The baby can't feed {itself/himself/herself} yet.|it/his
 3|One of the girls hurt {herself} during training.|themselves/her

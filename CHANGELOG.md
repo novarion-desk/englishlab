@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.38
+- Sätze vom 8. Dez. gegengelesen: falsche «falsche» Antworten ersetzt, fehlende richtige Lösungen ergänzt, Verbvorgaben ergänzt.
+- Modalverben: «must» gilt nicht mehr nach do/does/did/will.
+- Zuordnen Steigerung: passender Auftragstext.
+
 ## 2.37
 - Übersetzungssätze: jede Lesson hat mindestens 8 (134 neue, gegengelesen).
 - Schreibaufträge: jede Unit hat 4 (7 eigene Zusatzaufträge).

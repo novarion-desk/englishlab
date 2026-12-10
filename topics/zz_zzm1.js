@@ -31,15 +31,15 @@ MEHR('zbe',`
 1:q|{Are} we in the right room?|Is/Am
 2:aff|I {was} ill last week.|were/am
 2:aff|They {were} at the cinema yesterday.|was/are
-2:aff|My grandparents {were} farmers.|was/is
+2:aff|My grandparents {were} farmers before they retired.|was/is
 2:aff|The film {was} very long last night.|were/are
 2:neg|She {wasn't/was not} at home last night.|weren't/isn't
 2:neg|We {weren't/were not} in Spain last summer.|wasn't/aren't
 2:neg|The tickets {weren't/were not} expensive yesterday.|wasn't/aren't
 2:neg|I {wasn't/was not} happy with my test yesterday.|weren't/amn't
-2:q|{Were} you at the party on Saturday?|Was/Are
+2:q|{Were} you at the party last Saturday?|Was/Are
 2:q|{Was} the test difficult yesterday?|Were/Is
-2:q|Where {were} you this morning?|was/are
+2:q|Where {were} you yesterday morning?|was/are
 2:q|Why {was} he angry yesterday?|were/is
 2:q|{Are} there any apples in the bag?|Is/Am
 2:aff|There {are} twenty chairs in this room.|is/am
@@ -54,11 +54,11 @@ MEHR('zbe',`
 3:neg|There {aren't/are not} any shops near here.|isn't/am not
 3:neg|There {isn't/is not} any water in the bottle.|aren't/am not
 3:neg|My trousers {aren't/are not} clean.|isn't/am not
-3:neg|Nobody was late, so the teacher {wasn't/was not} angry.|weren't/isn't
+3:neg|Nobody was late, so the teacher {wasn't/was not} angry.|weren't/am not
 3:q|{Is} there a bank near the station?|Are/Do
 3:q|How much {are} these jeans?|is/am
 3:q|How much {is} this T-shirt?|are/am
-3:q|{Were} there many people at the concert?|Was/Are
+3:q|{Were} there many people at the concert last night?|Was/Are
 3:q|{Is} everybody ready?|Are/Am
 3:q|What {were} your marks like last year?|was/are
 3:q|{Was} there a lot of snow last winter?|Were/Is
@@ -71,7 +71,7 @@ MEHR('zps',`
 1:aff|They {like} ice cream.|likes/liking|(like)
 1:aff|My dog {sleeps} on the sofa.|sleep/sleeping|(sleep)
 1:aff|She {watches} TV after dinner.|watch/watchs|(watch)
-1:aff|Ben {has} two sisters.|have/haves|(have)
+1:aff|Ben {has/has got} two sisters.|have/haves|(have)
 1:aff|We {eat} lunch at school.|eats/eating|(eat)
 1:aff|The shop {opens} at nine.|open/opening|(open)
 1:aff|My sister {studies} French.|study/studys|(study)
@@ -81,7 +81,7 @@ MEHR('zps',`
 1:aff|You {speak} very good English.|speaks/speaking|(speak)
 1:neg|I {don't like/do not like} spiders.|doesn't like/not like|(not / like)
 1:neg|She {doesn't eat/does not eat} meat.|don't eat/not eats|(not / eat)
-1:neg|We {don't have/do not have} a car.|doesn't have/haven't|(not / have)
+1:neg|We {don't have/do not have/haven't got/have not got} a car.|doesn't have/not have|(not / have)
 1:neg|He {doesn't know/does not know} the answer.|don't know/doesn't knows|(not / know)
 1:neg|My friends {don't watch/do not watch} much TV.|doesn't watch/not watching|(not / watch)
 1:neg|It {doesn't rain/does not rain} much here.|don't rain/not rains|(not / rain)
@@ -98,19 +98,19 @@ MEHR('zps',`
 2:aff|The Earth {goes} round the Sun.|go/going|(go)
 2:aff|Water {boils} at 100 degrees.|boil/boiling|(boil)
 2:neg|My brother {doesn't tidy/does not tidy} his room.|don't tidy/doesn't tidies|(not / tidy)
-2:neg|These shops {don't open/do not open} on Sundays.|doesn't open/aren't open|(not / open)
-2:neg|Our neighbour {doesn't have/does not have} a garden.|don't have/doesn't has|(not / have)
-2:neg|We {don't usually go/do not usually go} to bed late.|doesn't usually go/aren't usually go|(not / usually go)
-2:neg|The printer {doesn't work/does not work} .|don't work/doesn't works|(not / work)
+2:neg|These shops {don't open/do not open} on Sundays.|doesn't open/not open|(not / open)
+2:neg|Our neighbour {doesn't have/does not have/hasn't got/has not got} a garden.|don't have/doesn't has|(not / have)
+2:neg|We {don't usually go/do not usually go/usually don't go/usually do not go} to bed late.|doesn't usually go/aren't usually go|(not / usually go)
+2:neg|The printer {doesn't work/does not work/isn't working/is not working} .|don't work/doesn't works|(not / work)
 2:q|How often {do} you play tennis?|does/are
 2:q|When {does} the lesson finish?|do/is
-2:q|Why {does} your cat hide?|do/is
+2:q|Why {does} your cat hide under the bed?|do/is
 2:q|{Do} the children walk home?|Does/Are
 2:q|Which sport {do} you do?|does/are
 3:aff|Everybody {knows} that song.|know/knowing|(know)
-3:aff|Each student {has} a locker.|have/haves|(have)
+3:aff|Each student {has/has got} a locker.|have/haves|(have)
 3:aff|One of my friends {collects} stamps.|collect/collecting|(collect)
-3:aff|The film {starts} at eight tonight.|start/starting|(start)
+3:aff|The film {starts/is starting} at eight tonight.|start/starting|(start)
 3:aff|Neither of my parents {smokes/smoke} .|smoking/smokies|(smoke)
 3:aff|He {tries} his best in every lesson.|try/trys|(try)
 3:aff|My father {catches} the same train every morning.|catch/catchs|(catch)
@@ -171,7 +171,7 @@ MEHR('zpc',`
 2:q|Why {are} the children shouting?|do/is
 3:aff|I {think} you are right.|am thinking/thinks|(think)
 3:aff|She {is having} a shower right now.|has/is haveing|(have)
-3:aff|He {is always losing} his keys. It drives me mad!|always lose/is always lose|(always / lose)
+3:aff|He {is always losing/always loses} his keys. It drives me mad!|always lose/is always lose|(always / lose)
 3:aff|We {are meeting} Anna at six this evening.|meets/is meeting|(meet)
 3:aff|The soup {smells} delicious. Can I try it?|is smelling/smell|(smell)
 3:aff|Be careful! The ice {is getting} thinner.|gets/is geting|(get)
@@ -181,7 +181,7 @@ MEHR('zpc',`
 3:neg|I {don't know/do not know} the answer right now.|am not knowing/doesn't know|(not / know)
 3:neg|He {isn't coming/is not coming} to the party tonight.|doesn't coming/aren't coming|(not / come)
 3:neg|She {doesn't want/does not want} anything at the moment.|isn't wanting/don't want|(not / want)
-3:neg|We {aren't having/are not having} a test next week.|don't having/isn't having|(not / have)
+3:neg|We {aren't having/are not having/don't have/do not have} a test next week.|don't having/isn't having|(not / have)
 3:q|{Do} you understand me now?|Are/Does
 3:q|When {are} your cousins arriving tomorrow?|do/is
 3:q|Who {is} making that noise?|does/are

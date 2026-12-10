@@ -30,17 +30,17 @@ MEHR('ir',`
 1:tm|“I love my cat.” – Sara said she loved {her} cat.|my/his
 1:tm|“I'm cold.” – Dad said {he} was cold.|I/him
 2:bs|“I am reading.” – She said she {was reading} .|is reading/read|(read)
-2:bs|“I saw a bear.” – He said he {had seen} a bear.|has seen/had saw|(see)
+2:bs|“I saw a bear.” – He said he {had seen/saw} a bear.|has seen/had saw|(see)
 2:bs|“We have finished.” – They said they {had finished} .|have finished/has finished|(finish)
 2:st|She {told} her parents that she had passed.|said/spoke
 2:tm|“I'll do it tomorrow.” – He said he would do it {the next day/the following day}.|tomorrow/yesterday
-2:tm|“I'm busy now.” – She said she was busy {then/at that moment}.|now/ago
+2:tm|“I'm busy now.” – She said she was busy {then/at that moment/at that time/at the time}.|now/ago
 3:bs|“I may be late.” – He said he {might} be late.|may/must to
 3:bs|“I had never seen snow.” – She said she {had} never seen snow.|has/was
 3:bs|“I've been waiting for an hour.” – He said he {had been} waiting for an hour.|has been/was been
 3:st|He {told} me not to worry.|said/spoke
 3:st|She {said} goodbye and left.|told/spoke
-3:tm|“I was here two days ago.” – She said she had been there two days {before/earlier}.|ago/after
+3:tm|“I was here two days ago.” – She said she had been there two days {before/earlier/previously}.|ago/after
 3:tm|“I met him last year.” – She said she had met him {the year before/the previous year}.|last year/next year
 `);
 MEHR('ia',`
@@ -97,7 +97,7 @@ MEHR('ia',`
 2|“Can you open the window?” – She asked me {to open} the window.|open/opening|(open)
 2|The manager ordered the man {to leave} .|leave/leaving|(leave)
 3|The captain ordered the soldiers {not to move} .|don't move/not moving|(not / move)
-3|She told me {never to do} that again.|never do/to never doing|(never / do)
+3|She told me {never to do/to never do} that again.|never do/to never doing|(never / do)
 3|He asked {not to be} disturbed.|to not being/don't be|(not / be)
 3|They asked {to be} served quickly.|being/be|(be)
 3|The teacher told me {to stop} talking.|stop/stopping|(stop)
@@ -108,7 +108,7 @@ MEHR('ia',`
 3|I was told {to wait} in the hall.|wait/waiting|(wait)
 3|We were asked {not to take} photos.|don't take/not taking|(not / take)
 3|He encouraged me {to enter} the competition.|enter/entering|(enter)
-3|“Don't ever lie to me.” – She told him {never to lie} to her.|never lie/to never lying|(never / lie)
+3|“Don't ever lie to me.” – She told him {never to lie/to never lie} to her.|never lie/to never lying|(never / lie)
 3|The librarian reminded {him} to return the book.|he/to he
 3|She persuaded {her} father to buy a puppy.|to her/she
 3|The coach wanted the players {to train} harder.|train/training|(train)
@@ -174,7 +174,7 @@ MEHR('iq',`
 2:yn|“Do you know the way?” – The man asked whether I {knew} the way.|did know/know
 2:wh|“Why aren't you eating?” – Dad asked why I {wasn't/was not} eating.|am not/don't
 3:wh|“Where have you been?” – Mum wanted to know where I {had} been.|have/was
-3:wh|“What were you doing?” – The police asked him what he {had been} doing.|has been/had be
+3:wh|“What were you doing?” – The police asked him what he {had been/was} doing.|has been/had be
 3:wh|“How did you get here?” – She wondered how I {had got/had gotten/got} there.|did get/have got
 3:wh|Could you tell me where the museum {is} ?|does/it is
 3:wh|Do you know what time the shop {closes} ?|does close/close
@@ -183,8 +183,8 @@ MEHR('iq',`
 3:yn|“Must I go?” – He asked if he {had} to go.|must to/have
 3:yn|“May I leave?” – She asked if she {might/could} leave.|must to/did
 3:yn|“Haven't you finished?” – He asked if I {hadn't/had not} finished.|haven't/didn't
-3:yn|Do you know {if/whether} the train is on time?|that/what
-3:yn|She wanted to know {whether/if} I had enjoyed myself.|that/what
+3:yn|Do you know {if/whether} the train is on time?|what/does
+3:yn|She wanted to know {whether/if} I had enjoyed myself.|what/did
 3:yn|“Shall I open the window?” – He asked whether he {should} open the window.|shall to/did
 3:wh|“Who wrote this?” – The teacher asked who {had written/wrote} it.|did write/had wrote
 3:wh|“How many people are coming?” – She asked how many people {were} coming.|are/was

@@ -63,7 +63,7 @@
 2|dont|She ___ cook tonight because we are eating out.|doesn't have to|mustn't/can't
 2|have|Why does she ___ leave so early?|have to|must/has to
 2|have|If you want to drive, you ___ pass a test first.|have to|mustn't/has to
-2|should|You ___ have seen the film first before you judge it. – No: You ___ judge a film you haven't seen.|shouldn't|should/have to
+2|should|You ___ judge a film you haven't seen.|shouldn't|should/have to
 2|should|I think people ___ be kinder to each other.|should|can't/mustn't
 2|cant|You ___ be on this train without a ticket.|can't|don't have to/should to
 2|must|All passengers ___ show their passports. It is the law.|must|can't/don't have to
