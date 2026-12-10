@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.33
+- Test-Werkstatt: **📚 Bibliothek** statt Dropdown (Öffnen, Beamen, Kopieren, Löschen) und Knopf «＋ Neuer Ablauf». Abläufe ohne Titel heissen nach Thema und Datum.
+
 ## 2.32
 - Test-Werkstatt: Voreingestellt sind Niveau A und 0 Aufgaben pro Fragetyp, auch wieder nach «Zum Ablauf».
 

@@ -1,5 +1,5 @@
 /* ===== Test-Werkstatt (nur Lehrpersonen): Blöcke zu einem Ablauf zusammenstellen, beamen, drucken. Speichern: js/flowsync.js ===== */
-const FL={mix:50,de:true,unit:'',tid:'zpf',lvl:'A',counts:{},countsFor:'',per:(()=>{try{return +localStorage.getItem('el-flper')===5?5:1}catch(e){return 1}})(),flows:null,cur:null,editing:null,open:new Set(),del:false,slides:[],si:0,shown:false};
+const FL={mix:50,de:true,unit:'',tid:'zpf',lvl:'A',counts:{},countsFor:'',per:(()=>{try{return +localStorage.getItem('el-flper')===5?5:1}catch(e){return 1}})(),flows:null,cur:null,editing:null,open:new Set(),lib:false,slides:[],si:0,shown:false};
 const FL_KEY='el-flows';
 const flT=id=>TOPICS.find(t=>t.id===id&&hasEx(t));
 const flNew=()=>({id:'f'+Date.now(),title:'',blocks:[]});
@@ -83,6 +83,29 @@ function flNeutral(b,it){
 }
 const flShort=it=>it.type==='forms'?vfShort(it):it.type==='order'?it.words.join(' / '):it.type==='match'?it.left.join(' · '):it.src?String(it.src).replace(/<[^>]*>/g,' '):it.stem?it.stem:it.before!==undefined?it.before+'___'+it.after:it.opts.join(' / ');
 
+/* Bibliothek: alle gespeicherten Abläufe, neueste zuerst */
+const flTime=f=>f.u>1?f.u:+String(f.id).slice(1)||0;
+const flDate=f=>{const d=new Date(flTime(f));return d.getDate()+'.'+(d.getMonth()+1)+'.'};
+const flName=f=>{
+ if(f.title)return f.title;
+ const n=[...new Set(f.blocks.map(b=>flT(b.tid).name()))];
+ return n.length?n.slice(0,2).join(' + ')+(n.length>2?' …':'')+', '+flDate(f):L('Neuer Ablauf','New sequence');
+};
+const flSaved=()=>FL.flows.filter(x=>x.blocks.length||x.title).sort((a,b)=>flTime(b)-flTime(a));
+function flLibHtml(){
+ const list=flSaved();
+ return `<h2>📚 ${L('Bibliothek','Library')} · ${list.length}</h2>
+  <div class="fl-row"><button class="fl-mini" data-lib="0">‹ ${L('Zurück zum Ablauf','Back to the sequence')}</button><button class="fl-mini" id="flNewBtn">＋ ${L('Neuer Ablauf','New sequence')}</button></div>
+  ${list.map(x=>{const n=x.blocks.reduce((a,b)=>a+b.items.length,0);return `<div class="fl-blk ${x===FL.cur?'ed':''}">
+   <div class="fl-bt" data-open="${x.id}"><b>${esc(flName(x))}</b><small>${n} ${L('Aufgaben','tasks')} · ${flDate(x)}</small></div>
+   <div class="fl-row fl-end"><button class="fl-mini" data-open="${x.id}">${L('Öffnen','Open')}</button><button class="fl-mini" data-play="${x.id}" ${n?'':'disabled'}>▶️ ${L('Beamen','Project')}</button><button class="fl-mini" data-copy="${x.id}">${L('Kopieren','Copy')}</button><button class="fl-mini" data-del="${x.id}">🗑</button></div></div>`}).join('')||`<div class="fl-empty">${L('Noch nichts gespeichert.','Nothing saved yet.')}</div>`}`;
+}
+function flOpen(x){FL.cur=x;FL.lib=false;FL.editing=null;FL.open.clear()}
+function flFresh(){
+ let x=FL.flows.find(f=>!f.blocks.length&&!f.title);
+ if(!x){x=flNew();FL.flows.push(x)}
+ flOpen(x);
+}
 function flTopicList(){
  if(FL.unit==='')return TOPICS.filter(hasEx);
  return [...new Set(UNITS[FL.unit].t)].map(flT).filter(Boolean);
@@ -122,13 +145,13 @@ function renderFlows(){
   <button class="primary" id="flAdd" style="margin-top:12px" ${nsum?'':'disabled'}>${flAddText(nsum)}</button>
   ${FL.editing?`<button class="secondary" id="flCancel" style="margin-top:6px">${L('Abbrechen','Cancel')}</button>`:''}
  </div>
- <div class="card"><h2>${L('Ablauf','Sequence')}${sum?' · '+sum+' '+L('Aufgaben','tasks'):''}</h2>
-  <div class="fl-row"><select class="fl-f" id="flSel">${FL.flows.map(x=>`<option value="${x.id}" ${x===f?'selected':''}>${esc(x.title||(x.blocks.length?L('Ohne Titel','Untitled'):L('＋ Neuer Ablauf','＋ New sequence')))}</option>`).join('')}${f.blocks.length||f.title?`<option value="new">${L('＋ Neuer Ablauf','＋ New sequence')}</option>`:''}</select><button class="fl-mini" id="flDel">${FL.del?L('Löschen?','Delete?'):'🗑'}</button></div>
-  <input class="fl-f" id="flTitle" maxlength="100" placeholder="${L('Titel, z. B. Wiederholung Unit 5','Title, e.g. Unit 5 review')}" value="${esc(f.title)}">
+ <div class="card" id="flSeq">${FL.lib?flLibHtml():`<h2>${L('Ablauf','Sequence')}${sum?' · '+sum+' '+L('Aufgaben','tasks'):''}</h2>
+  <div class="fl-row"><button class="fl-mini" id="flNewBtn">＋ ${L('Neuer Ablauf','New sequence')}</button><button class="fl-mini" data-lib="1">📚 ${L('Bibliothek','Library')} (${flSaved().length})</button></div>
+  <input class="fl-f" id="flTitle" maxlength="100" placeholder="${f.blocks.length?esc(flName({...f,title:''})):L('Titel, z. B. Wiederholung Unit 5','Title, e.g. Unit 5 review')}" value="${esc(f.title)}">
   <div id="flList">${blocks||`<div class="fl-empty">${L('Noch leer. Thema wählen und «＋ Zum Ablauf» antippen.','Still empty. Choose a topic and tap «＋ Add to sequence».')}</div>`}</div>
   <div class="fl-row"><span>${L('Beamen: Aufgaben pro Folie','Project: tasks per slide')}</span><div class="seg">${[1,5].map(n=>`<button data-per="${n}" class="${FL.per===n?'on':''}">${n}</button>`).join('')}</div></div>
   <button class="primary" id="flBeam" ${f.blocks.length?'':'disabled'}>${L('▶️ Beamen','▶️ Project')}</button>
-  <button class="secondary" id="flPaper" style="margin-top:10px" ${f.blocks.length?'':'disabled'}>${L('🖨 Arbeitsblatt mit Lösungen','🖨 Worksheet with answers')}</button>
+  <button class="secondary" id="flPaper" style="margin-top:10px" ${f.blocks.length?'':'disabled'}>${L('🖨 Arbeitsblatt mit Lösungen','🖨 Worksheet with answers')}</button>`}
  </div></div>`;
  window.scrollTo(0,y);flSave();flBind();
 }
@@ -141,12 +164,23 @@ function flBind(){
  const rg=app.querySelector('.vf-range');if(rg)rg.oninput=e=>{FL.mix=+e.target.value;app.querySelector('.vf-mixlab').innerHTML=vfMixLab(FL.mix)};
  const clamp=v=>Math.max(0,Math.min(60,parseInt(v,10)||0));
  app.querySelectorAll('[data-ty]').forEach(i=>i.oninput=()=>{FL.counts[i.dataset.ty]=clamp(i.value);const n=[...app.querySelectorAll('[data-ty]')].reduce((a,x)=>a+clamp(x.value),0),add=$('flAdd');add.disabled=!n;add.textContent=flAddText(n);i.closest('.fl-ty').classList.toggle('on',clamp(i.value)>0)});
- $('flSel').onchange=e=>{stop();FL.open.clear();if(e.target.value==='new'){FL.cur=flNew();FL.flows.push(FL.cur)}else FL.cur=FL.flows.find(x=>x.id===e.target.value);R()};
- $('flTitle').onchange=e=>{f.title=e.target.value.trim();flSave();const o=$('flSel').selectedOptions[0];if(o&&f.title)o.textContent=f.title};
+ if($('flTitle'))$('flTitle').onchange=e=>{f.title=e.target.value.trim();flSave()};
  app.onclick=e=>{
   const ed=e.target.closest('[data-ed]');
   if(ed){const b=B[ed.dataset.ed];Object.assign(FL,{editing:b,unit:'',tid:b.tid,lvl:b.lvl,countsFor:b.tid,counts:flCounts(b)});if(b.tid==='ztt')FL.tenses=(b.tenses||flTenses().map(x=>x.k)).slice();if(b.tid==='zvf'){FL.mix=b.mix;FL.de=b.de}R();return document.getElementById('flBuild').scrollIntoView({behavior:'smooth',block:'nearest'})}
+  const op=e.target.closest('[data-open]'),byId=id=>FL.flows.find(x=>x.id===id);
+  if(op){flOpen(byId(op.dataset.open));return R()}
   const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
+  if(d.lib){FL.lib=d.lib==='1';return R()}
+  if(b.id==='flNewBtn'){flFresh();return R()}
+  if(d.play){flOpen(byId(d.play));R();return flBeam()}
+  if(d.copy){const s=byId(d.copy),c=JSON.parse(JSON.stringify(s));c.id='f'+Date.now();delete c.u;c.title=(flName(s)+' ('+L('Kopie','copy')+')').slice(0,100);FL.flows.push(c);flOpen(c);return R()}
+  if(d.del){
+   if(!b.dataset.sure){b.dataset.sure=1;b.textContent=L('Löschen?','Delete?');setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='🗑'}},3000);return}
+   const x=byId(d.del);fsyncDelete(x);FL.flows=FL.flows.filter(y=>y!==x);
+   if(x===FL.cur){FL.editing=null;FL.cur=flSaved()[0];if(!FL.cur){FL.cur=flNew();FL.flows.push(FL.cur)}}
+   return R();
+  }
   if(b.id==='flHome')return renderHome();
   if(b.id==='flBeam')return flBeam();
   if(b.id==='flPaper')return flPaper();
@@ -157,11 +191,7 @@ function flBind(){
    if(nb.tid==='zvf'){nb.mix=FL.mix;nb.de=FL.de}
    if(nb.tid==='ztt')nb.tenses=flTenses().map(x=>x.k).filter(k=>FL.tenses.includes(k));
    const x=FL.editing;if(x&&x.tid===nb.tid&&x.lvl===nb.lvl&&x.de===nb.de)nb.items=x.items.filter(it=>nb.forms.includes(it.kind)&&(!nb.tenses||(it.tense?nb.tenses.includes(it.tense):nb.tenses.length===flTenses().length)));
-   flFill(nb,FL.counts);if(!nb.items.length)return;if(x){Object.assign(x,nb);stop()}else B.push(nb);FL.countsFor='';return R();
-  }
-  if(b.id==='flDel'){
-   if(!FL.del){FL.del=true;b.textContent=L('Löschen?','Delete?');setTimeout(()=>{FL.del=false;if(b.isConnected)b.textContent='🗑'},3000);return}
-   FL.del=false;stop();fsyncDelete(f);FL.flows=FL.flows.filter(x=>x!==f);if(!FL.flows.length)FL.flows=[flNew()];FL.cur=FL.flows[0];return R();
+   flFill(nb,FL.counts);if(!nb.items.length)return;if(x){Object.assign(x,nb);stop()}else B.push(nb);FL.countsFor='';FL.lib=false;return R();
   }
   if(d.lv)FL.lvl=d.lv;
   else if(d.vfde)FL.de=!FL.de;
@@ -181,7 +211,7 @@ function flBind(){
  };
  /* Ziehen am Griff (Maus und Finger) */
  const list=$('flList');
- list.onpointerdown=e=>{
+ if(list)list.onpointerdown=e=>{
   const g=e.target.closest('.fl-grip');if(!g)return;e.preventDefault();
   const el=g.closest('.fl-blk');el.classList.add('drag');
   const move=ev=>{const after=[...list.children].filter(c=>c!==el).find(c=>{const r=c.getBoundingClientRect();return ev.clientY<r.top+r.height/2});
