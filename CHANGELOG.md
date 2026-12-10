@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.27
+- **Neu: 🧩 Übungsfolien (nur Lehrpersonen und `?demo`).** Blöcke aus Unit/Thema, Niveau, Fragetypen und Anzahl zu einem Ablauf zusammenstellen, umordnen und ändern, einzelne Sätze tauschen. Beamen mit einem Satz pro Folie (Titelfolie pro Block, Lösungsfolie am Blockende, Wischen) oder Arbeitsblatt mit Lösungen. Ohne Titelfolie verraten Überschrift und Aufträge die Zeit nicht. Gespeichert nur auf dem Gerät (`el-flows`).
+
 ## 2.26.1
 - Knappe Übungen aufgefüllt: «Umformen» (mindestens 20 Aufgaben je Thema), «Zuordnen» (mehr Gruppen auf Niveau C) und die Steigerungsformen (mehr Adjektive).
 - Kurzantworten und Umformen: Die Erinnerung unterscheidet jetzt nach der Frage, nicht nur nach der Lösung.

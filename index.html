@@ -614,6 +614,7 @@ dialog#login::backdrop,dialog#tset::backdrop{background:rgba(20,24,35,.5)}
 <script src="js/search.js"></script>
 <script src="js/vocab.js"></script>
 <script src="js/printing.js"></script>
+<script src="js/flows.js"></script>
 <script>
 
 /* ===== Zurück-Geste (Handy): ein Schritt zurück statt App schliessen ===== */
@@ -621,9 +622,9 @@ dialog#login::backdrop,dialog#tset::backdrop{background:rgba(20,24,35,.5)}
  /* Pro Ebene ein Verlaufseintrag: Zurückwischen geht immer genau eine Ebene zurück */
  let lv=0,ign=0;
  const level=()=>{try{
-  const base=screen==='home'?0:(screen==='prac'||screen==='theory'||screen==='slides'||screen==='setup'||screen==='utest'||screen==='tprep')?1:2;
-  return base+((!modal.classList.contains('hidden')||T.pres||document.getElementById('login').open)?1:0)+(document.body.classList.contains('voc-open')?1:0)+(document.body.classList.contains('vpr-open')?1:0)}catch(e){return 0}};
- const goBack=()=>{try{if(document.body.classList.contains('vpr-open')){closeVprint();return}if(document.body.classList.contains('voc-open')){closeVoc();return}if(T.pres){presOff();return}if(!modal.classList.contains('hidden')){closeModal();return}if(document.getElementById('login').open){closeLogin();return}if(testMode&&(screen==='task'||screen==='tresult')){testMode=false;clearInterval(UT.clk);utBack()}else if(screen==='tprint')renderTheory();else if(screen==='usheet')utBack();else if(screen==='utest'||screen==='tprep')renderHome();else if(screen==='results'||screen==='sheet'||screen==='task')renderPractice();else if(screen==='prac'||screen==='theory'||screen==='slides')renderSetup();else if(screen==='setup')renderHome()}catch(e){}};
+  const base=screen==='home'?0:(screen==='prac'||screen==='theory'||screen==='slides'||screen==='setup'||screen==='utest'||screen==='tprep'||screen==='flows')?1:2;
+  return base+((!modal.classList.contains('hidden')||T.pres||document.getElementById('login').open)?1:0)+(document.body.classList.contains('voc-open')?1:0)+(document.body.classList.contains('vpr-open')?1:0)+(document.getElementById('flShow')?1:0)}catch(e){return 0}};
+ const goBack=()=>{try{if(document.getElementById('flShow')){flClose();return}if(screen==='flsheet'){renderFlows();return}if(screen==='flows'){renderHome();return}if(document.body.classList.contains('vpr-open')){closeVprint();return}if(document.body.classList.contains('voc-open')){closeVoc();return}if(T.pres){presOff();return}if(!modal.classList.contains('hidden')){closeModal();return}if(document.getElementById('login').open){closeLogin();return}if(testMode&&(screen==='task'||screen==='tresult')){testMode=false;clearInterval(UT.clk);utBack()}else if(screen==='tprint')renderTheory();else if(screen==='usheet')utBack();else if(screen==='utest'||screen==='tprep')renderHome();else if(screen==='results'||screen==='sheet'||screen==='task')renderPractice();else if(screen==='prac'||screen==='theory'||screen==='slides')renderSetup();else if(screen==='setup')renderHome()}catch(e){}};
  function sync(){
   const want=level();
   while(lv<want){lv++;history.pushState({l:lv},'')}

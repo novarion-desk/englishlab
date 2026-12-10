@@ -111,6 +111,7 @@ function renderHome(q,keep){
  app.innerHTML=`<div class="hero"><h1>${L('Grammatik üben, nachlesen, verstehen','Practise, read and understand grammar')}</h1>
   <p>${L('Wähle ein Thema. Zu jedem Thema findest du die Regeln und Übungen auf deinem Niveau.','Pick a topic. Every topic has clear rules and exercises at your level.')}</p>
   <input class="search" id="q" type="search" placeholder="${L('Thema suchen …','Search a topic …')}" value="${esc(q)}" autocomplete="off">
+  ${teacher()?`<button class="vocta" data-flows="1"><span>🧩</span><span><b>${L('Übungsfolien','Practice slides')}</b><small>${L('Nur für Lehrpersonen: zusammenstellen, beamen, drucken','Teachers only: put together, project, print')}</small></span><span class="vgo">›</span></button>`:''}
   <button class="vocta" data-tprep="1"><span>📝</span><span><b>${L('Testvorbereitung','Test preparation')}</b><small>${L('Themen mischen, Punkte sammeln, Übungsprüfung drucken','Mix topics, collect points, print a practice test')}</small></span><span class="vgo">›</span></button>
   <button class="vocta" data-write="1"><span>✍️</span><span><b>${L('Schreibcoach','Writing Coach')}</b><small>${L('Feedback zu deinem Text von Marty','Feedback on your text from Marty')}</small></span><span class="vgo">›</span></button>
   <button class="vocta" data-openvoc="1"><span>🃏</span><span><b>${L('Vokabeltrainer','Vocabulary trainer')}</b><small>${L('Wörter nach Units üben, mit Wiederholung','Practise words by unit, with spaced repetition')}</small></span><span class="vgo">›</span></button>
@@ -120,6 +121,7 @@ function renderHome(q,keep){
  app.onclick=e=>{
   if(e.target.closest('[data-write]'))return renderWrite();
   if(e.target.closest('[data-tprep]'))return renderTprep();
+  if(e.target.closest('[data-flows]'))return renderFlows();
   const ut=e.target.closest('[data-utest]');if(ut){const [us,uu]=ut.dataset.utest.split('-').map(Number);homeY=window.scrollY;return renderUnitTest(us,uu)}
   const jy=e.target.closest('[data-jahr]');if(jy){const j=+jy.dataset.jahr;if(j===homeJahr)return;homeJahr=j;try{localStorage.setItem('el-jahr',String(j))}catch(_){}homeY=0;return renderHome(q)}
   const vb=e.target.closest('[data-view]');if(vb){if(vb.dataset.view===homeView)return;homeView=vb.dataset.view;try{localStorage.setItem('el-view',homeView)}catch(_){}homeY=0;return renderHome(q)}
