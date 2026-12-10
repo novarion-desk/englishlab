@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.36
+- Dünne Unterthemen aufgefüllt: jetzt überall mindestens 25 Sätze (rund 470 neue, gegengelesen und korrigiert).
+- «Zuordnen»: überall mindestens 25 Varianten auf Niveau A.
+- Mit just / already / yet gilt auch das (amerikanische) Past Simple.
+
 ## 2.35
 - «Umformen» neu in 20 weiteren Themen (je rund 24 Sätze, nach Niveau gestuft).
 - Antwortprüfung: britische und amerikanische Schreibweise sowie Kurz- und Langformen gelten gleich; weitere richtige Lösungen hinterlegt und unter «Auch richtig» gezeigt.

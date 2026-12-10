@@ -73,9 +73,11 @@
    const p=d.g.filter(x=>x[0]<=lv()),g=rnd(p.length?p:d.g);
    let pairs=g[1];
    /* Bei Umformungs-Paaren ist jede Zuordnung eindeutig: Paare frei neu mischen. */
-   if(/^(zbe|zps|zpc|zpas|zpf|zfut|pv|ia|iq)$/.test(id)){
+   if(/^(zbe|zps|zpc|zpas|zpf|zfut|pv|ia|iq|ir|c|t|rf)$/.test(id)){
+    /* bei Reflexivpronomen zählt das erste Wort rechts, sonst wäre die Zuordnung doppeldeutig */
+    const kr=x=>id==='rf'?x.split(' ')[0].replace(/\W/g,''):x;
     const L4=[],A=new Set(),B=new Set();
-    for(const x of shuffle([].concat(...(p.length?p:d.g).map(y=>y[1])))){if(L4.length<4&&!A.has(x[0])&&!B.has(x[1])){A.add(x[0]);B.add(x[1]);L4.push(x)}}
+    for(const x of shuffle([].concat(...(p.length?p:d.g).map(y=>y[1])))){if(L4.length<4&&!A.has(x[0])&&!B.has(kr(x[1]))){A.add(x[0]);B.add(kr(x[1]));L4.push(x)}}
     if(L4.length===4)pairs=L4;
    }
    return mkMatch(pairs,L(d.i[0],d.i[1]),d.w[LANG==='de'?0:1]);
