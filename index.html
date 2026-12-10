@@ -368,6 +368,8 @@ a.primary{box-sizing:border-box}
 .rsec:first-of-type{border-top:0}
 .rsec h3{margin:0 0 8px;font-size:19px;color:var(--accent)}
 #loginBtn{font-weight:700}
+#workBtn[hidden]{display:none}
+@media(max-width:600px){body.tch header .btn-link{padding-left:3px!important;padding-right:3px!important}body.tch header .lang button{padding-left:6px!important;padding-right:6px!important}body.tch header .hdr-r{gap:0!important}}
 /* Tabellen, Folien */
 .tw{overflow-x:auto;margin:8px 0}
 .tw table{border-collapse:collapse;width:100%;font-size:.95em}
@@ -502,6 +504,7 @@ dialog#login::backdrop,dialog#tset::backdrop{background:rgba(20,24,35,.5)}
       <div class="seg lang" id="langSeg" role="group" aria-label="Sprache / Language"><button data-l="de">DE</button><button data-l="en">EN</button></div>
       <button class="fs" id="fsMinus" aria-label="A−">A−</button>
       <button class="fs" id="fsPlus" aria-label="A+">A+</button>
+      <button class="btn-link" id="workBtn" title="Test-Werkstatt" hidden>🛠 <span class="lbl">Test-Werkstatt</span></button>
       <button class="btn-link" id="vocabBtn">🃏 <span class="lbl" id="vocabLbl">Vokabeln</span></button>
       <button class="btn-link" id="verbsBtn">📋 <span class="lbl" id="verbsLbl">Verben</span></button>
       <button class="btn-link" id="dictBtn">📖 <span class="lbl" id="dictLbl">Wörterbuch</span></button>
@@ -615,6 +618,7 @@ dialog#login::backdrop,dialog#tset::backdrop{background:rgba(20,24,35,.5)}
 <script src="js/search.js"></script>
 <script src="js/vocab.js"></script>
 <script src="js/printing.js"></script>
+<script src="js/flowsync.js"></script>
 <script src="js/flows.js"></script>
 <script>
 

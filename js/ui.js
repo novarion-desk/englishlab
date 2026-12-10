@@ -76,6 +76,7 @@ function setTheme(t){document.documentElement.style.setProperty('--accent',t?tco
 function setHeader(){
  const rb=document.getElementById('rulesBtn');rb.style.display='none';rb.textContent='📘 '+L('Regeln','Rules');const vcl=document.getElementById('vocabLbl');if(vcl)vcl.textContent=L('Vokabeln','Vocabulary');const vl=document.getElementById('verbsLbl');if(vl)vl.textContent=L('Verben','Verbs');const dl=document.getElementById('dictLbl');if(dl)dl.textContent=L('Wörterbuch','Dictionary');const sl=document.getElementById('searchLbl');if(sl)sl.textContent=L('Suche','Search');
  document.querySelectorAll('#langSeg button').forEach(b=>b.classList.toggle('on',b.dataset.l===LANG));
+ const wb=document.getElementById('workBtn');if(wb){wb.hidden=!teacher();wb.querySelector('.lbl').textContent=L('Test-Werkstatt','Test workshop')}document.body.classList.toggle('tch',teacher());
  const lb=document.getElementById('loginBtn');lb.textContent=T.user?L('Lehrer ✓','Teacher ✓'):T.demo?'Demo':L('Lehrer','Teacher');lb.title=T.user?L('Lehrer-Einstellungen','Teacher settings'):'';
  document.body.classList.toggle('home',screen==='home');
  setTheme(screen==='home'?null:topic);
@@ -112,7 +113,6 @@ function renderHome(q,keep){
  app.innerHTML=`<div class="hero"><h1>${L('Grammatik üben, nachlesen, verstehen','Practise, read and understand grammar')}</h1>
   <p>${L('Wähle ein Thema. Zu jedem Thema findest du die Regeln und Übungen auf deinem Niveau.','Pick a topic. Every topic has clear rules and exercises at your level.')}</p>
   <input class="search" id="q" type="search" placeholder="${L('Thema suchen …','Search a topic …')}" value="${esc(q)}" autocomplete="off">
-  ${teacher()?`<button class="vocta" data-flows="1"><span>🧩</span><span><b>${L('Übungsfolien','Practice slides')}</b><small>${L('Nur für Lehrpersonen: zusammenstellen, beamen, drucken','Teachers only: put together, project, print')}</small></span><span class="vgo">›</span></button>`:''}
   <button class="vocta" data-tprep="1"><span>📝</span><span><b>${L('Testvorbereitung','Test preparation')}</b><small>${L('Themen mischen, Punkte sammeln, Übungsprüfung drucken','Mix topics, collect points, print a practice test')}</small></span><span class="vgo">›</span></button>
   <button class="vocta" data-write="1"><span>✍️</span><span><b>${L('Schreibcoach','Writing Coach')}</b><small>${L('Feedback zu deinem Text von Marty','Feedback on your text from Marty')}</small></span><span class="vgo">›</span></button>
   <button class="vocta" data-openvoc="1"><span>🃏</span><span><b>${L('Vokabeltrainer','Vocabulary trainer')}</b><small>${L('Wörter nach Units üben, mit Wiederholung','Practise words by unit, with spaced repetition')}</small></span><span class="vgo">›</span></button>
@@ -122,7 +122,6 @@ function renderHome(q,keep){
  app.onclick=e=>{
   if(e.target.closest('[data-write]'))return renderWrite();
   if(e.target.closest('[data-tprep]'))return renderTprep();
-  if(e.target.closest('[data-flows]'))return renderFlows();
   const ut=e.target.closest('[data-utest]');if(ut){const [us,uu]=ut.dataset.utest.split('-').map(Number);homeY=window.scrollY;return renderUnitTest(us,uu)}
   const jy=e.target.closest('[data-jahr]');if(jy){const j=+jy.dataset.jahr;if(j===homeJahr)return;homeJahr=j;try{localStorage.setItem('el-jahr',String(j))}catch(_){}homeY=0;return renderHome(q)}
   const vb=e.target.closest('[data-view]');if(vb){if(vb.dataset.view===homeView)return;homeView=vb.dataset.view;try{localStorage.setItem('el-view',homeView)}catch(_){}homeY=0;return renderHome(q)}
@@ -497,7 +496,7 @@ function initAuth(){
   if(window.firebase){
    if(!firebase.apps.length)firebase.initializeApp(FBCFG);
    auth=firebase.auth();
-   auth.onAuthStateChanged(u=>{T.user=u;if(u)closeLogin();if(!u&&screen==='slides'){screen='home'}redraw()});
+   auth.onAuthStateChanged(u=>{T.user=u;if(!u&&typeof fsyncStop==='function')fsyncStop();if(u)closeLogin();if(!u&&screen==='slides'){screen='home'}redraw()});
   }
  }catch(e){auth=null}
 }
@@ -550,10 +549,11 @@ document.getElementById('lform').addEventListener('submit',async e=>{
 });
 /* ===== Kopfzeile ===== */
 document.getElementById('rulesBtn').onclick=openRules;
+document.getElementById('workBtn').onclick=()=>{if(T.pres)presOff();if(!modal.classList.contains('hidden'))closeModal();renderFlows()};
 document.getElementById('feedbackBtn').onclick=()=>openAppFeedback();
 document.getElementById('langSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;LANG=b.dataset.l;try{localStorage.setItem('el-lang',LANG)}catch(err){}document.documentElement.lang=LANG;redraw()};
 function redraw(){setHeader();
- if(screen==='home')renderHome();else if(screen==='setup')renderSetup();else if(screen==='prac')renderPractice();else if(screen==='theory')renderTheory();else if(screen==='sheet')renderSheet();else if(screen==='results')renderResults();else if(screen==='slides')renderSlides();else if(screen==='write')renderWrite();
+ if(screen==='home')renderHome();else if(screen==='setup')renderSetup();else if(screen==='prac')renderPractice();else if(screen==='theory')renderTheory();else if(screen==='sheet')renderSheet();else if(screen==='results')renderResults();else if(screen==='slides')renderSlides();else if(screen==='write')renderWrite();else if(screen==='flows'){if(teacher())renderFlows();else renderHome()}
  if(!modal.classList.contains('hidden')){if(modalMode==='search')openSearch(true);else if(modalMode==='verbs')drawVerbs();else openRules()}if(T.pres)drawPres()}
 document.getElementById('logoLink').onclick=e=>{e.preventDefault();if(T.pres)presOff();renderHome()};
 const FS=[.9,1,1.12,1.25];let fsi=1;

@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.30
+- **🛠 Test-Werkstatt** (ersetzt den Knopf «Übungsfolien» auf der Startseite): Knopf in der Kopfzeile, nur für Lehrpersonen und `?demo`. Anzahl pro Fragetyp wählbar, beim Beamen 1 oder 5 Aufgaben pro Folie. Mit Lehrer-Login werden die Abläufe im Konto gespeichert (`users/{uid}/englishlabFlows`), sonst nur auf dem Gerät.
+
 ## 2.29
 - Testvorbereitung: **Verbformen** als Thema wählbar (allein oder gemischt), mit Anteil, Varianten und Deutsch-Anzeige. Am Bildschirm und gedruckt zählt jede richtige Lücke 1 Punkt.
 
