@@ -252,6 +252,7 @@ function flCheck(b,raw,j){
 const flSol=it=>it.type==='match'?it.correct.map((c,i)=>(i+1)+' → '+ML[c]).join(' · '):it.sol;
 function flBeam(){
  FL.slides=FL.cur.blocks.flatMap((b,i)=>[...(flIntro(b)&&flT(b.tid).slides?[{b,i,kind:'intro'}]:[]),...flPages(b).map(p=>({b,i,...p})),{b,i,kind:'end'}]);
+ FL.slides.unshift({kind:'title'});
  FL.si=0;FL.shown=false;flClose();
  const o=document.createElement('div');o.id='flShow';
  o.innerHTML=`<div class="fl-bar"><button class="secondary" data-s="x">✕ ${L('Schliessen','Close')}</button><span id="flPos"></span><button class="secondary" data-s="fs">⛶ ${L('Vollbild','Full screen')}</button></div>
@@ -273,8 +274,10 @@ function flClose(){const o=document.getElementById('flShow');if(!o)return;o.remo
 function flStep(n){const i=FL.si+n;if(i<0||i>=FL.slides.length)return;FL.si=i;FL.shown=false;flSlide()}
 function flSlide(){
  const o=document.getElementById('flShow');if(!o)return;
- const x=FL.slides[FL.si],{b,i,kind}=x,t=flT(b.tid);let h;
- if(kind==='intro'){
+ const x=FL.slides[FL.si],{b,i,kind}=x,t=b&&flT(b.tid);let h;
+ if(kind==='title'){
+  h=`<p class="fl-big fl-title">${esc(flName(FL.cur))}</p>`;
+ }else if(kind==='intro'){
   const first=flWith(b.tid,b.lvl,tp=>tp.slides()[0]);
   h=`<p class="fl-big">${t.ic} ${esc(t.name())}</p><div class="fl-rule">${first.h}</div>`;
  }else if(kind==='end'){
@@ -294,8 +297,8 @@ function flSlide(){
   if(FL.shown&&it.type!=='choice'&&it.type!=='forms')h+=`<p class="fl-sol">${esc(flSol(it))}</p>`;
  }
  document.getElementById('flSlide').innerHTML=h;
- document.getElementById('flPos').textContent=flLabel(b,i)+' · '+(kind==='intro'?L('Einstieg','Intro'):kind==='end'?L('Lösungen','Answers'):(x.list?(x.j+1)+'–'+(x.j+x.list.length):x.j+1)+' / '+b.items.length);
- const rev=document.getElementById('flRev');rev.style.visibility=kind==='intro'?'hidden':'';
+ document.getElementById('flPos').textContent=kind==='title'?'':flLabel(b,i)+' · '+(kind==='intro'?L('Einstieg','Intro'):kind==='end'?L('Lösungen','Answers'):(x.list?(x.j+1)+'–'+(x.j+x.list.length):x.j+1)+' / '+b.items.length);
+ const rev=document.getElementById('flRev');rev.style.visibility=kind==='intro'||kind==='title'?'hidden':'';
  rev.textContent=kind==='end'?(FL.shown?L('Lösungen ausblenden','Hide answers'):L('Alle Lösungen zeigen','Show all answers')):(FL.shown?L('Lösung ausblenden','Hide answer'):L('Lösung zeigen','Show answer'));
  o.querySelector('[data-s=prev]').disabled=!FL.si;o.querySelector('[data-s=next]').disabled=FL.si===FL.slides.length-1;
  o.querySelector('.fl-stage').scrollTop=0;
@@ -340,6 +343,7 @@ function flPaper(){
 .fl-big{font-size:clamp(28px,4.6vw,60px);font-weight:700;line-height:1.35;margin:.5em 0}
 .fl-opt{font-size:clamp(22px,3vw,38px);border:2px solid var(--line);border-radius:14px;padding:10px 22px;margin:8px;display:inline-block}.fl-opt.ok{border-color:var(--ok);background:var(--okbg)}
 .fl-match{display:grid;grid-template-columns:1fr 1fr;gap:6px;text-align:left}.fl-match p{display:block}
+.fl-title{font-size:clamp(36px,6.5vw,88px);overflow-wrap:anywhere}
 .fl-sol{color:var(--ok);font-size:clamp(24px,3.6vw,46px);font-weight:700;margin-top:.6em}
 .fl-sols{text-align:left;font-size:clamp(18px,2.4vw,30px);display:inline-block}.fl-sols li{margin:.3em 0}
 .fl-ty{display:flex;align-items:center;gap:6px;padding:6px 0;border-bottom:1px solid var(--line)}.fl-ty span{flex:1;min-width:0;color:var(--muted)}.fl-ty.on span{color:var(--ink);font-weight:700}.fl-ty .fl-n{text-align:center;width:54px}.fl-ty .fl-mini{min-width:40px;min-height:40px;font-size:18px}

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.41
+- Beamen: Erste Folie zeigt den Titel des Ablaufs.
+- Tense Trainer: «Umformen: Satzform (bejaht, verneint, Frage)».
+
 ## 2.40
 - Tense Trainer (Üben und Test-Werkstatt): «Umformen: Satzform» (bejaht, verneint, Frage) und «Umformen: Zeit» (Ausgangs- und Zielzeit aus den gewählten Zeiten, Satzform bleibt). Ersetzt dort das bisherige «Umformen».
 

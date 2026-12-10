@@ -126,6 +126,6 @@ get,gets,got,got,getting,up early`.split('\n').map(l=>l.split(','));
  t.canTense=()=>tensePairs().length>0;
  const old=t.types;
  t.types=()=>old().concat([
-  {k:'rwform',icon:'🔄',label:L('Umformen: Satzform','Rewrite: sentence form'),desc:L('bejaht, verneint oder Frage','affirmative, negative or question')},
+  {k:'rwform',icon:'🔄',label:L('Umformen: Satzform (bejaht, verneint, Frage)','Rewrite: sentence form (affirmative, negative, question)'),desc:L('die Zeit bleibt gleich','the tense stays the same')},
   {k:'rwtense',icon:'⏳',label:L('Umformen: Zeit','Rewrite: tense'),desc:L('in eine andere gewählte Zeit setzen','change into another chosen tense')}]);
 })();
