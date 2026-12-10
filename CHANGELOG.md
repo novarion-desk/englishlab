@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.42
+- Zeitformen: Richtige Sätze, die als «falsch» geführt waren (Fehler finden / korrigieren / auswählen), ersetzt; «doesn't not eat» und «Tom never is late» korrigiert.
+
 ## 2.41
 - Beamen: Erste Folie zeigt den Titel des Ablaufs.
 - Tense Trainer: «Umformen: Satzform (bejaht, verneint, Frage)».
