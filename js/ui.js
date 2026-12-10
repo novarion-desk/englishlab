@@ -40,7 +40,7 @@ async function askKI(ctx){
 }
 const seenG=new Set();
 /* Merkt sich auf dem Gerät, welche Aufgaben schon gezeigt wurden (auch nach dem Schliessen). */
-const SEEN_KEY='el-seen',SEEN_MAX=6000;
+const SEEN_KEY='el-seen',SEEN_MAX=20000;
 let seenMem={n:0,m:{}};
 try{const x=JSON.parse(localStorage.getItem(SEEN_KEY));if(x&&x.m)seenMem=x}catch(e){}
 function seenId(it){
@@ -55,13 +55,29 @@ function markSeen(it){
  if(keys.length>SEEN_MAX)keys.sort((a,b)=>seenMem.m[a]-seenMem.m[b]).slice(0,keys.length-SEEN_MAX).forEach(x=>delete seenMem.m[x]);
  try{localStorage.setItem(SEEN_KEY,JSON.stringify(seenMem))}catch(e){}
 }
+/* Das Gerät bitten, den Übungsstand nicht von sich aus zu löschen */
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+/* iPad/iPhone im Safari-Tab: nach längerer Pause kann Safari den Übungsstand löschen, als App vom Home-Bildschirm nicht */
+function a2hsHint(){
+ const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ const app_=navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
+ let off=false;try{off=!!localStorage.getItem('el-a2hs')}catch(e){}
+ if(!ios||app_||off)return;
+ const d=document.createElement('div');d.id='a2hs';
+ d.innerHTML='<span>📲 '+L('Tipp: Teilen-Knopf → «Zum Home-Bildschirm». Dann merkt sich die App zuverlässig, was du schon geübt hast.','Tip: Share button → “Add to Home Screen”. Then the app reliably remembers what you have practised.')+'</span><button aria-label="'+L('Schliessen','Close')+'">✕</button>';
+ d.style.cssText='position:fixed;left:10px;right:10px;bottom:10px;z-index:50;display:flex;gap:10px;align-items:center;background:#1e293b;color:#fff;padding:12px 14px;border-radius:14px;font-size:15px;line-height:1.35;max-width:640px;margin:0 auto';
+ const x=d.querySelector('button');x.style.cssText='background:none;border:0;color:#fff;font-size:20px;min-width:44px;min-height:44px;cursor:pointer';
+ x.onclick=()=>{d.remove();try{localStorage.setItem('el-a2hs','1')}catch(e){}};
+ document.body.appendChild(d);
+}
+setTimeout(a2hsHint,1500);
 function build(n){
  if(topic.build)return topic.build(n,effTypes());
  const out=[],seq=typeSeq(n),seen=new Set();
  for(const t of seq){
    /* Neue Aufgabe zuerst; sonst die, die am längsten nicht dran war. */
    let it=null,best=Infinity,bestId='';
-   for(let k=0;k<150;k++){
+   for(let k=0;k<400;k++){
     const c=topic.gen[t](),id=seenId(c);
     const age=(seen.has(id)||seenG.has(id))?Number.MAX_SAFE_INTEGER:(seenMem.m[id]||0);
     if(!it||age<best){it=c;best=age;bestId=id}

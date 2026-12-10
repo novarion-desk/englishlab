@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.34
+- Wiederholungsschutz gestärkt (merkt sich bis 20 000 Aufgaben, sucht gründlicher nach ungesehenen). Auf iPad/iPhone im Safari-Tab ein einmaliger Tipp «Zum Home-Bildschirm».
+
 ## 2.33
 - Test-Werkstatt: **📚 Bibliothek** statt Dropdown (Öffnen, Beamen, Kopieren, Löschen) und Knopf «＋ Neuer Ablauf». Abläufe ohne Titel heissen nach Thema und Datum.
 
