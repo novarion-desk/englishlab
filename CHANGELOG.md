@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.39
+- Test-Werkstatt: Die Satzliste zeigt links die Aufgabe mit Auftrag, rechts die Lösung (schmal: darunter).
+
 ## 2.38
 - Sätze vom 8. Dez. gegengelesen: falsche «falsche» Antworten ersetzt, fehlende richtige Lösungen ergänzt, Verbvorgaben ergänzt.
 - Modalverben: «must» gilt nicht mehr nach do/does/did/will.

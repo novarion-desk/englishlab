@@ -81,7 +81,6 @@ function flNeutral(b,it){
  if(it.type==='fill'&&/present|past|future|perfect|continuous|simple|zukunft/i.test(instr))instr=L('Setze die richtige Form ein.','Fill in the correct form.');
  return {...it,instr};
 }
-const flShort=it=>it.type==='forms'?vfShort(it):it.type==='order'?it.words.join(' / '):it.type==='match'?it.left.join(' · '):it.src?String(it.src).replace(/<[^>]*>/g,' '):it.stem?it.stem:it.before!==undefined?it.before+'___'+it.after:it.opts.join(' / ');
 
 /* Bibliothek: alle gespeicherten Abläufe, neueste zuerst */
 const flTime=f=>f.u>1?f.u:+String(f.id).slice(1)||0;
@@ -131,7 +130,7 @@ function renderFlows(){
    <div class="fl-bt" data-ed="${i}"><b>${i+1}. ${esc(t.name())}</b><small>${b.tid==='zvf'?b.mix+' % '+L('unregelmässig','irregular'):L('Niveau','Level')+' '+b.lvl}${b.tenses&&b.tenses.length<flTenses().length?' · '+b.tenses.map(id=>esc(flT(id).name())).join(', '):''} · ${b.forms.map(k=>flCounts(b)[k]+'× '+esc((ty.find(x=>x.k===k)||{label:k}).label)).join(', ')} · ✏️ ${L('ändern','edit')}</small></div>
    <b class="fl-total">${b.items.length}</b></div>
   <div class="fl-row fl-end"><button class="fl-mini fl-tgl" data-ti="${i}" ${t.slides?'':'style="visibility:hidden"'}>${flIntro(b)?'☑':'☐'} ${L('Titelfolie','Title slide')}</button><button class="fl-mini" data-op="${i}">${FL.open.has(b)?'▾':'▸'} ${L('Sätze','Sentences')}</button><button class="fl-mini" data-up="${i}" ${i?'':'disabled'}>↑</button><button class="fl-mini" data-dn="${i}" ${i<f.blocks.length-1?'':'disabled'}>↓</button><button class="fl-mini" data-rm="${i}">✕</button></div>
-  ${FL.open.has(b)?`<ul class="fl-sl">${b.items.map((it,j)=>`<li><span>${esc(flShort(it))}</span><button class="fl-mini" data-re="${i}:${j}" title="${L('anderer Satz','another sentence')}">🔄</button><button class="fl-mini" data-ri="${i}:${j}">✕</button></li>`).join('')}</ul>`:''}</div>`}).join('');
+  ${FL.open.has(b)?`<ul class="fl-sl">${b.items.map((it,j)=>`<li>${flCheck(b,it,j)}<button class="fl-mini" data-re="${i}:${j}" title="${L('anderer Satz','another sentence')}">🔄</button><button class="fl-mini" data-ri="${i}:${j}">✕</button></li>`).join('')}</ul>`:''}</div>`}).join('');
  const y=window.scrollY;
  app.innerHTML=`<button class="btn-link" id="flHome">${L('‹ Themen','‹ Topics')}</button>
  <div class="hero"><h1>🛠 ${L('Test-Werkstatt','Test workshop')}</h1><p>${L('Übungen zusammenstellen, dann beamen oder drucken.','Put exercises together, then project or print.')}</p><p class="fl-sync" id="flSync">${fsyncText()}</p></div>
@@ -236,6 +235,18 @@ function flRow(it,shown){
  else h=String(it.src);
  return h+(shown&&it.type!=='choice'&&it.type!=='forms'?`<div class="fl-g">${esc(flSol(it))}</div>`:'');
 }
+/* Kontrollansicht in der Satzliste: links die Aufgabe, rechts die Lösung */
+function flCheck(b,raw,j){
+ const it=flNeutral(b,raw);let q,a;
+ if(it.type==='match'){q=it.left.map((l,k)=>(k+1)+'. '+esc(l)).join('<br>')+'<div class="fl-opts">'+it.right.map((r,k)=>ML[k]+'. '+esc(r)).join(' · ')+'</div>';
+  a=it.correct.map((c,k)=>(k+1)+' → '+ML[c]+' '+esc(it.right[c])).join('<br>')}
+ else{q=flRow(it,false);
+  if(it.type==='forms')a=it.forms.filter((f,k)=>!it.given[k]).map(esc).join(' – ');
+  else if(it.type==='choice')a=esc(it.opts[it.correct]);
+  else if(it.type==='fill')a=it.answers.map(esc).join(' / ');
+  else a=esc(it.sol)+alsoOk(it)}
+ return `<div class="fl-q"><small class="fl-qi">${j+1}. ${it.instr||''}</small>${q}</div><div class="fl-a">${a}</div>`;
+}
 const flSol=it=>it.type==='match'?it.correct.map((c,i)=>(i+1)+' → '+ML[c]).join(' · '):it.sol;
 function flBeam(){
  FL.slides=FL.cur.blocks.flatMap((b,i)=>[...(flIntro(b)&&flT(b.tid).slides?[{b,i,kind:'intro'}]:[]),...flPages(b).map(p=>({b,i,...p})),{b,i,kind:'end'}]);
@@ -317,7 +328,8 @@ function flPaper(){
 .fl-n{font:inherit;width:62px;padding:6px;border:1px solid var(--line);border-radius:8px}
 .fl-mini{font-weight:600;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:5px 10px}.fl-mini:disabled{opacity:.4}
 .fl-tgl{margin-right:auto;font-size:14px}
-.fl-sl{margin:8px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}.fl-sl li{display:flex;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}.fl-sl span{flex:1}
+.fl-sl{margin:8px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}.fl-sl li{display:flex;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}.fl-q{flex:1.2;min-width:0;overflow-wrap:anywhere}.fl-qi{display:block;color:var(--muted)}.fl-opts{color:var(--muted);margin-top:4px}.fl-q .fl-ch{display:block;color:var(--muted)}.fl-a{flex:1;min-width:0;color:var(--ok);font-weight:600;overflow-wrap:anywhere}
+@media(max-width:600px){.fl-sl li{flex-wrap:wrap;justify-content:flex-end}.fl-sl .fl-q,.fl-sl .fl-a{flex:1 0 100%}}
 .fl-empty{color:var(--muted);font-size:14px;border:2px dashed var(--line);border-radius:12px;padding:18px;text-align:center;margin-bottom:8px}
 #flShow{position:fixed;inset:0;z-index:9000;background:#fff;color:#1d2433;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 .fl-bar{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:10px 14px}.fl-bar button{width:auto;margin:0}
