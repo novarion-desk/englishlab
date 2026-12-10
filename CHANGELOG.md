@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.40
+- Tense Trainer (Üben und Test-Werkstatt): «Umformen: Satzform» (bejaht, verneint, Frage) und «Umformen: Zeit» (Ausgangs- und Zielzeit aus den gewählten Zeiten, Satzform bleibt). Ersetzt dort das bisherige «Umformen».
+
 ## 2.39
 - Test-Werkstatt: Die Satzliste zeigt links die Aufgabe mit Auftrag, rechts die Lösung (schmal: darunter).
 
