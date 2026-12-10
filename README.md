@@ -7,6 +7,7 @@ Englisch-Grammatik üben und nachlesen (Teaching Cockpit). Eigenständige App, u
 - Übungen mit Niveau A/B/C, Regeln (📘), Arbeitsblatt mit Lösungen, Feedback, DE/EN
 - Lehrerbereich: Lehrer-Login (Firebase, gleiches Projekt wie Grammatik Trainer; Konto legt Kevin in der Firebase-Konsole an, das Passwort setzt man selber über «Passwort vergessen?»; angemeldet öffnet «Lehrer ✓» die Lehrer-Einstellungen mit Abmelden), Folien mit Präsentationsmodus (DE/EN, Übungsfolien, Hinweise). Ohne Anmeldung nur mit `?demo`.
 - **Übungsfolien (2.27):** `js/flows.js`, Knopf auf dem Startbildschirm nur für Lehrpersonen. Abläufe in `localStorage` `el-flows`.
+- **Verbformen (2.28):** `topics/zzzzzz_verbforms.js` (Verbenliste aus `js/verbs.js`), eigene Kachel neben dem Tense Trainer, auch in den Übungsfolien, nicht in der Testvorbereitung.
 - Pro Thema die Buttons Theorie / Üben (/ Folien für Lehrpersonen)
 - Suche (Themen, Regeln, Beispielsätze, Folien) und Wörterbuch (über 3'000 Einträge in `js/dict.js`, gebaut aus `tools/dict/*.txt` mit `python3 tools/build_dict.py`; Glossar `js/glossary.js`; Links zu dict.cc / Linguee)
 - KI-Suche nur für die Lehrperson: API-Schlüssel wird in der Suche gespeichert (nur lokal im Browser). Für Schüler später `AI_PROXY` in `js/search.js` auf einen Server-Zwischenschritt setzen.

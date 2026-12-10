@@ -56,6 +56,7 @@ function markSeen(it){
  try{localStorage.setItem(SEEN_KEY,JSON.stringify(seenMem))}catch(e){}
 }
 function build(n){
+ if(topic.build)return topic.build(n,effTypes());
  const out=[],seq=typeSeq(n),seen=new Set();
  for(const t of seq){
    /* Neue Aufgabe zuerst; sonst die, die am längsten nicht dran war. */
@@ -143,13 +144,14 @@ function renderTheory(){
  const prac=hasEx(topic)?`<button class="primary" id="pracOpen" style="margin-top:14px">✏️ ${L('Jetzt üben →','Practise now →')}</button>`:`<a class="primary" style="display:block;text-align:center;text-decoration:none;margin-top:14px" href="${TENSE_URL}">${L('Zum Tense Trainer →','Go to the Tense Trainer →')}</a>`;
  app.innerHTML=`<button class="btn-link" id="homeBtn">‹ ${topic.name()}</button>
  <div class="thead" style="--c:${grpOf(topic).c}"><span class="ic">${topic.ic}</span><div><h1>${L('Theorie','Theory')}: ${topic.name()}</h1><p>${topic.desc()}</p></div></div>${tabsBar('theory')}
- <div class="rowbtn" style="margin:0 0 12px"><button class="secondary" id="thPrint">🖨 ${L('Theorie drucken (A4)','Print theory (A4)')}</button></div><div class="theory2" style="--c:${grpOf(topic).c}">${rulesHtml()}</div>${hasEx(topic)?`<div class="card mqcard"><h3>✏️ ${L('Kurz üben','Quick practice')}</h3><div class="mq" data-mq></div></div>`:''}${prac}`;
+ <div class="rowbtn" style="margin:0 0 12px"><button class="secondary" id="thPrint">🖨 ${L('Theorie drucken (A4)','Print theory (A4)')}</button></div><div class="theory2" style="--c:${grpOf(topic).c}">${rulesHtml()}</div>${hasEx(topic)&&!topic.custom?`<div class="card mqcard"><h3>✏️ ${L('Kurz üben','Quick practice')}</h3><div class="mq" data-mq></div></div>`:''}${prac}`;
  mqInit(app);
  app.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='homeBtn')return renderSetup();if(b.id==='thPrint')return openTheoryPrint();if(b.id==='pracOpen')return renderPractice()};
  window.scrollTo({top:0});
 }
 function renderPractice(){
  if(!hasEx(topic))return renderSetup();
+ if(topic.custom)return topic.custom();
  screen='prac';items=[];setHeader();
  const g=grpOf(topic);
  const head=`<button class="btn-link" id="homeBtn">‹ ${topic.name()}</button>
@@ -200,7 +202,8 @@ function renderTask(){
  markSeen(it);
  let body='';
  const instr=`<p class="instr">${it.instr||''}</p>`;
- if(it.type==='fill'){
+ if(it.type==='forms')body=vfTaskHtml(it);
+ else if(it.type==='fill'){
   const w=Math.max(8,it.answers[0].length+3);
   body=`<p class="instr">${it.instr} ${it.hint?`<span class="hint">${esc(it.hint)}</span>`:''}</p>
    <div class="sentence">${esc(it.before)}<input class="tin" id="inp" style="width:${w}ch" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">${esc(it.after)}</div>`;
@@ -236,6 +239,7 @@ function renderTask(){
   if(b.id==='go')return answered?next():check();
  };
  const inp=document.getElementById('inp');if(inp){if(FINE)inp.focus();inp.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();answered?next():check()}}}
+ if(it.type==='forms')vfBindTask();
 }
 function drawBuilt(){const el=document.getElementById('built');if(el)el.innerHTML=built.map(w=>`<button disabled>${esc(w)}</button>`).join('')}
 function done(ok,val){
@@ -245,7 +249,7 @@ function done(ok,val){
  if(testMode&&!UT.fb){fb.innerHTML='';const go0=document.getElementById('go');const last0=idx===items.length-1,lab0=last0?L('Auswertung','See results'):L('Weiter →','Next →');if(go0){go0.textContent=lab0}else{document.querySelector('.actions').innerHTML=`<button class="primary" id="go">${lab0}</button>`}const inp0=document.getElementById('inp');if(inp0)inp0.readOnly=true;return}
  const praise=rnd(L('Richtig!|Super!|Genau!|Stark!','Correct!|Great!|Well done!|Nice one!').split('|'));
  fb.innerHTML=ok?`<div class="fb ok"><div class="fbt">${praise}</div></div>`:`<div class="fb bad"><div class="fbt">${L('Nicht ganz.','Not quite.')}</div>${L('Richtig wäre:','Correct:')} <b>${esc(it.sol)}</b><div class="rule">${it.why}</div></div>`;
- if(KI_ON()){const fr=!['fill','choice','order','match'].includes(it.type);fb.insertAdjacentHTML('beforeend','<div class="kirow"><button class="btn-link" id="kiBtn">💡 '+((fr&&!ok)?L('Frag Marty: Ist mein Satz auch richtig?','Ask Marty: Is my sentence also right?'):L('Frag Marty','Ask Marty'))+'</button></div><div id="kiBox"></div>')}
+ if(KI_ON()&&it.type!=='forms'){const fr=!['fill','choice','order','match'].includes(it.type);fb.insertAdjacentHTML('beforeend','<div class="kirow"><button class="btn-link" id="kiBtn">💡 '+((fr&&!ok)?L('Frag Marty: Ist mein Satz auch richtig?','Ask Marty: Is my sentence also right?'):L('Frag Marty','Ask Marty'))+'</button></div><div id="kiBox"></div>')}
  const go=document.getElementById('go');
  const last=!infinite&&idx===items.length-1;
  const lab=last?L('Ergebnis','Results'):L('Weiter →','Next →');
@@ -254,6 +258,7 @@ function done(ok,val){
 }
 function check(){
  const it=items[idx];let val;
+ if(it.type==='forms')return vfCheck(it);
  if(it.type==='match'){
   const miss=it.left.map((l,i)=>mpick[i]==null?i:-1).filter(i=>i>=0);
   if(miss.length){miss.forEach(i=>{const r=app.querySelector('[data-mr="'+i+'"]');if(r)r.classList.add('miss')});return}
@@ -291,6 +296,7 @@ function openSheet(){
 }
 function sheetTask(it,n,p){
  const num=`<span class="n">${n}.</span>`+(p?`<span class="pt">${p} ${L('P.','pts')}</span>`:'');
+ if(it.type==='forms')return vfSheet(it,num);
  if(it.type==='fill')return `<div class="t"><div class="ins">${it.instr}${it.hint?' <span class="hint">'+esc(it.hint)+'</span>':''}</div>${num}${esc(it.before)}<span class="blank" style="width:${Math.max(9,it.answers[0].length+5)}ch"></span>${esc(it.after)}</div>`;
  if(it.type==='choice')return `<div class="t"><div class="ins">${it.instr}</div>${it.stem?`<div>${num}${esc(it.stem)}</div><div>${it.opts.map(o=>`<span class="opt"><span class="box"></span>${esc(o)}</span>`).join('')}</div>`:it.opts.map((o,i)=>`<div style="margin:2px 0">${i===0?num:'<span class="n" style="visibility:hidden">0.</span>'}<span class="box"></span>${esc(o)}</div>`).join('')}</div>`;
  if(it.type==='match')return `<div class="t"><div class="ins">${it.instr}</div>${num}<table style="width:100%;border-collapse:collapse;margin-top:4px"><tr><td style="vertical-align:top;width:55%">${it.left.map((l,i)=>`<div style="margin:3px 0">${i+1}. ${esc(l)} <b>____</b></div>`).join('')}</td><td style="vertical-align:top">${it.right.map((r,j)=>`<div style="margin:3px 0"><b>${ML[j]}</b> ${esc(r)}</div>`).join('')}</td></tr></table></div>`;
@@ -298,6 +304,7 @@ function sheetTask(it,n,p){
  return `<div class="t"><div class="ins">${it.instr}</div>${num}${it.src}<div class="wl"></div></div>`;
 }
 function subLine(){
+ if(topic.id==='zvf')return VF.mix+' % '+L('unregelmässig','irregular')+' · '+(100-VF.mix)+' % '+L('regelmässig','regular');
  const st=ST[topic.id],s=topic.subs().filter(x=>st.subs.includes(x.k)&&!(topic.id==='q'&&S.lvl==='C'&&x.noC)).map(x=>x.n);
  return (s.length?s.join(', ')+' · ':'')+L('Niveau','Level')+' '+S.lvl;
 }

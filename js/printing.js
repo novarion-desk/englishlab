@@ -12,7 +12,7 @@ const utTopics=()=>UT.free?TOPICS.filter(t=>hasEx(t)&&UT.sel.has(t.id)):[...new 
 const FORM_ORD=['fill','choice','errors','order','question','neg','short','whq','forms'];
 function formsInner(){
  const ts=utTopics().filter(t=>UT.free||!UT.off[t.id]),cat={},cnt={};
- TOPICS.filter(hasEx).forEach(t=>t.types().forEach(x=>{if(!cat[x.k])cat[x.k]=x}));
+ TOPICS.filter(t=>hasEx(t)&&!t.custom).forEach(t=>t.types().forEach(x=>{if(!cat[x.k])cat[x.k]=x}));
  ts.forEach(t=>t.types().forEach(x=>{if(x.A&&S.lvl!=='A')return;cnt[x.k]=(cnt[x.k]||0)+1}));
  const keys=Object.keys(cat).sort((a,b)=>{const i=FORM_ORD.indexOf(a),j=FORM_ORD.indexOf(b);return (i<0?99:i)-(j<0?99:j)});
  return `<div class="chips">${keys.map(k=>{const c=cnt[k]||0,x=cat[k];return `<button class="chip ${c&&!UT.noForm.has(k)?'on':''} ${c?'':'dis'}" data-pform="${k}" ${c?'':'disabled'}>${x.icon} ${esc(x.label)}${ts.length?`<span class="hist">${c}/${ts.length}</span>`:''}</button>`}).join('')}</div>
@@ -125,7 +125,7 @@ function tprepInfo(){
 }
 function renderTprep(){
  UT.free=true;screen='tprep';topic=null;testMode=false;setHeader();
- const ts=TOPICS.filter(hasEx);
+ const ts=TOPICS.filter(t=>hasEx(t)&&!t.custom);
  const grp=GROUPS.map(g=>({g,ts:ts.filter(t=>t.grp===g.id)})).filter(x=>x.ts.length);
  app.innerHTML=`<button class="btn-link" id="tpHome">${L('‹ Themen','‹ Topics')}</button>
  <div class="hero"><h1>📝 ${L('Testvorbereitung','Test preparation')}</h1><p>${L('Wähle die Themen deines Tests. Die Aufgaben werden gemischt und du sammelst Punkte. Danach siehst du, was du noch üben musst.','Pick the topics of your test. The tasks are mixed and you collect points. Then you see what to practise.')}</p></div>

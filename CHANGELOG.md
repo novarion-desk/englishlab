@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.28
+- **Neu: 🔤 Verbformen** (Kachel neben dem Tense Trainer). Anteil unregelmässig/regelmässig wählbar (Standard 50/50). Vorgabe wählbar: Grundform (Standard), nur Deutsch, irgendeine Form oder zwei Formen; deutsche Bedeutung abschaltbar. Jedes Feld wird einzeln markiert, Fehler lassen sich nochmals üben, Arbeitsblatt möglich. Auch als Block in den Übungsfolien.
+
 ## 2.27
 - **Neu: 🧩 Übungsfolien (nur Lehrpersonen und `?demo`).** Blöcke aus Unit/Thema, Niveau, Fragetypen und Anzahl zu einem Ablauf zusammenstellen, umordnen und ändern, einzelne Sätze tauschen. Beamen mit einem Satz pro Folie (Titelfolie pro Block, Lösungsfolie am Blockende, Wischen) oder Arbeitsblatt mit Lösungen. Ohne Titelfolie verraten Überschrift und Aufträge die Zeit nicht. Gespeichert nur auf dem Gerät (`el-flows`).
 

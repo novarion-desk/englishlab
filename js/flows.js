@@ -1,5 +1,5 @@
 /* ===== Übungsfolien (nur Lehrpersonen): Blöcke zu einem Ablauf zusammenstellen, beamen, drucken ===== */
-const FL={unit:'',tid:'zpf',lvl:'B',forms:new Set(),count:10,own:'',flows:null,cur:null,editing:null,open:new Set(),del:false,slides:[],si:0,shown:false};
+const FL={mix:50,de:true,unit:'',tid:'zpf',lvl:'B',forms:new Set(),count:10,own:'',flows:null,cur:null,editing:null,open:new Set(),del:false,slides:[],si:0,shown:false};
 const FL_KEY='el-flows';
 const flT=id=>TOPICS.find(t=>t.id===id&&hasEx(t));
 const flNew=()=>({id:'f'+Date.now(),title:'',blocks:[]});
@@ -10,9 +10,12 @@ function flLoad(){
  FL.flows=a.filter(f=>f.blocks.every(b=>flT(b.tid)));if(!FL.flows.length)FL.flows=[flNew()];FL.cur=FL.flows[0];
 }
 /* Fragetypen und Aufgaben kommen direkt aus den Themen; Thema und Niveau der Schüleransicht bleiben unverändert */
+/* Verbformen: Anteil und Deutsch-Anzeige gehören zum Block */
+function flVf(b,fn){const m=VF.mix,d=VF.de;VF.mix=b.mix;VF.de=b.de;try{return fn()}finally{VF.mix=m;VF.de=d}}
 function flWith(tid,lvl,fn){const t0=topic,l0=S.lvl;topic=flT(tid);S.lvl=lvl;try{return fn(topic)}finally{topic=t0;S.lvl=l0}}
 const flTypes=(tid,lvl)=>flWith(tid,lvl,t=>t.types().filter(x=>!x.A||lvl==='A'));
-function flItem(b,k,used){
+function flItem(b,k,used,old){
+ if(b.tid==='zvf')return flVf(b,()=>{const u=new Set(b.items.map(x=>x.v));return vfItem(vfPick(!!old.irr,u),k)});
  return flWith(b.tid,b.lvl,t=>{
   for(let i=0;i<150;i++){
    const it=t.gen[k](),id=seenId(it);if(used.has(id))continue;used.add(id);it.kind=k;
@@ -25,6 +28,7 @@ function flItem(b,k,used){
 /* n Aufgaben gleichmässig auf die Typen verteilen, nach Typ geordnet; vorhandene Sätze bleiben */
 function flFill(b,n){
  n=Math.max(1,Math.min(60,n|0));
+ if(b.tid==='zvf'){b.items=flVf(b,()=>vfBuild(n,b.forms,b.items));return}
  const used=new Set(b.items.map(seenId)),by={},full=new Set();
  b.forms.forEach(k=>by[k]=[]);
  const old={};b.forms.forEach(k=>old[k]=b.items.filter(x=>x.kind===k));
@@ -45,7 +49,7 @@ function flNeutral(b,it){
  if(it.type==='fill'&&/present|past|future|perfect|continuous|simple|zukunft/i.test(instr))instr=L('Setze die richtige Form ein.','Fill in the correct form.');
  return {...it,instr};
 }
-const flShort=it=>it.type==='order'?it.words.join(' / '):it.type==='match'?it.left.join(' · '):it.src?String(it.src).replace(/<[^>]*>/g,' '):it.stem?it.stem:it.before!==undefined?it.before+'___'+it.after:it.opts.join(' / ');
+const flShort=it=>it.type==='forms'?vfShort(it):it.type==='order'?it.words.join(' / '):it.type==='match'?it.left.join(' · '):it.src?String(it.src).replace(/<[^>]*>/g,' '):it.stem?it.stem:it.before!==undefined?it.before+'___'+it.after:it.opts.join(' / ');
 
 function flTopicList(){
  if(FL.unit==='')return TOPICS.filter(hasEx);
@@ -65,9 +69,9 @@ function renderFlows(){
  const sum=f.blocks.reduce((a,b)=>a+b.items.length,0);
  const blocks=f.blocks.map((b,i)=>{const t=flT(b.tid),ty=flTypes(b.tid,b.lvl);return `<div class="fl-blk ${b===FL.editing?'ed':''}" data-i="${i}">
   <div class="fl-row"><button class="fl-grip" aria-label="${L('verschieben','move')}">⠿</button>
-   <div class="fl-bt" data-ed="${i}"><b>${i+1}. ${esc(t.name())}</b><small>${L('Niveau','Level')} ${b.lvl} · ${b.forms.map(k=>esc((ty.find(x=>x.k===k)||{label:k}).label)).join(', ')} · ✏️ ${L('ändern','edit')}</small></div>
+   <div class="fl-bt" data-ed="${i}"><b>${i+1}. ${esc(t.name())}</b><small>${b.tid==='zvf'?b.mix+' % '+L('unregelmässig','irregular'):L('Niveau','Level')+' '+b.lvl} · ${b.forms.map(k=>esc((ty.find(x=>x.k===k)||{label:k}).label)).join(', ')} · ✏️ ${L('ändern','edit')}</small></div>
    <input class="fl-n" type="number" inputmode="numeric" min="1" max="60" value="${b.items.length}" data-cnt="${i}" aria-label="${L('Anzahl','Number')}"></div>
-  <div class="fl-row fl-end"><button class="fl-mini fl-tgl" data-ti="${i}">${flIntro(b)?'☑':'☐'} ${L('Titelfolie','Title slide')}</button><button class="fl-mini" data-op="${i}">${FL.open.has(b)?'▾':'▸'} ${L('Sätze','Sentences')}</button><button class="fl-mini" data-up="${i}" ${i?'':'disabled'}>↑</button><button class="fl-mini" data-dn="${i}" ${i<f.blocks.length-1?'':'disabled'}>↓</button><button class="fl-mini" data-rm="${i}">✕</button></div>
+  <div class="fl-row fl-end"><button class="fl-mini fl-tgl" data-ti="${i}" ${t.slides?'':'style="visibility:hidden"'}>${flIntro(b)?'☑':'☐'} ${L('Titelfolie','Title slide')}</button><button class="fl-mini" data-op="${i}">${FL.open.has(b)?'▾':'▸'} ${L('Sätze','Sentences')}</button><button class="fl-mini" data-up="${i}" ${i?'':'disabled'}>↑</button><button class="fl-mini" data-dn="${i}" ${i<f.blocks.length-1?'':'disabled'}>↓</button><button class="fl-mini" data-rm="${i}">✕</button></div>
   ${FL.open.has(b)?`<ul class="fl-sl">${b.items.map((it,j)=>`<li><span>${esc(flShort(it))}</span><button class="fl-mini" data-re="${i}:${j}" title="${L('anderer Satz','another sentence')}">🔄</button><button class="fl-mini" data-ri="${i}:${j}">✕</button></li>`).join('')}</ul>`:''}</div>`}).join('');
  const y=window.scrollY;
  app.innerHTML=`<button class="btn-link" id="flHome">${L('‹ Themen','‹ Topics')}</button>
@@ -75,7 +79,7 @@ function renderFlows(){
  <div class="fl-cols">
  <div class="card ${FL.editing?'fl-editing':''}" id="flBuild">
   <h2>1 · ${L('Unit und Thema','Unit and topic')}</h2><div class="fl-row"><select class="fl-f" id="flUnit"><option value="">${L('Alle Units','All units')}</option>${units}</select><select class="fl-f" id="flTopic">${topics}</select></div>
-  <h2>2 · ${L('Niveau','Level')}</h2><div class="seg">${['C','B','A'].map(l=>`<button data-lv="${l}" class="${FL.lvl===l?'on':''}">${l}</button>`).join('')}</div>
+  ${FL.tid==='zvf'?`<h2>2 · ${L('Welche Verben?','Which verbs?')}</h2>${vfMixHtml(FL.mix)}<div class="chips">${vfDeBtn(FL.de)}</div>`:`<h2>2 · ${L('Niveau','Level')}</h2><div class="seg">${['C','B','A'].map(l=>`<button data-lv="${l}" class="${FL.lvl===l?'on':''}">${l}</button>`).join('')}</div>`}
   <h2>3 · ${L('Fragetypen','Task types')}</h2><div class="chips"><button class="chip ${FL.forms.size===types.length?'on':''}" data-all="1">${L('Alle Typen','All types')}</button>${types.map(x=>`<button class="chip ${FL.forms.has(x.k)?'on':''}" data-form="${x.k}">${x.icon} ${esc(x.label)}</button>`).join('')}</div>
   <h2>4 · ${L('Anzahl','Number')}</h2><div class="seg">${[5,10,20].map(n=>`<button data-num="${n}" class="${!FL.own&&FL.count===n?'on':''}">${n}</button>`).join('')}</div>
   <input class="fl-f" id="flOwn" type="number" inputmode="numeric" min="1" max="60" placeholder="${L('oder eigene Zahl','or your own number')}" value="${FL.own}" style="margin-top:6px">
@@ -96,13 +100,14 @@ function flBind(){
  const stop=()=>{FL.editing=null;FL.own='';FL.count=10};
  $('flUnit').onchange=e=>{FL.unit=e.target.value;R()};
  $('flTopic').onchange=e=>{FL.tid=e.target.value;R()};
+ const rg=app.querySelector('.vf-range');if(rg)rg.oninput=e=>{FL.mix=+e.target.value;app.querySelector('.vf-mixlab').innerHTML=vfMixLab(FL.mix)};
  $('flOwn').oninput=e=>{FL.own=e.target.value;app.querySelectorAll('[data-num]').forEach(x=>x.classList.toggle('on',!FL.own&&+x.dataset.num===FL.count))};
  $('flSel').onchange=e=>{stop();FL.open.clear();if(e.target.value==='new'){FL.cur=flNew();FL.flows.push(FL.cur)}else FL.cur=FL.flows.find(x=>x.id===e.target.value);R()};
  $('flTitle').onchange=e=>{f.title=e.target.value.trim();flSave();const o=$('flSel').selectedOptions[0];if(o&&f.title)o.textContent=f.title};
  app.querySelectorAll('[data-cnt]').forEach(i=>i.onchange=()=>{flFill(B[i.dataset.cnt],+i.value||1);R()});
  app.onclick=e=>{
   const ed=e.target.closest('[data-ed]');
-  if(ed){const b=B[ed.dataset.ed],n=b.items.length;Object.assign(FL,{editing:b,unit:'',tid:b.tid,lvl:b.lvl,forms:new Set(b.forms),count:n,own:[5,10,20].includes(n)?'':String(n)});R();return document.getElementById('flBuild').scrollIntoView({behavior:'smooth',block:'nearest'})}
+  if(ed){const b=B[ed.dataset.ed],n=b.items.length;Object.assign(FL,{editing:b,unit:'',tid:b.tid,lvl:b.lvl,forms:new Set(b.forms),count:n,own:[5,10,20].includes(n)?'':String(n)});if(b.tid==='zvf'){FL.mix=b.mix;FL.de=b.de}R();return document.getElementById('flBuild').scrollIntoView({behavior:'smooth',block:'nearest'})}
   const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
   if(b.id==='flHome')return renderHome();
   if(b.id==='flBeam')return flBeam();
@@ -110,7 +115,8 @@ function flBind(){
   if(b.id==='flCancel'){stop();return R()}
   if(b.id==='flAdd'){
    const nb={tid:FL.tid,lvl:FL.lvl,forms:flTypes(FL.tid,FL.lvl).map(x=>x.k).filter(k=>FL.forms.has(k)),items:[]},n=+FL.own||FL.count;
-   const x=FL.editing;if(x&&x.tid===nb.tid&&x.lvl===nb.lvl)nb.items=x.items.filter(it=>nb.forms.includes(it.kind));
+   if(nb.tid==='zvf'){nb.mix=FL.mix;nb.de=FL.de}
+   const x=FL.editing;if(x&&x.tid===nb.tid&&x.lvl===nb.lvl&&x.de===nb.de)nb.items=x.items.filter(it=>nb.forms.includes(it.kind));
    flFill(nb,n);if(x){Object.assign(x,nb);stop()}else B.push(nb);return R();
   }
   if(b.id==='flDel'){
@@ -118,6 +124,7 @@ function flBind(){
    FL.del=false;stop();FL.flows=FL.flows.filter(x=>x!==f);if(!FL.flows.length)FL.flows=[flNew()];FL.cur=FL.flows[0];return R();
   }
   if(d.lv)FL.lvl=d.lv;
+  else if(d.vfde)FL.de=!FL.de;
   else if(d.all){const t=flTypes(FL.tid,FL.lvl);FL.forms=new Set(FL.forms.size===t.length?[]:t.map(x=>x.k))}
   else if(d.form)FL.forms.has(d.form)?FL.forms.delete(d.form):FL.forms.add(d.form);
   else if(d.num){FL.count=+d.num;FL.own=''}
@@ -126,7 +133,7 @@ function flBind(){
   else if(d.up!==undefined){const i=+d.up;[B[i-1],B[i]]=[B[i],B[i-1]]}
   else if(d.dn!==undefined){const i=+d.dn;[B[i+1],B[i]]=[B[i],B[i+1]]}
   else if(d.rm!==undefined)B.splice(+d.rm,1);
-  else if(d.re){const [i,j]=d.re.split(':').map(Number),x=B[i],n=flItem(x,x.items[j].kind,new Set(x.items.map(seenId)));if(n)x.items[j]=n}
+  else if(d.re){const [i,j]=d.re.split(':').map(Number),x=B[i],n=flItem(x,x.items[j].kind,new Set(x.items.map(seenId)),x.items[j]);if(n)x.items[j]=n}
   else if(d.ri){const [i,j]=d.ri.split(':').map(Number);B[i].items.splice(j,1);if(!B[i].items.length)B.splice(i,1)}
   else return;
   R();
@@ -177,12 +184,13 @@ function flSlide(){
  }else{
   const it=flNeutral(b,x.it);
   h=`<p class="fl-ins">${it.instr||''}${it.hint?' '+esc(it.hint):''}</p>`;
-  if(it.type==='fill')h+=`<p class="fl-big">${esc(it.before)}______${esc(it.after)}</p>`;
+  if(it.type==='forms')h+=vfSlide(it,FL.shown);
+  else if(it.type==='fill')h+=`<p class="fl-big">${esc(it.before)}______${esc(it.after)}</p>`;
   else if(it.type==='choice')h+=(it.stem?`<p class="fl-big">${esc(it.stem)}</p>`:'')+`<div${it.stem?'':' style="display:grid"'}>${it.opts.map((v,k)=>`<span class="fl-opt ${FL.shown&&k===it.correct?'ok':''}">${esc(v)}</span>`).join('')}</div>`;
   else if(it.type==='order')h+=`<div>${it.words.map(w=>`<span class="fl-opt">${esc(w)}</span>`).join('')}</div>`;
   else if(it.type==='match')h+=`<div class="fl-match"><div>${it.left.map((l,k)=>`<p class="fl-opt">${k+1}. ${esc(l)}</p>`).join('')}</div><div>${it.right.map((r,k)=>`<p class="fl-opt">${ML[k]}. ${esc(r)}</p>`).join('')}</div></div>`;
   else h+=`<div class="fl-big">${it.src}</div>`;
-  if(FL.shown&&it.type!=='choice')h+=`<p class="fl-sol">${esc(flSol(it))}</p>`;
+  if(FL.shown&&it.type!=='choice'&&it.type!=='forms')h+=`<p class="fl-sol">${esc(flSol(it))}</p>`;
  }
  document.getElementById('flSlide').innerHTML=h;
  document.getElementById('flPos').textContent=flLabel(b,i)+' · '+(kind==='intro'?L('Einstieg','Intro'):kind==='end'?L('Lösungen','Answers'):(x.j+1)+' / '+b.items.length);
