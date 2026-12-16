@@ -259,6 +259,7 @@ function feedback(t,res,extra){
 function record(t,ok,key){
  S.tot++;
  const first=!S.retry.has(t.w.id);
+ t.first=first;const pk=t.w.id+'|'+(t.k==='cloze'||t.k==='listen'?'d':t.d);t.prev=P[pk]?P[pk].slice():null;
  if(ok){if(first)S.ok++;}
  else{S.wrong.push(t.w);if(first){S.retry.add(t.w.id);const at=Math.min(S.q.length,S.i+4);S.q.splice(at,0,Object.assign({},t,{retry:true}))}}
  if(first)learnWord(t.w,t.k==='cloze'||t.k==='listen'?'d':t.d,ok);
@@ -306,16 +307,30 @@ function answerSent(){
  inp.classList.add(ok?'ok':'bad');
 }
 let martyBusy=false;
+/* Marty sagt «richtig»: Antwort nachträglich als richtig werten (Punkte, Fehlerliste, Wiederholung, Lernstand) */
+function acceptSentByMarty(t){
+ if(t.marty||S.q[S.i]!==t||!S.answered)return;t.marty=true;
+ const i=S.wrong.lastIndexOf(t.w);if(i>=0)S.wrong.splice(i,1);
+ if(t.first){
+  S.ok++;S.retry.delete(t.w.id);
+  const j=S.q.findIndex((x,n)=>n>S.i&&x.retry&&x.w.id===t.w.id);if(j>=0)S.q.splice(j,1);
+  const pk=t.w.id+'|'+t.d;if(t.prev)P[pk]=t.prev;else delete P[pk];
+  learnWord(t.w,t.d,true);
+ }
+ const f=document.querySelector('#vfb .vfb');if(f){f.classList.remove('bad');f.classList.add('ok');const h=f.querySelector('b');if(h)h.textContent=L('✓ Von Marty anerkannt, zählt als richtig.','✓ Accepted by Marty, counts as correct.')}
+ const inp=document.getElementById('vin');if(inp){inp.classList.remove('bad');inp.classList.add('ok')}
+}
 async function askMartySent(){
  const t=S.q[S.i],box=document.getElementById('vmartybox'),btn=document.getElementById('vmarty');
  if(!t||!box||martyBusy||typeof KI_URL==='undefined')return;
  martyBusy=true;if(btn)btn.disabled=true;
  box.innerHTML='<div class="ki wait">'+L('Marty überlegt …','Marty is thinking …')+'</div>';
  try{
-  const r=await fetch(KI_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({app:'englishlab',mode:'check',device:typeof kiDevice==='function'?kiDevice():'x',topic:'Vocabulary: translate the sentence',task:t.d==='e'?'Übersetze ins Deutsche: '+t.w.en:'Übersetze ins Englische: '+t.w.de,right:t.d==='e'?t.w.de:t.w.en,mine:String(t.mine||'')})});
+  const r=await fetch(KI_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({app:'englishlab',mode:'check',device:typeof kiDevice==='function'?kiDevice():'x',topic:'Vocabulary: translate the sentence',task:t.d==='e'?'Übersetze ins Deutsche: '+t.w.en:'Übersetze ins Englische: '+t.w.de,right:t.d==='e'?t.w.de:t.w.en,mine:String(t.mine||''),judge:true})});
   const j=await r.json().catch(()=>({}));
   if(!r.ok||!j.answer){box.innerHTML='<div class="ki err">'+esc(j.error||L('Marty ist gerade nicht erreichbar.','Marty is not available right now.'))+'</div>';if(btn)btn.disabled=(r.status===429)}
   else box.innerHTML='<div class="ki"><b>💡 Marty</b><div class="kit">'+esc(String(j.answer).replace(/\*\*|__|^#+\s*/gm,''))+'</div><div class="kin">'+L('Marty ist eine KI und kann sich irren. Gib nie Namen oder persönliche Daten ein.','Marty is an AI and can be wrong. Never enter names or personal data.')+'</div></div>';
+  if(r.ok&&j.answer&&j.verdict==='right')acceptSentByMarty(t);
  }catch(e){box.innerHTML='<div class="ki err">'+L('Keine Verbindung. Versuche es später.','No connection. Try again later.')+'</div>';if(btn)btn.disabled=false}
  martyBusy=false;
 }

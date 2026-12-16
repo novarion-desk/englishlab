@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.45
+- «Frag Marty»: Beurteilt Marty eine getippte Antwort als richtig, zählt sie (Punkte, Fehlerliste, Wiederholung), auch in der Testauswertung und bei Vokabelsätzen.
+- Versionsnummer in der Rückmeldung nachgeführt.
+
 ## 2.44
 - Grammatikthemen gegengelesen: «falsche» Auswahlen und Sätze ersetzt, die richtiges Englisch waren (u. a. Passiv, used to, Präpositionen, Infinitiv des Zwecks).
 - Fragen: bei Personen «Who» statt «What»; keine Sätze wie «has a dog every morning»; eindeutige Zeitangaben beim Einsetzen.

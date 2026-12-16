@@ -1,4 +1,4 @@
-const APP_VERSION='1.5';
+const APP_VERSION='2.45';
 const TOPICS=[];
 let LANG='en';try{if(localStorage.getItem('el-lang-v2')){const l=localStorage.getItem('el-lang');if(l==='de'||l==='en')LANG=l}else{localStorage.setItem('el-lang-v2','1');localStorage.setItem('el-lang','en')}}catch(e){}
 const L=(de,en)=>LANG==='de'?de:en;
